@@ -26,6 +26,8 @@ function parsePort(raw: string | undefined): number | undefined {
   return n;
 }
 
+const SHUTDOWN_HARD_TIMEOUT_MS = 1_500;
+
 function registerShutdownHandlers(built: BuiltServer): void {
   let shuttingDown = false;
   const shutdown = (signal: NodeJS.Signals): void => {
@@ -40,10 +42,42 @@ function registerShutdownHandlers(built: BuiltServer): void {
       })
     );
     built.sweeper.stop();
+
+    // Close every open WS connection explicitly. Fastify's close() waits
+    // for outstanding sockets, so leaving these open would hang shutdown
+    // (visible during dev: port stays bound after Ctrl+C until the kernel
+    // reaps the process).
+    built.store.forEach((session) => {
+      for (const conn of built.registry.forSession(session.code)) {
+        try {
+          conn.ws.close(1001, 'server_shutdown');
+        } catch {
+          // Socket already torn down; ignore.
+        }
+      }
+    });
+
+    const forceExit = setTimeout(() => {
+      console.warn(
+        JSON.stringify({
+          level: 'warn',
+          ts: new Date().toISOString(),
+          event: 'server_shutdown_forced',
+          afterMs: SHUTDOWN_HARD_TIMEOUT_MS
+        })
+      );
+      process.exit(0);
+    }, SHUTDOWN_HARD_TIMEOUT_MS);
+    forceExit.unref();
+
     built.app
       .close()
-      .then(() => process.exit(0))
+      .then(() => {
+        clearTimeout(forceExit);
+        process.exit(0);
+      })
       .catch((err: unknown) => {
+        clearTimeout(forceExit);
         console.error(
           JSON.stringify({
             level: 'error',

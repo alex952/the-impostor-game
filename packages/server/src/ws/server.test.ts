@@ -81,7 +81,11 @@ describe('registerWsServer', () => {
     await waitForOpen(ws);
 
     expect(registry.get(session.code, session.hostPlayerId)).toBeDefined();
-    expect(broadcastSpy).toHaveBeenCalledWith(session);
+    expect(broadcastSpy).toHaveBeenCalledTimes(1);
+    const broadcastArg = broadcastSpy.mock.calls[0]?.[0];
+    expect(broadcastArg?.code).toBe(session.code);
+    const host = broadcastArg?.players.find((p) => p.id === session.hostPlayerId);
+    expect(host?.connected).toBe(true);
   });
 
   it('unregisters when the server-side socket closes', async () => {

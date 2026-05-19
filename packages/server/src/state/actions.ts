@@ -11,6 +11,8 @@ import type { Player, RoundOutcome } from '@impostor/shared';
 export type Action =
   | PlayerJoinAction
   | PlayerLeaveAction
+  | PlayerConnectAction
+  | PlayerDisconnectAction
   | StartGameAction
   | BeginRoundAction
   | SubmitAnswerAction
@@ -33,6 +35,26 @@ export interface PlayerJoinAction {
 /** A player leaves or is removed. Legal in every phase. */
 export interface PlayerLeaveAction {
   type: 'PLAYER_LEAVE';
+  playerId: string;
+}
+
+/**
+ * A player's WebSocket has connected. Flips `connected: true` on the player
+ * record so downstream presence checks (answer-collector, vote-timer) treat
+ * them as present. Idempotent.
+ */
+export interface PlayerConnectAction {
+  type: 'PLAYER_CONNECT';
+  playerId: string;
+}
+
+/**
+ * A player's WebSocket has disconnected. Flips `connected: false`. Does not
+ * remove the player; the reconnect grace window (S-070, future) decides
+ * whether to evict them. Idempotent.
+ */
+export interface PlayerDisconnectAction {
+  type: 'PLAYER_DISCONNECT';
   playerId: string;
 }
 

@@ -4,6 +4,7 @@ import type { WebSocket } from 'ws';
 import type { Session } from '@impostor/shared';
 import type { SessionStore } from '../state/session-store.js';
 import type { ConnectionRegistry } from '../state/connection-registry.js';
+import { applyAction } from '../state/reducer.js';
 
 /**
  * Minimal broadcaster contract consumed at WS-upgrade time. The full
@@ -79,15 +80,33 @@ export async function registerWsServer(
     }
 
     options.registry.register(code, playerId, socket);
-    options.onConnect?.({ code, playerId, ws: socket, session });
+
+    const afterConnect = applyAction(session, { type: 'PLAYER_CONNECT', playerId }, Date.now());
+    const live = afterConnect === session ? session : afterConnect;
+    if (afterConnect !== session) {
+      options.store.set(code, afterConnect);
+    }
+
+    options.onConnect?.({ code, playerId, ws: socket, session: live });
 
     socket.on('close', () => {
       if (options.registry.get(code, playerId) === socket) {
         options.registry.unregister(code, playerId);
       }
+      const current = options.store.get(code);
+      if (!current) return;
+      const afterDisconnect = applyAction(
+        current,
+        { type: 'PLAYER_DISCONNECT', playerId },
+        Date.now()
+      );
+      if (afterDisconnect !== current) {
+        options.store.set(code, afterDisconnect);
+        options.broadcaster.broadcast(afterDisconnect);
+      }
     });
 
-    options.broadcaster.broadcast(session);
+    options.broadcaster.broadcast(live);
   });
 }
 

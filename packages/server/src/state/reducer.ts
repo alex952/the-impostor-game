@@ -17,6 +17,10 @@ export function applyAction(state: Session, action: Action, now: number): Sessio
       return reducePlayerJoin(state, action.player, now);
     case 'PLAYER_LEAVE':
       return reducePlayerLeave(state, action.playerId, now);
+    case 'PLAYER_CONNECT':
+      return reducePlayerConnection(state, action.playerId, true, now);
+    case 'PLAYER_DISCONNECT':
+      return reducePlayerConnection(state, action.playerId, false, now);
     case 'START_GAME':
       return reduceStartGame(state, now);
     case 'BEGIN_ROUND':
@@ -84,6 +88,21 @@ function reducePlayerLeave(state: Session, playerId: string, now: number): Sessi
     hostPlayerId,
     lastActivityAt: now
   };
+}
+
+function reducePlayerConnection(
+  state: Session,
+  playerId: string,
+  connected: boolean,
+  now: number
+): Session {
+  const idx = state.players.findIndex((p) => p.id === playerId);
+  if (idx === -1) return state;
+  const player = state.players[idx];
+  if (!player || player.connected === connected) return state;
+  const nextPlayers = state.players.slice();
+  nextPlayers[idx] = { ...player, connected };
+  return { ...state, players: nextPlayers, lastActivityAt: now };
 }
 
 function reduceStartGame(state: Session, now: number): Session {

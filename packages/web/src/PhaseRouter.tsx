@@ -11,29 +11,41 @@ import {
   VoteScreen
 } from './screens';
 
-function renderForPhase(phase: GamePhase): JSX.Element {
+export interface PhaseCallbacks {
+  joinUrl?: string;
+  onStartGame?: () => void;
+  onSubmitAnswer?: (answer: string) => void;
+  onReadyForVote?: () => void;
+  onCastVote?: (suspectId: string | null) => void;
+  onLockVote?: () => void;
+  onSkipReveal?: () => void;
+  onRematch?: () => void;
+  onLeave?: () => void;
+}
+
+function renderForPhase(phase: GamePhase, c: PhaseCallbacks): JSX.Element {
   switch (phase) {
     case 'lobby':
-      return <LobbyScreen />;
+      return <LobbyScreen joinUrl={c.joinUrl} onStartGame={c.onStartGame} />;
     case 'answering':
-      return <AnswerEntryScreen />;
+      return <AnswerEntryScreen onSubmit={c.onSubmitAnswer} />;
     case 'showing_answers':
-      return <ShowAnswersScreen />;
+      return <ShowAnswersScreen onReady={c.onReadyForVote} />;
     case 'voting':
-      return <VoteScreen />;
+      return <VoteScreen onCastVote={c.onCastVote} onLockVote={c.onLockVote} />;
     case 'revealing':
-      return <RevealScreen />;
+      return <RevealScreen onSkip={c.onSkipReveal} />;
     case 'finished':
-      return <GameOverScreen />;
+      return <GameOverScreen onRematch={c.onRematch} onLeave={c.onLeave} />;
     case 'cancelled':
-      return <SessionEndedScreen />;
+      return <SessionEndedScreen onLeave={c.onLeave} />;
   }
 }
 
-export function PhaseRouter(): JSX.Element {
+export function PhaseRouter(props: PhaseCallbacks = {}): JSX.Element {
   const phase = useGameStore(selectPhase);
   if (phase === null) {
     return <div data-testid="screen-fallback">Waiting for the server...</div>;
   }
-  return renderForPhase(phase);
+  return renderForPhase(phase, props);
 }

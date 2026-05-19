@@ -7,6 +7,14 @@ export interface SessionError {
   message: string;
 }
 
+export interface SessionCredentials {
+  code: string;
+  playerId: string;
+  token: string;
+  /** Absolute join URL the host can share or render as a QR code. */
+  joinUrl?: string;
+}
+
 export interface GameState {
   connection: ConnectionStatus;
   lastServerState: ClientVisibleState | null;
@@ -15,21 +23,25 @@ export interface GameState {
   kicked: { reason: string } | null;
   localDraftAnswer: string;
   localTentativeVote: string | null;
+  session: SessionCredentials | null;
   onServerMessage: (msg: ServerMessage) => void;
   onConnectionStatus: (status: ConnectionStatus) => void;
   setDraftAnswer: (value: string) => void;
   setTentativeVote: (suspectId: string | null) => void;
   clearLocalDrafts: () => void;
+  setSession: (credentials: SessionCredentials) => void;
+  clearSession: () => void;
 }
 
 export const useGameStore = create<GameState>((set) => ({
-  connection: 'connecting',
+  connection: 'closed',
   lastServerState: null,
   lastError: null,
   sessionEnded: null,
   kicked: null,
   localDraftAnswer: '',
   localTentativeVote: null,
+  session: null,
 
   onServerMessage: (msg) => {
     switch (msg.type) {
@@ -54,17 +66,41 @@ export const useGameStore = create<GameState>((set) => ({
 
   setTentativeVote: (suspectId) => set({ localTentativeVote: suspectId }),
 
-  clearLocalDrafts: () => set({ localDraftAnswer: '', localTentativeVote: null })
+  clearLocalDrafts: () => set({ localDraftAnswer: '', localTentativeVote: null }),
+
+  setSession: (credentials) =>
+    set({
+      session: credentials,
+      lastServerState: null,
+      lastError: null,
+      sessionEnded: null,
+      kicked: null,
+      localDraftAnswer: '',
+      localTentativeVote: null
+    }),
+
+  clearSession: () =>
+    set({
+      session: null,
+      lastServerState: null,
+      lastError: null,
+      sessionEnded: null,
+      kicked: null,
+      localDraftAnswer: '',
+      localTentativeVote: null,
+      connection: 'closed'
+    })
 }));
 
 export function resetGameStore(): void {
   useGameStore.setState({
-    connection: 'connecting',
+    connection: 'closed',
     lastServerState: null,
     lastError: null,
     sessionEnded: null,
     kicked: null,
     localDraftAnswer: '',
-    localTentativeVote: null
+    localTentativeVote: null,
+    session: null
   });
 }

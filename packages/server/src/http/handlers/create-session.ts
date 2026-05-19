@@ -70,8 +70,15 @@ function clientIp(req: FastifyRequest): string {
 function resolveJoinUrl(req: FastifyRequest, code: string): string {
   const hostHeader = req.headers.host ?? 'localhost';
   const protoHeader = req.headers['x-forwarded-proto'];
-  const proto =
-    typeof protoHeader === 'string' && protoHeader.toLowerCase() === 'http' ? 'http' : 'https';
+  let proto: 'http' | 'https';
+  if (typeof protoHeader === 'string') {
+    proto = protoHeader.toLowerCase() === 'http' ? 'http' : 'https';
+  } else {
+    const hostname = hostHeader.split(':')[0] ?? '';
+    const isLocal =
+      hostname === 'localhost' || hostname === '127.0.0.1' || hostname.endsWith('.local');
+    proto = isLocal ? 'http' : 'https';
+  }
   return `${proto}://${hostHeader}/?code=${code}`;
 }
 

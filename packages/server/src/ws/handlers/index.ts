@@ -10,6 +10,8 @@
 
 import type { ClientMessage } from '@impostor/shared';
 import type { Handler } from '../dispatcher.js';
+import { leaveHandler } from './leave.js';
+import { startGameHandler } from './start-game.js';
 
 type MessageType = ClientMessage['type'];
 
@@ -17,4 +19,7 @@ export type HandlerRegistry = Partial<{
   [K in MessageType]: Handler<Extract<ClientMessage, { type: K }>>;
 }>;
 
-export const handlerRegistry: HandlerRegistry = {};
+export const handlerRegistry: HandlerRegistry = {
+  leave: leaveHandler,
+  start_game: startGameHandler
+};

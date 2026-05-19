@@ -8,6 +8,8 @@ import { SessionStore } from '../state/session-store.js';
 import { ConnectionRegistry } from '../state/connection-registry.js';
 import { Broadcaster } from '../ws/broadcaster.js';
 import { registerWsServer } from '../ws/server.js';
+import { registerCreateSessionRoute } from './handlers/create-session.js';
+import { registerJoinSessionRoute } from './handlers/join-session.js';
 
 export interface BuildServerOptions {
   /** Override the default static-asset directory; primarily for tests. */
@@ -42,6 +44,8 @@ export async function buildServer(options: BuildServerOptions = {}): Promise<Bui
   const broadcaster = new Broadcaster({ registry });
 
   await registerWsServer(app, { store, registry, broadcaster });
+  registerCreateSessionRoute(app, { store });
+  registerJoinSessionRoute(app, { store, broadcaster });
 
   app.get('/health', (): HealthResponse => {
     return {

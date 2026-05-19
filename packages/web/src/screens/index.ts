@@ -1,4 +1,4 @@
-export { LobbyScreen } from './_stubs/Lobby';
+export { LobbyScreen } from './Lobby';
 export { AnswerEntryScreen } from './_stubs/AnswerEntry';
 export { ShowAnswersScreen } from './_stubs/ShowAnswers';
 export { VoteScreen } from './_stubs/Vote';

@@ -69,6 +69,43 @@ export const CreateSessionResponseSchema = z
 export type CreateSessionResponse = z.infer<typeof CreateSessionResponseSchema>;
 
 /**
+ * Body of `POST /sessions/:code/join`. Sent by a player who is joining an
+ * existing session via QR or short code. Mirrors the create-session flow:
+ * server allocates a `Player` record and returns the credentials the joiner
+ * needs in order to open a WebSocket. The display name is the one that will
+ * appear in the lobby roster.
+ */
+export const JoinSessionRequestSchema = z
+  .object({
+    name: z
+      .string()
+      .min(1, 'name must be at least 1 character')
+      .max(16, 'name must be at most 16 characters')
+  })
+  .strict();
+
+/** Inferred type for {@link JoinSessionRequestSchema}. */
+export type JoinSessionRequest = z.infer<typeof JoinSessionRequestSchema>;
+
+/**
+ * Response from `POST /sessions/:code/join`. Returned to the joiner once the
+ * server has validated the session, name uniqueness and capacity. The `token`
+ * is opaque and is replayed on the WS upgrade to bind that connection to the
+ * joiner's player identity.
+ */
+export const JoinSessionResponseSchema = z
+  .object({
+    /** Server-generated player id for the joiner. */
+    playerId: z.string().uuid(),
+    /** Opaque token used to bind the joiner's WebSocket on connect. */
+    token: z.string().min(1)
+  })
+  .strict();
+
+/** Inferred type for {@link JoinSessionResponseSchema}. */
+export type JoinSessionResponse = z.infer<typeof JoinSessionResponseSchema>;
+
+/**
  * Response from `GET /sessions/:code`. Public read used by the join screen
  * to confirm a session exists before opening a WebSocket. Carries only the
  * fields that are safe to expose to anyone holding the short code.

@@ -4,6 +4,9 @@ build/
 coverage/
 .vite/
 *.tsbuildinfo
+tests/e2e/playwright-report/
+tests/e2e/test-results/
+test-results/
 
 .env
 .env.local

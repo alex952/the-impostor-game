@@ -6,6 +6,8 @@ import { CreateGameScreen } from './screens/CreateGame';
 import { JoinGameScreen } from './screens/JoinGame';
 import { SessionEndedScreen } from './screens/SessionEnded';
 import { PhaseRouter } from './PhaseRouter';
+import { DisconnectBanner } from './components/DisconnectBanner';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { RotateOverlay } from './components/RotateOverlay';
 import { closeSession, openSession, send } from './lib/session';
 
@@ -45,71 +47,83 @@ export function App(): JSX.Element {
 
   if (!session) {
     return (
-      <div data-testid="app-root">
-        <RotateOverlay />
-        {preScreen === 'landing' && (
-          <Landing onStart={() => setPreScreen('create')} onJoin={() => setPreScreen('join')} />
-        )}
-        {preScreen === 'create' && (
-          <CreateGameScreen
-            onCreated={(response) => {
-              openSession({
-                code: response.code,
-                playerId: response.hostPlayerId,
-                token: response.hostToken,
-                joinUrl: response.joinUrl
-              });
-            }}
-          />
-        )}
-        {preScreen === 'join' && (
-          <JoinGameScreen
-            initialCode={initialCode}
-            onJoined={(response, code) => {
-              openSession({
-                code,
-                playerId: response.playerId,
-                token: response.token
-              });
-            }}
-          />
-        )}
-      </div>
+      <ErrorBoundary>
+        <div data-testid="app-root">
+          <DisconnectBanner />
+          <RotateOverlay />
+          {preScreen === 'landing' && (
+            <Landing onStart={() => setPreScreen('create')} onJoin={() => setPreScreen('join')} />
+          )}
+          {preScreen === 'create' && (
+            <CreateGameScreen
+              onCreated={(response) => {
+                openSession({
+                  code: response.code,
+                  playerId: response.hostPlayerId,
+                  token: response.hostToken,
+                  joinUrl: response.joinUrl
+                });
+              }}
+            />
+          )}
+          {preScreen === 'join' && (
+            <JoinGameScreen
+              initialCode={initialCode}
+              onJoined={(response, code) => {
+                openSession({
+                  code,
+                  playerId: response.playerId,
+                  token: response.token
+                });
+              }}
+            />
+          )}
+        </div>
+      </ErrorBoundary>
     );
   }
 
   if (sessionEnded || kicked) {
     return (
-      <div data-testid="app-root">
-        <RotateOverlay />
-        <SessionEndedScreen onLeave={handleLeave} />
-      </div>
+      <ErrorBoundary>
+        <div data-testid="app-root">
+          <DisconnectBanner />
+          <RotateOverlay />
+          <SessionEndedScreen onLeave={handleLeave} />
+        </div>
+      </ErrorBoundary>
     );
   }
 
   if (phase === 'cancelled') {
     return (
-      <div data-testid="app-root">
-        <RotateOverlay />
-        <PhaseRouter onLeave={handleLeave} />
-      </div>
+      <ErrorBoundary>
+        <div data-testid="app-root">
+          <DisconnectBanner />
+          <RotateOverlay />
+          <PhaseRouter onLeave={handleLeave} />
+        </div>
+      </ErrorBoundary>
     );
   }
 
   return (
-    <div data-testid="app-root">
-      <RotateOverlay />
-      <PhaseRouter
-        joinUrl={session.joinUrl}
-        onStartGame={() => send({ type: 'start_game', payload: {} })}
-        onSubmitAnswer={(answer) => send({ type: 'submit_answer', payload: { answer } })}
-        onReadyForVote={() => send({ type: 'ready_for_vote', payload: {} })}
-        onCastVote={(suspectId) => send({ type: 'cast_vote', payload: { suspectId } })}
-        onLockVote={() => send({ type: 'lock_vote', payload: {} })}
-        onSkipReveal={() => undefined}
-        onRematch={() => send({ type: 'request_rematch', payload: {} })}
-        onLeave={handleLeave}
-      />
-    </div>
+    <ErrorBoundary>
+      <div data-testid="app-root">
+        <DisconnectBanner />
+        <RotateOverlay />
+        <PhaseRouter
+          joinUrl={session.joinUrl}
+          onStartGame={() => send({ type: 'start_game', payload: {} })}
+          onSubmitAnswer={(answer) => send({ type: 'submit_answer', payload: { answer } })}
+          onReadyForVote={() => send({ type: 'ready_for_vote', payload: {} })}
+          onCastVote={(suspectId) => send({ type: 'cast_vote', payload: { suspectId } })}
+          onLockVote={() => send({ type: 'lock_vote', payload: {} })}
+          onSkipReveal={() => undefined}
+          onRematch={() => send({ type: 'request_rematch', payload: {} })}
+          onLeave={handleLeave}
+        />
+      </div>
+    </ErrorBoundary>
   );
 }

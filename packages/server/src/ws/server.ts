@@ -34,6 +34,18 @@ export interface RegisterWsServerOptions {
    * injection so this file doesn't need to know about the dispatcher.
    */
   onConnect?: (ctx: ConnectContext) => void;
+  /**
+   * Optional hook fired after `PLAYER_CONNECT` has been dispatched on a
+   * successful upgrade. The reconnect tracker (S-070) uses this to cancel any
+   * pending eviction timer for the player.
+   */
+  onPlayerConnected?: (code: string, playerId: string) => void;
+  /**
+   * Optional hook fired after `PLAYER_DISCONNECT` has been dispatched and the
+   * resulting snapshot broadcast on socket close. The reconnect tracker
+   * (S-070) uses this to schedule the player's grace-window eviction.
+   */
+  onPlayerDisconnected?: (code: string, playerId: string) => void;
 }
 
 export interface ConnectContext {
@@ -88,6 +100,7 @@ export async function registerWsServer(
     }
 
     options.onConnect?.({ code, playerId, ws: socket, session: live });
+    options.onPlayerConnected?.(code, playerId);
 
     socket.on('close', () => {
       if (options.registry.get(code, playerId) === socket) {
@@ -104,6 +117,7 @@ export async function registerWsServer(
         options.store.set(code, afterDisconnect);
         options.broadcaster.broadcast(afterDisconnect);
       }
+      options.onPlayerDisconnected?.(code, playerId);
     });
 
     options.broadcaster.broadcast(live);

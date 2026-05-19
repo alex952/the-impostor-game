@@ -12,10 +12,13 @@
     "format": "prettier --write \"**/*.{ts,tsx,js,json,md,yml,yaml,css,html}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,json,md,yml,yaml,css,html}\"",
     "dev:server": "pnpm --filter @impostor/server dev",
-    "dev:web": "pnpm --filter @impostor/web dev"
+    "dev:web": "pnpm --filter @impostor/web dev",
+    "test:e2e": "playwright test",
+    "test:e2e:install": "playwright install chromium"
   },
   "devDependencies": {
     "@eslint/js": "^9.3.0",
+    "@playwright/test": "^1.45.0",
     "@types/node": "^20.11.0",
     "eslint": "^9.3.0",
     "eslint-plugin-react": "^7.34.0",

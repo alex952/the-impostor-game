@@ -1,59 +1,21 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import {
   CreateSessionRequestSchema,
-  RATE_LIMIT_DEFAULT_RPM,
   type CreateSessionResponse,
   type ErrorEnvelope
 } from '@impostor/shared';
 import type { SessionStore } from '../../state/session-store.js';
+import { createDefaultSessionBucket, type TokenBucket } from '../rate-limit.js';
 
 export interface CreateSessionDeps {
   store: SessionStore;
   /** Injectable clock for deterministic tests. */
   now?: () => number;
-}
-
-const RATE_LIMIT_WINDOW_MS = 60_000;
-
-/**
- * Minimal per-IP token bucket used until S-072 lands a dedicated rate-limit
- * module. Inlined here on purpose: the helper is small, the route is the only
- * caller, and isolating it makes the eventual swap a one-file change.
- *
- * TODO(S-072): replace with the shared rate-limit module.
- */
-interface BucketState {
-  tokens: number;
-  /** Wall-clock ms when this bucket last refilled to capacity. */
-  windowStart: number;
-}
-
-interface TokenBucket {
   /**
-   * Returns the number of seconds the caller must wait before retrying, or
-   * `null` if a token was successfully consumed.
+   * Pre-built rate-limit bucket. When omitted, a fresh bucket sized for the
+   * default per-IP `POST /sessions` policy is constructed using {@link now}.
    */
-  take(key: string, nowMs: number): number | null;
-}
-
-function createTokenBucket(capacity: number, windowMs: number): TokenBucket {
-  const buckets = new Map<string, BucketState>();
-  return {
-    take(key, nowMs) {
-      const existing = buckets.get(key);
-      if (!existing || nowMs - existing.windowStart >= windowMs) {
-        buckets.set(key, { tokens: capacity - 1, windowStart: nowMs });
-        return null;
-      }
-      if (existing.tokens > 0) {
-        existing.tokens -= 1;
-        return null;
-      }
-      const elapsed = nowMs - existing.windowStart;
-      const retryMs = Math.max(0, windowMs - elapsed);
-      return Math.max(1, Math.ceil(retryMs / 1000));
-    }
-  };
+  rateLimit?: TokenBucket;
 }
 
 function clientIp(req: FastifyRequest): string {
@@ -93,12 +55,14 @@ function sendError(reply: FastifyReply, status: number, envelope: ErrorEnvelope)
 export function registerCreateSessionRoute(app: FastifyInstance, deps: CreateSessionDeps): void {
   const { store } = deps;
   const now = deps.now ?? Date.now;
-  const bucket = createTokenBucket(RATE_LIMIT_DEFAULT_RPM, RATE_LIMIT_WINDOW_MS);
+  const bucket = deps.rateLimit ?? createDefaultSessionBucket(now);
 
   app.post('/sessions', (req, reply) => {
-    const retryAfter = bucket.take(clientIp(req), now());
-    if (retryAfter !== null) {
-      void reply.header('Retry-After', String(retryAfter));
+    const ip = clientIp(req);
+    if (!bucket.tryTake(ip)) {
+      const retryAfter = bucket.retryAfterSeconds(ip);
+      const headerValue = Number.isFinite(retryAfter) ? String(retryAfter) : '60';
+      void reply.header('Retry-After', headerValue);
       return sendError(reply, 429, {
         code: 'rate_limited',
         message: 'Too many session creations from this client, slow down and retry.'

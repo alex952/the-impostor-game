@@ -7,6 +7,7 @@ import type { HealthResponse, Session } from '@impostor/shared';
 import { SessionStore } from '../state/session-store.js';
 import { ConnectionRegistry } from '../state/connection-registry.js';
 import { ExpirySweeper } from '../state/expiry.js';
+import { ReconnectTracker } from '../state/reconnect.js';
 import { Broadcaster } from '../ws/broadcaster.js';
 import { registerWsServer } from '../ws/server.js';
 import { Dispatcher } from '../ws/dispatcher.js';
@@ -32,6 +33,7 @@ export interface BuiltServer {
   registry: ConnectionRegistry;
   broadcaster: Broadcaster;
   sweeper: ExpirySweeper;
+  reconnectTracker: ReconnectTracker;
   bootEpochMs: number;
 }
 
@@ -53,6 +55,7 @@ export async function buildServer(options: BuildServerOptions = {}): Promise<Bui
   const questionLoader = new QuestionLoader();
   const broadcaster = new Broadcaster({ registry, questions: questionLoader });
   const sweeper = new ExpirySweeper({ store, broadcaster, registry });
+  const reconnectTracker = new ReconnectTracker({ store, broadcaster });
 
   const beginRoundClosure = (session: Session): Session =>
     beginRound(session, { store, broadcaster, questionLoader });
@@ -90,7 +93,9 @@ export async function buildServer(options: BuildServerOptions = {}): Promise<Bui
           data.toString('utf8')
         );
       });
-    }
+    },
+    onPlayerConnected: (code, playerId) => reconnectTracker.onPlayerConnected(code, playerId),
+    onPlayerDisconnected: (code, playerId) => reconnectTracker.onPlayerDisconnected(code, playerId)
   });
   registerCreateSessionRoute(app, { store });
   registerJoinSessionRoute(app, { store, broadcaster });
@@ -128,7 +133,7 @@ export async function buildServer(options: BuildServerOptions = {}): Promise<Bui
     done();
   });
 
-  return { app, store, registry, broadcaster, sweeper, bootEpochMs };
+  return { app, store, registry, broadcaster, sweeper, reconnectTracker, bootEpochMs };
 }
 
 /** Best-effort path to the bundled web client's `dist` directory. */

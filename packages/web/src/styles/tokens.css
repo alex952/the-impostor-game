@@ -1,0 +1,27 @@
+:root {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --font-size-xs: 14px;
+  --font-size-sm: 18px;
+  --font-size-md: 24px;
+  --font-size-lg: 36px;
+  --font-size-xl: 48px;
+
+  --colour-background: #0f1115;
+  --colour-surface: #1a1d24;
+  --colour-text: #ffffff;
+  --colour-text-muted: #b3b7c2;
+  --colour-accent: #f5c451;
+  --colour-danger: #e25555;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 32px;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+
+  --tap-target-min: 44px;
+}

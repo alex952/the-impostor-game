@@ -1,0 +1,21 @@
+@import './reset.css';
+@import './tokens.css';
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--colour-background);
+  color: var(--colour-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}

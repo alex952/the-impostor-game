@@ -85,7 +85,7 @@ describe('projectStateForPlayer', () => {
     expect(view.countdownEndsAt).toBeUndefined();
   });
 
-  it('answering: own question only, submitted count visible, no answers map, no own draft echo', () => {
+  it('answering: own question and own submitted answer; submitted count; no shared answers map', () => {
     const round = baseRound({
       groupQuestionId: 'q-001',
       impostorQuestionId: 'q-001',
@@ -95,15 +95,29 @@ describe('projectStateForPlayer', () => {
 
     const impostorView = projectStateForPlayer(state, 'p1', NOW, resolver);
     expect(impostorView.myQuestion).toBe(PAIR.impostor_question);
+    expect(impostorView.myAnswer).toBe('apple');
     expect(impostorView.answersSubmittedCount).toBe(2);
     expect(impostorView.answers).toBeUndefined();
-    expect(impostorView.myAnswer).toBeUndefined();
     expect(impostorView.reveal).toBeUndefined();
 
     const groupView = projectStateForPlayer(state, 'p2', NOW, resolver);
     expect(groupView.myQuestion).toBe(PAIR.group_question);
+    expect(groupView.myAnswer).toBe('banana');
     expect(groupView.answersSubmittedCount).toBe(2);
     expect(groupView.answers).toBeUndefined();
+  });
+
+  it('answering: omits myAnswer when the player has not submitted yet', () => {
+    const round = baseRound({
+      groupQuestionId: 'q-001',
+      impostorQuestionId: 'q-001',
+      answers: { p2: 'banana' }
+    });
+    const state = sessionInPhase('answering', round);
+
+    const view = projectStateForPlayer(state, 'p1', NOW, resolver);
+    expect(view.myAnswer).toBeUndefined();
+    expect(view.answersSubmittedCount).toBe(1);
   });
 
   it('answering: omits myQuestion when no resolver is supplied', () => {
@@ -113,13 +127,13 @@ describe('projectStateForPlayer', () => {
     expect(view.answersSubmittedCount).toBe(3);
   });
 
-  it('showing_answers: all answers visible, ready count exposed, no myAnswer echo, no vote counts', () => {
+  it('showing_answers: all answers visible, own answer echoed, ready count exposed, no vote counts', () => {
     const state = sessionInPhase('showing_answers');
     const view = projectStateForPlayer(state, 'p2', NOW, resolver);
 
     expect(view.answers).toEqual({ p1: 'apple', p2: 'banana', p3: 'cherry' });
+    expect(view.myAnswer).toBe('banana');
     expect(view.readyForVoteCount).toBe(1);
-    expect(view.myAnswer).toBeUndefined();
     expect(view.votesLockedCount).toBeUndefined();
     expect(view.reveal).toBeUndefined();
     expect(view.myQuestion).toBe(PAIR.group_question);
@@ -135,7 +149,7 @@ describe('projectStateForPlayer', () => {
     const fingerprintFields = (
       v: ReturnType<typeof projectStateForPlayer>
     ): Record<string, unknown> => {
-      const { selfId: _selfId, myQuestion: _myQuestion, ...rest } = v;
+      const { selfId: _selfId, myQuestion: _myQuestion, myAnswer: _myAnswer, ...rest } = v;
       return rest;
     };
     expect(fingerprintFields(impostorView)).toEqual(fingerprintFields(groupView));

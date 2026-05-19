@@ -66,17 +66,21 @@ export function projectStateForPlayer(
   const myQuestion = resolveMyQuestion(round, isImpostor, questions);
 
   if (state.phase === 'answering') {
+    const ownAnswer = round.answers[playerId];
     return {
       ...base,
       ...(myQuestion !== undefined ? { myQuestion } : {}),
+      ...(ownAnswer !== undefined ? { myAnswer: ownAnswer } : {}),
       answersSubmittedCount: Object.keys(round.answers).length
     };
   }
 
   if (state.phase === 'showing_answers') {
+    const ownAnswer = round.answers[playerId];
     return {
       ...base,
       ...(myQuestion !== undefined ? { myQuestion } : {}),
+      ...(ownAnswer !== undefined ? { myAnswer: ownAnswer } : {}),
       answers: { ...round.answers },
       readyForVoteCount: round.readyForVote.length
     };

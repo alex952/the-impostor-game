@@ -1,10 +1,11 @@
 import type { WebSocket } from 'ws';
 import type { ServerMessage, Session } from '@impostor/shared';
 import type { ConnectionRegistry } from '../state/connection-registry.js';
-import { projectStateForPlayer } from '../state/project-state.js';
+import { projectStateForPlayer, type QuestionResolver } from '../state/project-state.js';
 
 export interface BroadcasterOptions {
   registry: ConnectionRegistry;
+  questions?: QuestionResolver;
   now?: () => number;
 }
 
@@ -16,10 +17,12 @@ export interface BroadcasterOptions {
  */
 export class Broadcaster {
   private readonly registry: ConnectionRegistry;
+  private readonly questions: QuestionResolver | undefined;
   private readonly now: () => number;
 
   constructor(options: BroadcasterOptions) {
     this.registry = options.registry;
+    this.questions = options.questions;
     this.now = options.now ?? Date.now;
   }
 
@@ -29,7 +32,7 @@ export class Broadcaster {
 
     const timestamp = this.now();
     for (const conn of connections) {
-      const projection = projectStateForPlayer(session, conn.playerId, timestamp);
+      const projection = projectStateForPlayer(session, conn.playerId, timestamp, this.questions);
       const message: ServerMessage = { type: 'state', payload: projection };
       sendSafely(conn.ws, JSON.stringify(message));
     }

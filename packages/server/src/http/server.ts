@@ -50,9 +50,9 @@ export async function buildServer(options: BuildServerOptions = {}): Promise<Bui
 
   const store = new SessionStore();
   const registry = new ConnectionRegistry();
-  const broadcaster = new Broadcaster({ registry });
-  const sweeper = new ExpirySweeper({ store, broadcaster, registry });
   const questionLoader = new QuestionLoader();
+  const broadcaster = new Broadcaster({ registry, questions: questionLoader });
+  const sweeper = new ExpirySweeper({ store, broadcaster, registry });
 
   const beginRoundClosure = (session: Session): Session =>
     beginRound(session, { store, broadcaster, questionLoader });

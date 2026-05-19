@@ -1,7 +1,7 @@
 export { LobbyScreen } from './Lobby';
-export { AnswerEntryScreen } from './_stubs/AnswerEntry';
-export { ShowAnswersScreen } from './_stubs/ShowAnswers';
-export { VoteScreen } from './_stubs/Vote';
-export { RevealScreen } from './_stubs/Reveal';
+export { AnswerEntryScreen } from './AnswerEntry';
+export { ShowAnswersScreen } from './ShowAnswers';
+export { VoteScreen } from './Vote';
+export { RevealScreen } from './Reveal';
 export { GameOverScreen } from './_stubs/GameOver';
 export { SessionEndedScreen } from './_stubs/SessionEnded';

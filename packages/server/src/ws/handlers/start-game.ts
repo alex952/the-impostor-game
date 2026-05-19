@@ -39,10 +39,12 @@ export const startGameHandler: Handler<StartGameMessage> = (context) => {
 
   store.set(session.code, next);
 
-  // TODO(S-030): wire round-runner BEGIN_ROUND here so the session transitions
-  // out of lobby into answering with an impostor and question pair selected.
-
-  broadcast(next);
+  if (context.beginRound) {
+    const afterBeginRound = context.beginRound(next);
+    broadcast(afterBeginRound);
+  } else {
+    broadcast(next);
+  }
 };
 
 function replyError(context: HandlerContext, code: string, message: string): void {

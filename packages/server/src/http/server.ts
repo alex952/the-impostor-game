@@ -3,11 +3,17 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Fastify, { type FastifyInstance } from 'fastify';
 import fastifyStatic from '@fastify/static';
-import type { HealthResponse } from '@impostor/shared';
+import type { HealthResponse, Session } from '@impostor/shared';
 import { SessionStore } from '../state/session-store.js';
 import { ConnectionRegistry } from '../state/connection-registry.js';
 import { Broadcaster } from '../ws/broadcaster.js';
 import { registerWsServer } from '../ws/server.js';
+import { Dispatcher } from '../ws/dispatcher.js';
+import { QuestionLoader } from '../content/question-loader.js';
+import { AnswerCollector } from '../game/answer-collector.js';
+import { beginRound } from '../game/round-runner.js';
+import { computeRoundOutcome } from '../game/scoring.js';
+import { VoteTimer } from '../game/vote-timer.js';
 import { registerCreateSessionRoute } from './handlers/create-session.js';
 import { registerJoinSessionRoute } from './handlers/join-session.js';
 
@@ -42,8 +48,36 @@ export async function buildServer(options: BuildServerOptions = {}): Promise<Bui
   const store = new SessionStore();
   const registry = new ConnectionRegistry();
   const broadcaster = new Broadcaster({ registry });
+  const questionLoader = new QuestionLoader();
 
-  await registerWsServer(app, { store, registry, broadcaster });
+  const beginRoundClosure = (session: Session): Session =>
+    beginRound(session, { store, broadcaster, questionLoader });
+
+  const answerCollector = new AnswerCollector({ store, broadcaster });
+  const voteTimer = new VoteTimer({ store, broadcaster, scoring: computeRoundOutcome });
+
+  const dispatcher = new Dispatcher({
+    store,
+    registry,
+    broadcaster,
+    beginRound: beginRoundClosure,
+    onAnswerSubmitted: (session) => answerCollector.onAnswerSubmitted(session),
+    onVoteLocked: (session) => voteTimer.onVoteLocked(session)
+  });
+
+  await registerWsServer(app, {
+    store,
+    registry,
+    broadcaster,
+    onConnect: (ctx) => {
+      ctx.ws.on('message', (data: Buffer) => {
+        void dispatcher.handleFrame(
+          { code: ctx.code, playerId: ctx.playerId, ws: ctx.ws },
+          data.toString('utf8')
+        );
+      });
+    }
+  });
   registerCreateSessionRoute(app, { store });
   registerJoinSessionRoute(app, { store, broadcaster });
 

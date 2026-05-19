@@ -10,8 +10,12 @@
 
 import type { ClientMessage } from '@impostor/shared';
 import type { Handler } from '../dispatcher.js';
+import { castVoteHandler } from './cast-vote.js';
 import { leaveHandler } from './leave.js';
+import { lockVoteHandler } from './lock-vote.js';
+import { readyForVoteHandler } from './ready-for-vote.js';
 import { startGameHandler } from './start-game.js';
+import { submitAnswerHandler } from './submit-answer.js';
 
 type MessageType = ClientMessage['type'];
 
@@ -20,6 +24,10 @@ export type HandlerRegistry = Partial<{
 }>;
 
 export const handlerRegistry: HandlerRegistry = {
+  cast_vote: castVoteHandler,
   leave: leaveHandler,
-  start_game: startGameHandler
+  lock_vote: lockVoteHandler,
+  ready_for_vote: readyForVoteHandler,
+  start_game: startGameHandler,
+  submit_answer: submitAnswerHandler
 };

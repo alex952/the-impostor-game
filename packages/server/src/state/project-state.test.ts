@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { Player, Session } from '@impostor/shared';
+import type { Player, QuestionPair, Round, Session } from '@impostor/shared';
 import { PROTOCOL_VERSION } from '@impostor/shared';
-import { projectStateForPlayer } from './project-state.js';
+import { projectStateForPlayer, type QuestionResolver } from './project-state.js';
 
 const NOW = 1_700_000_000_000;
 
@@ -26,80 +26,279 @@ function lobby(): Session {
   };
 }
 
-function sessionInPhase(phase: Session['phase']): Session {
+function baseRound(overrides: Partial<Round> = {}): Round {
+  return {
+    index: 0,
+    category: 'random',
+    groupQuestionId: 'q-001',
+    impostorQuestionId: 'q-001',
+    impostorPlayerId: 'p1',
+    answers: { p1: 'apple', p2: 'banana', p3: 'cherry' },
+    readyForVote: ['p2'],
+    votes: { p2: 'p1' },
+    lockedVotes: { p2: 'p1' },
+    startedAt: NOW,
+    ...overrides
+  };
+}
+
+function sessionInPhase(phase: Session['phase'], round: Round = baseRound()): Session {
   return {
     ...lobby(),
     phase,
     roundIndex: 0,
-    rounds: [
-      {
-        index: 0,
-        category: 'random',
-        groupQuestionId: 'q-g-0',
-        impostorQuestionId: 'q-i-0',
-        impostorPlayerId: 'p1',
-        answers: { p1: 'apple', p2: 'banana' },
-        readyForVote: ['p2'],
-        votes: { p2: 'p1' },
-        lockedVotes: { p2: 'p1' },
-        startedAt: NOW
-      }
-    ]
+    rounds: [round],
+    scores: { p1: 2, p2: 1, p3: 0 }
   };
 }
 
-describe('projectStateForPlayer (stub for S-032)', () => {
-  it('projects lobby state with no round-specific fields', () => {
-    const state = lobby();
+const PAIR: QuestionPair = {
+  id: 'q-001',
+  category: 'random',
+  group_question: 'What is your favourite holiday?',
+  impostor_question: 'What is your favourite weekend?'
+};
+
+const resolver: QuestionResolver = {
+  getPair: (id) => (id === PAIR.id ? PAIR : undefined)
+};
+
+describe('projectStateForPlayer', () => {
+  it('projects lobby state with zeroed scores and no round fields', () => {
+    const state = { ...lobby(), scores: { p1: 5, p2: 3, p3: 1 } };
     const view = projectStateForPlayer(state, 'p1', NOW);
+
     expect(view.protocol).toBe(PROTOCOL_VERSION);
     expect(view.selfId).toBe('p1');
     expect(view.phase).toBe('lobby');
+    expect(view.code).toBe('ABCDEF');
+    expect(view.hostPlayerId).toBe('p1');
+    expect(view.players).toHaveLength(3);
+    expect(view.roundIndex).toBe(0);
+    expect(view.scores).toEqual({ p1: 0, p2: 0, p3: 0 });
+    expect(view.serverTime).toBe(NOW);
     expect(view.myQuestion).toBeUndefined();
     expect(view.myAnswer).toBeUndefined();
-    expect(view.serverTime).toBe(NOW);
+    expect(view.answers).toBeUndefined();
+    expect(view.reveal).toBeUndefined();
+    expect(view.finalStandings).toBeUndefined();
+    expect(view.countdownEndsAt).toBeUndefined();
   });
 
-  it('exposes own answer during answering but not others', () => {
+  it('answering: own question only, submitted count visible, no answers map, no own draft echo', () => {
+    const round = baseRound({
+      groupQuestionId: 'q-001',
+      impostorQuestionId: 'q-001',
+      answers: { p1: 'apple', p2: 'banana' }
+    });
+    const state = sessionInPhase('answering', round);
+
+    const impostorView = projectStateForPlayer(state, 'p1', NOW, resolver);
+    expect(impostorView.myQuestion).toBe(PAIR.impostor_question);
+    expect(impostorView.answersSubmittedCount).toBe(2);
+    expect(impostorView.answers).toBeUndefined();
+    expect(impostorView.myAnswer).toBeUndefined();
+    expect(impostorView.reveal).toBeUndefined();
+
+    const groupView = projectStateForPlayer(state, 'p2', NOW, resolver);
+    expect(groupView.myQuestion).toBe(PAIR.group_question);
+    expect(groupView.answersSubmittedCount).toBe(2);
+    expect(groupView.answers).toBeUndefined();
+  });
+
+  it('answering: omits myQuestion when no resolver is supplied', () => {
     const state = sessionInPhase('answering');
     const view = projectStateForPlayer(state, 'p1', NOW);
-    expect(view.myAnswer).toBe('apple');
-    expect(view.answersSubmittedCount).toBe(2);
-    // Wave 2 stub: only own answer included; others' answers omitted in this phase.
-    expect(view.answers).toBeUndefined();
+    expect(view.myQuestion).toBeUndefined();
+    expect(view.answersSubmittedCount).toBe(3);
   });
 
-  it('reveals only own answer during showing_answers and voting', () => {
-    for (const phase of ['showing_answers', 'voting'] as const) {
+  it('showing_answers: all answers visible, ready count exposed, no myAnswer echo, no vote counts', () => {
+    const state = sessionInPhase('showing_answers');
+    const view = projectStateForPlayer(state, 'p2', NOW, resolver);
+
+    expect(view.answers).toEqual({ p1: 'apple', p2: 'banana', p3: 'cherry' });
+    expect(view.readyForVoteCount).toBe(1);
+    expect(view.myAnswer).toBeUndefined();
+    expect(view.votesLockedCount).toBeUndefined();
+    expect(view.reveal).toBeUndefined();
+    expect(view.myQuestion).toBe(PAIR.group_question);
+  });
+
+  it("showing_answers: impostor's projection is structurally identical to a non-impostor's", () => {
+    const state = sessionInPhase('showing_answers');
+    const impostorView = projectStateForPlayer(state, 'p1', NOW, resolver);
+    const groupView = projectStateForPlayer(state, 'p2', NOW, resolver);
+
+    expect(Object.keys(impostorView).sort()).toEqual(Object.keys(groupView).sort());
+
+    const fingerprintFields = (
+      v: ReturnType<typeof projectStateForPlayer>
+    ): Record<string, unknown> => {
+      const { selfId: _selfId, myQuestion: _myQuestion, ...rest } = v;
+      return rest;
+    };
+    expect(fingerprintFields(impostorView)).toEqual(fingerprintFields(groupView));
+  });
+
+  it('voting: roster, own question, own answer and full answers map; locked count exposed; individual votes hidden', () => {
+    const state = sessionInPhase('voting');
+    const view = projectStateForPlayer(state, 'p2', NOW, resolver);
+
+    expect(view.myQuestion).toBe(PAIR.group_question);
+    expect(view.myAnswer).toBe('banana');
+    expect(view.answers).toEqual({ p1: 'apple', p2: 'banana', p3: 'cherry' });
+    expect(view.votesLockedCount).toBe(1);
+    expect(view.reveal).toBeUndefined();
+    expect(view.readyForVoteCount).toBeUndefined();
+  });
+
+  it('voting: omits myAnswer for a player who has not answered', () => {
+    const round = baseRound({ answers: { p1: 'apple', p2: 'banana' } });
+    const state = sessionInPhase('voting', round);
+    const view = projectStateForPlayer(state, 'p3', NOW, resolver);
+    expect(view.myAnswer).toBeUndefined();
+    expect(view.answers).toEqual({ p1: 'apple', p2: 'banana' });
+  });
+
+  it('revealing: reveal payload populated with impostor identity, both questions, locked votes and outcome', () => {
+    const round = baseRound({
+      outcome: { winner: 'group', scoreDelta: { p2: 1, p3: 1 } }
+    });
+    const state = sessionInPhase('revealing', round);
+
+    const view = projectStateForPlayer(state, 'p3', NOW, resolver);
+    expect(view.reveal).toBeDefined();
+    expect(view.reveal?.impostorPlayerId).toBe('p1');
+    expect(view.reveal?.groupQuestion).toBe(PAIR.group_question);
+    expect(view.reveal?.impostorQuestion).toBe(PAIR.impostor_question);
+    expect(view.reveal?.lockedVotes).toEqual({ p2: 'p1' });
+    expect(view.reveal?.outcome.winner).toBe('group');
+    expect(view.answers).toEqual({ p1: 'apple', p2: 'banana', p3: 'cherry' });
+  });
+
+  it('revealing: reveal payload absent when the round has no outcome yet', () => {
+    const round = baseRound({ outcome: undefined });
+    const state = sessionInPhase('revealing', round);
+    const view = projectStateForPlayer(state, 'p1', NOW, resolver);
+    expect(view.reveal).toBeUndefined();
+  });
+
+  it('revealing: reveal payload uses empty strings for question text without a resolver', () => {
+    const round = baseRound({
+      outcome: { winner: 'impostor', scoreDelta: { p1: 2 } }
+    });
+    const state = sessionInPhase('revealing', round);
+    const view = projectStateForPlayer(state, 'p2', NOW);
+    expect(view.reveal?.groupQuestion).toBe('');
+    expect(view.reveal?.impostorQuestion).toBe('');
+    expect(view.reveal?.impostorPlayerId).toBe('p1');
+  });
+
+  it('finished: finalStandings sorted by descending score; reveal of the final round still visible', () => {
+    const round = baseRound({
+      outcome: { winner: 'impostor', scoreDelta: { p1: 2 } }
+    });
+    const state: Session = {
+      ...sessionInPhase('finished', round),
+      scores: { p1: 4, p2: 1, p3: 3 }
+    };
+    const view = projectStateForPlayer(state, 'p1', NOW, resolver);
+
+    expect(view.finalStandings).toEqual([
+      { playerId: 'p1', score: 4 },
+      { playerId: 'p3', score: 3 },
+      { playerId: 'p2', score: 1 }
+    ]);
+    expect(view.reveal?.impostorPlayerId).toBe('p1');
+    expect(view.answers).toEqual({ p1: 'apple', p2: 'banana', p3: 'cherry' });
+  });
+
+  it('cancelled: returns the minimal base snapshot with no round-specific fields', () => {
+    const state = sessionInPhase('cancelled');
+    const view = projectStateForPlayer(state, 'p2', NOW, resolver);
+    expect(view.phase).toBe('cancelled');
+    expect(view.myQuestion).toBeUndefined();
+    expect(view.myAnswer).toBeUndefined();
+    expect(view.answers).toBeUndefined();
+    expect(view.answersSubmittedCount).toBeUndefined();
+    expect(view.readyForVoteCount).toBeUndefined();
+    expect(view.votesLockedCount).toBeUndefined();
+    expect(view.reveal).toBeUndefined();
+    expect(view.finalStandings).toBeUndefined();
+    expect(view.players).toHaveLength(3);
+  });
+
+  it("does not leak other players' question text in any non-reveal phase", () => {
+    const phases: Session['phase'][] = ['answering', 'showing_answers', 'voting'];
+    for (const phase of phases) {
       const state = sessionInPhase(phase);
-      const view = projectStateForPlayer(state, 'p2', NOW);
-      expect(view.answers).toEqual({ p2: 'banana' });
-      expect(view.myAnswer).toBe('banana');
+      const impostorView = projectStateForPlayer(state, 'p1', NOW, resolver);
+      const groupView = projectStateForPlayer(state, 'p2', NOW, resolver);
+
+      expect(impostorView).not.toHaveProperty('groupQuestion');
+      expect(impostorView).not.toHaveProperty('impostorQuestion');
+      expect(groupView).not.toHaveProperty('groupQuestion');
+      expect(groupView).not.toHaveProperty('impostorQuestion');
+      expect(impostorView.reveal).toBeUndefined();
+      expect(groupView.reveal).toBeUndefined();
     }
   });
 
-  it('exposes every answer plus reveal payload in revealing/finished', () => {
-    const state = {
-      ...sessionInPhase('revealing'),
-      rounds: [
-        {
-          ...sessionInPhase('revealing').rounds[0]!,
-          outcome: { winner: 'group' as const, scoreDelta: { p2: 1, p3: 1 } }
-        }
-      ]
-    };
-    const view = projectStateForPlayer(state, 'p3', NOW);
-    expect(view.answers).toEqual({ p1: 'apple', p2: 'banana' });
-    expect(view.reveal?.impostorPlayerId).toBe('p1');
-    expect(view.reveal?.outcome.winner).toBe('group');
+  it('answering: hides other players answer contents even when some have submitted', () => {
+    const round = baseRound({ answers: { p1: 'apple', p3: 'cherry' } });
+    const state = sessionInPhase('answering', round);
+    const view = projectStateForPlayer(state, 'p2', NOW, resolver);
+    expect(view.answers).toBeUndefined();
+    expect(view.answersSubmittedCount).toBe(2);
   });
 
-  it('does not include other players` question text in any phase', () => {
-    const state = sessionInPhase('answering');
-    const viewNonImpostor = projectStateForPlayer(state, 'p2', NOW);
-    // Wave 2 stub does not yet attach myQuestion at all; the invariant we
-    // assert is that no other player's question contents leak through.
-    expect(viewNonImpostor).not.toHaveProperty('groupQuestion');
-    expect(viewNonImpostor).not.toHaveProperty('impostorQuestion');
+  it('voting: hides individual vote contents (no votes field on projection)', () => {
+    const round = baseRound({
+      votes: { p2: 'p1', p3: 'p1' },
+      lockedVotes: { p2: 'p1' }
+    });
+    const state = sessionInPhase('voting', round);
+    const view = projectStateForPlayer(state, 'p2', NOW, resolver);
+    expect(view).not.toHaveProperty('votes');
+    expect(view).not.toHaveProperty('lockedVotes');
+    expect(view.votesLockedCount).toBe(1);
+  });
+
+  it('is pure: repeated calls with the same inputs return equal snapshots without mutating state', () => {
+    const state = sessionInPhase('showing_answers');
+    const before = JSON.stringify(state);
+    const a = projectStateForPlayer(state, 'p1', NOW, resolver);
+    const b = projectStateForPlayer(state, 'p1', NOW, resolver);
+    expect(a).toEqual(b);
+    expect(JSON.stringify(state)).toBe(before);
+  });
+
+  it('always populates the required ClientVisibleState fields regardless of phase', () => {
+    const phases: Session['phase'][] = [
+      'lobby',
+      'answering',
+      'showing_answers',
+      'voting',
+      'revealing',
+      'finished',
+      'cancelled'
+    ];
+    for (const phase of phases) {
+      const round = baseRound({
+        outcome: { winner: 'group', scoreDelta: {} }
+      });
+      const state = sessionInPhase(phase, round);
+      const view = projectStateForPlayer(state, 'p2', NOW, resolver);
+      expect(view.protocol).toBe(PROTOCOL_VERSION);
+      expect(view.code).toBe('ABCDEF');
+      expect(view.phase).toBe(phase);
+      expect(view.hostPlayerId).toBe('p1');
+      expect(view.players).toBeDefined();
+      expect(view.selfId).toBe('p2');
+      expect(view.roundIndex).toBe(0);
+      expect(view.scores).toBeDefined();
+      expect(view.serverTime).toBe(NOW);
+    }
   });
 });

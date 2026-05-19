@@ -20,6 +20,26 @@ export interface HandlerContext {
   registry: ConnectionRegistry;
   broadcast: (session: Session) => void;
   now: () => number;
+  /**
+   * Optional callback that begins a new round. Supplied by the wiring layer
+   * in `buildServer` and closes over the question loader and round-runner.
+   * Handlers that need to advance the session (start-game, end-of-reveal)
+   * call this without needing to know about the loader directly.
+   */
+  beginRound?: (session: Session) => Session;
+  /**
+   * Optional callback invoked by the submit-answer handler after a successful
+   * write and broadcast. Supplied by the wiring layer; closes over the
+   * `AnswerCollector` which decides whether to transition the session to
+   * `showing_answers`. Handlers stay agnostic of the collector.
+   */
+  onAnswerSubmitted?: (session: Session) => void;
+  /**
+   * Optional callback invoked by the lock-vote handler after a successful
+   * write and broadcast. Closes over the `VoteTimer` (S-035) which decides
+   * whether to schedule the reveal countdown or arm the vote-window timeout.
+   */
+  onVoteLocked?: (session: Session) => void;
 }
 
 export type Handler<T extends ClientMessage> = (
@@ -33,6 +53,9 @@ export interface DispatcherOptions {
   broadcaster: Broadcaster;
   handlers?: HandlerRegistry;
   now?: () => number;
+  beginRound?: (session: Session) => Session;
+  onAnswerSubmitted?: (session: Session) => void;
+  onVoteLocked?: (session: Session) => void;
 }
 
 export interface DispatchContext {
@@ -54,6 +77,9 @@ export class Dispatcher {
   private readonly broadcaster: Broadcaster;
   private readonly handlers: HandlerRegistry;
   private readonly now: () => number;
+  private readonly beginRound: ((session: Session) => Session) | undefined;
+  private readonly onAnswerSubmitted: ((session: Session) => void) | undefined;
+  private readonly onVoteLocked: ((session: Session) => void) | undefined;
 
   constructor(options: DispatcherOptions) {
     this.store = options.store;
@@ -61,6 +87,9 @@ export class Dispatcher {
     this.broadcaster = options.broadcaster;
     this.handlers = options.handlers ?? defaultHandlers;
     this.now = options.now ?? Date.now;
+    this.beginRound = options.beginRound;
+    this.onAnswerSubmitted = options.onAnswerSubmitted;
+    this.onVoteLocked = options.onVoteLocked;
   }
 
   async handleFrame(ctx: DispatchContext, frame: string): Promise<void> {
@@ -102,7 +131,10 @@ export class Dispatcher {
       store: this.store,
       registry: this.registry,
       broadcast: (next) => this.broadcaster.broadcast(next),
-      now: this.now
+      now: this.now,
+      beginRound: this.beginRound,
+      onAnswerSubmitted: this.onAnswerSubmitted,
+      onVoteLocked: this.onVoteLocked
     };
 
     try {

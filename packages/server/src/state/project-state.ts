@@ -1,27 +1,45 @@
-// TODO(S-032): tighten projection per architecture §5.7 (hide other players'
-// questions/answers/votes per phase). Wave 2 ships a permissive stub that
-// already enforces the core invariant (own-only question contents); S-032
-// replaces the body with the full per-phase visibility table.
-
-import type { ClientVisibleState, Round, Session } from '@impostor/shared';
+import type {
+  ClientVisibleState,
+  FinalStanding,
+  QuestionPair,
+  Round,
+  RoundReveal,
+  Session
+} from '@impostor/shared';
 import { PROTOCOL_VERSION } from '@impostor/shared';
+
+/**
+ * Resolves a question pair by its id. Supplied at projection time so the pure
+ * projector can attach the player's own question text and the reveal payload's
+ * full question text without reaching for module state. A plain object or a
+ * `Map` both satisfy the shape; the broadcaster (or tests) decide which to use.
+ *
+ * Question text is intentionally optional. When absent, `myQuestion` is omitted
+ * and the reveal payload uses empty strings for the question text. This keeps
+ * the projector usable from call sites that don't yet have a loader wired in.
+ */
+export interface QuestionResolver {
+  getPair(id: string): QuestionPair | undefined;
+}
 
 /**
  * Project a session to the slice visible to one specific player.
  *
- * Wave 2 stub: returns the full state for every player except the question
- * field, which is masked to `own only` so an impostor's question cannot leak
- * to non-impostors. S-032 will replace this with the per-phase visibility
- * table from ARCHITECTURE.md §5.7 and §8.3.
+ * Pure: no side effects, no clock reads, no global state. Implements the
+ * per-phase visibility table in ARCHITECTURE.md §8.3 with one deliberate
+ * deviation: during `showing_answers` every player's answer is exposed
+ * (the "hold up your phone" reveal pattern carries the answers into voting
+ * so they remain visible there too). The impostor's projection in
+ * `showing_answers` is structurally identical to a non-impostor's so nothing
+ * in the snapshot can fingerprint the impostor before the reveal phase.
  */
 export function projectStateForPlayer(
   state: Session,
   playerId: string,
-  now: number
+  now: number,
+  questions?: QuestionResolver
 ): ClientVisibleState {
-  const currentRound: Round | undefined = state.rounds[state.roundIndex];
-
-  const projection: ClientVisibleState = {
+  const base: ClientVisibleState = {
     protocol: PROTOCOL_VERSION,
     code: state.code,
     phase: state.phase,
@@ -33,52 +51,105 @@ export function projectStateForPlayer(
     serverTime: now
   };
 
-  if (!currentRound) return projection;
-
-  // TODO(S-032): only attach `myQuestion` in phases where a question is in play.
-  // Wave 2 stub: the question text is not stored on the session yet (the
-  // round-runner ships in S-030), so projection of question text is deferred.
-  // The own-only invariant is satisfied because the projection never includes
-  // `groupQuestion` or `impostorQuestion` outside the reveal payload.
-
-  if (currentRound.impostorPlayerId === playerId) {
-    // Reserved so S-032 can attach myQuestion from the impostor pool.
+  if (state.phase === 'lobby') {
+    return { ...base, scores: zeroScores(state.scores) };
   }
 
-  const submittedCount = Object.keys(currentRound.answers).length;
-  projection.answersSubmittedCount = submittedCount;
-
-  const ownAnswer = currentRound.answers[playerId];
-  if (ownAnswer !== undefined) {
-    projection.myAnswer = ownAnswer;
+  if (state.phase === 'cancelled') {
+    return base;
   }
 
-  if (currentRound.readyForVote.length > 0) {
-    projection.readyForVoteCount = currentRound.readyForVote.length;
+  const round: Round | undefined = state.rounds[state.roundIndex];
+  if (!round) return base;
+
+  const isImpostor = round.impostorPlayerId === playerId;
+  const myQuestion = resolveMyQuestion(round, isImpostor, questions);
+
+  if (state.phase === 'answering') {
+    return {
+      ...base,
+      ...(myQuestion !== undefined ? { myQuestion } : {}),
+      answersSubmittedCount: Object.keys(round.answers).length
+    };
   }
 
-  if (Object.keys(currentRound.lockedVotes).length > 0) {
-    projection.votesLockedCount = Object.keys(currentRound.lockedVotes).length;
+  if (state.phase === 'showing_answers') {
+    return {
+      ...base,
+      ...(myQuestion !== undefined ? { myQuestion } : {}),
+      answers: { ...round.answers },
+      readyForVoteCount: round.readyForVote.length
+    };
   }
 
-  if (state.phase === 'showing_answers' || state.phase === 'voting') {
-    // Per architecture §5.7, only the player's own answer is revealed here.
-    if (ownAnswer !== undefined) {
-      projection.answers = { [playerId]: ownAnswer };
-    }
-  } else if (state.phase === 'revealing' || state.phase === 'finished') {
-    projection.answers = { ...currentRound.answers };
-    if (currentRound.outcome) {
-      projection.reveal = {
-        impostorPlayerId: currentRound.impostorPlayerId,
-        // Question text is filled in by S-032/S-030 once a question loader exists.
-        groupQuestion: '',
-        impostorQuestion: '',
-        lockedVotes: { ...currentRound.lockedVotes },
-        outcome: currentRound.outcome
-      };
-    }
+  if (state.phase === 'voting') {
+    const ownAnswer = round.answers[playerId];
+    return {
+      ...base,
+      ...(myQuestion !== undefined ? { myQuestion } : {}),
+      ...(ownAnswer !== undefined ? { myAnswer: ownAnswer } : {}),
+      answers: { ...round.answers },
+      votesLockedCount: Object.keys(round.lockedVotes).length
+    };
   }
 
-  return projection;
+  if (state.phase === 'revealing') {
+    const ownAnswer = round.answers[playerId];
+    return {
+      ...base,
+      ...(ownAnswer !== undefined ? { myAnswer: ownAnswer } : {}),
+      answers: { ...round.answers },
+      reveal: buildReveal(round, questions)
+    };
+  }
+
+  if (state.phase === 'finished') {
+    const ownAnswer = round.answers[playerId];
+    return {
+      ...base,
+      ...(ownAnswer !== undefined ? { myAnswer: ownAnswer } : {}),
+      answers: { ...round.answers },
+      reveal: buildReveal(round, questions),
+      finalStandings: buildFinalStandings(state)
+    };
+  }
+
+  return base;
+}
+
+function resolveMyQuestion(
+  round: Round,
+  isImpostor: boolean,
+  questions?: QuestionResolver
+): string | undefined {
+  if (!questions) return undefined;
+  const id = isImpostor ? round.impostorQuestionId : round.groupQuestionId;
+  const pair = questions.getPair(id);
+  if (!pair) return undefined;
+  return isImpostor ? pair.impostor_question : pair.group_question;
+}
+
+function buildReveal(round: Round, questions?: QuestionResolver): RoundReveal | undefined {
+  if (!round.outcome) return undefined;
+  const groupPair = questions?.getPair(round.groupQuestionId);
+  const impostorPair = questions?.getPair(round.impostorQuestionId);
+  return {
+    impostorPlayerId: round.impostorPlayerId,
+    groupQuestion: groupPair?.group_question ?? '',
+    impostorQuestion: impostorPair?.impostor_question ?? '',
+    lockedVotes: { ...round.lockedVotes },
+    outcome: round.outcome
+  };
+}
+
+function buildFinalStandings(state: Session): FinalStanding[] {
+  return state.players
+    .map((p) => ({ playerId: p.id, score: state.scores[p.id] ?? 0 }))
+    .sort((a, b) => b.score - a.score);
+}
+
+function zeroScores(scores: Record<string, number>): Record<string, number> {
+  const zeroed: Record<string, number> = {};
+  for (const id of Object.keys(scores)) zeroed[id] = 0;
+  return zeroed;
 }

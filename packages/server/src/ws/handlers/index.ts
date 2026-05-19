@@ -14,6 +14,7 @@ import { castVoteHandler } from './cast-vote.js';
 import { leaveHandler } from './leave.js';
 import { lockVoteHandler } from './lock-vote.js';
 import { readyForVoteHandler } from './ready-for-vote.js';
+import { requestRematchHandler } from './request-rematch.js';
 import { startGameHandler } from './start-game.js';
 import { submitAnswerHandler } from './submit-answer.js';
 
@@ -28,6 +29,7 @@ export const handlerRegistry: HandlerRegistry = {
   leave: leaveHandler,
   lock_vote: lockVoteHandler,
   ready_for_vote: readyForVoteHandler,
+  request_rematch: requestRematchHandler,
   start_game: startGameHandler,
   submit_answer: submitAnswerHandler
 };

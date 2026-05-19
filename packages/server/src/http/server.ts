@@ -6,11 +6,13 @@ import fastifyStatic from '@fastify/static';
 import type { HealthResponse, Session } from '@impostor/shared';
 import { SessionStore } from '../state/session-store.js';
 import { ConnectionRegistry } from '../state/connection-registry.js';
+import { ExpirySweeper } from '../state/expiry.js';
 import { Broadcaster } from '../ws/broadcaster.js';
 import { registerWsServer } from '../ws/server.js';
 import { Dispatcher } from '../ws/dispatcher.js';
 import { QuestionLoader } from '../content/question-loader.js';
 import { AnswerCollector } from '../game/answer-collector.js';
+import { EndGameOrchestrator } from '../game/end-game.js';
 import { beginRound } from '../game/round-runner.js';
 import { computeRoundOutcome } from '../game/scoring.js';
 import { VoteTimer } from '../game/vote-timer.js';
@@ -29,6 +31,7 @@ export interface BuiltServer {
   store: SessionStore;
   registry: ConnectionRegistry;
   broadcaster: Broadcaster;
+  sweeper: ExpirySweeper;
   bootEpochMs: number;
 }
 
@@ -48,13 +51,24 @@ export async function buildServer(options: BuildServerOptions = {}): Promise<Bui
   const store = new SessionStore();
   const registry = new ConnectionRegistry();
   const broadcaster = new Broadcaster({ registry });
+  const sweeper = new ExpirySweeper({ store, broadcaster, registry });
   const questionLoader = new QuestionLoader();
 
   const beginRoundClosure = (session: Session): Session =>
     beginRound(session, { store, broadcaster, questionLoader });
 
   const answerCollector = new AnswerCollector({ store, broadcaster });
-  const voteTimer = new VoteTimer({ store, broadcaster, scoring: computeRoundOutcome });
+  const endGame = new EndGameOrchestrator({
+    store,
+    broadcaster,
+    beginRound: beginRoundClosure
+  });
+  const voteTimer = new VoteTimer({
+    store,
+    broadcaster,
+    scoring: computeRoundOutcome,
+    onRoundRevealed: (session) => endGame.onRoundRevealed(session)
+  });
 
   const dispatcher = new Dispatcher({
     store,
@@ -108,7 +122,13 @@ export async function buildServer(options: BuildServerOptions = {}): Promise<Bui
     app.log.warn(`Static asset directory ${staticRoot} not found; web client will not be served`);
   }
 
-  return { app, store, registry, broadcaster, bootEpochMs };
+  sweeper.start();
+  app.addHook('onClose', (_instance, done) => {
+    sweeper.stop();
+    done();
+  });
+
+  return { app, store, registry, broadcaster, sweeper, bootEpochMs };
 }
 
 /** Best-effort path to the bundled web client's `dist` directory. */

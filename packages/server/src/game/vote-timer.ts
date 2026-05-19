@@ -24,6 +24,13 @@ export interface VoteTimerOptions {
   store: SessionStore;
   broadcaster: VoteBroadcaster;
   scoring: ScoringFn;
+  /**
+   * Optional callback invoked after `REVEAL_ROUND` has been dispatched and the
+   * resulting session is broadcast. Wired by `buildServer` to the
+   * `EndGameOrchestrator` (S-040) which decides whether to advance to the next
+   * round or end the game once the inter-round pause elapses.
+   */
+  onRoundRevealed?: (session: Session) => void;
   /** Injectable wall clock; defaults to `Date.now`. Used as the reducer's `now`. */
   now?: () => number;
 }
@@ -47,6 +54,7 @@ export class VoteTimer {
   private readonly broadcaster: VoteBroadcaster;
   private readonly scoring: ScoringFn;
   private readonly now: () => number;
+  private readonly onRoundRevealed: ((session: Session) => void) | undefined;
   private readonly timeoutHandles = new Map<string, ReturnType<typeof setTimeout>>();
   private readonly countdownHandles = new Map<string, ReturnType<typeof setTimeout>>();
 
@@ -55,6 +63,7 @@ export class VoteTimer {
     this.broadcaster = options.broadcaster;
     this.scoring = options.scoring;
     this.now = options.now ?? Date.now;
+    this.onRoundRevealed = options.onRoundRevealed;
   }
 
   /**
@@ -138,6 +147,7 @@ export class VoteTimer {
     if (next === current) return;
     this.store.set(code, next);
     this.broadcaster.broadcast(next);
+    this.onRoundRevealed?.(next);
   }
 }
 

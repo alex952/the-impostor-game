@@ -39,7 +39,7 @@ describe('CreateGameScreen', () => {
     const user = userEvent.setup();
     const onCreated = vi.fn();
 
-    render(<CreateGameScreen onCreated={onCreated} />);
+    render(<CreateGameScreen onCreated={onCreated} locale="en-GB" />);
 
     await user.type(screen.getByLabelText('Your name'), 'Alice');
     await user.click(screen.getByRole('button', { name: /create/i }));
@@ -47,14 +47,14 @@ describe('CreateGameScreen', () => {
     await waitFor(() => {
       expect(onCreated).toHaveBeenCalledWith(validResponse, 'Alice');
     });
-    expect(mockedCreateSession).toHaveBeenCalledWith('Alice');
+    expect(mockedCreateSession).toHaveBeenCalledWith('Alice', 'en-GB');
     expect(localStorage.getItem('impostor.displayName')).toBe('Alice');
   });
 
   it('pre-fills the name from localStorage', () => {
     localStorage.setItem('impostor.displayName', 'Stored');
 
-    render(<CreateGameScreen onCreated={vi.fn()} />);
+    render(<CreateGameScreen onCreated={vi.fn()} locale="en-GB" />);
 
     expect(screen.getByLabelText<HTMLInputElement>('Your name').value).toBe('Stored');
   });
@@ -66,7 +66,7 @@ describe('CreateGameScreen', () => {
     const user = userEvent.setup();
     const onCreated = vi.fn();
 
-    render(<CreateGameScreen onCreated={onCreated} />);
+    render(<CreateGameScreen onCreated={onCreated} locale="en-GB" />);
 
     await user.type(screen.getByLabelText('Your name'), 'Alice');
     await user.click(screen.getByRole('button', { name: /create/i }));
@@ -80,7 +80,7 @@ describe('CreateGameScreen', () => {
     const user = userEvent.setup();
     const onCreated = vi.fn();
 
-    render(<CreateGameScreen onCreated={onCreated} />);
+    render(<CreateGameScreen onCreated={onCreated} locale="en-GB" />);
 
     await user.click(screen.getByRole('button', { name: /create/i }));
 
@@ -105,7 +105,7 @@ describe('CreateGameScreen', () => {
     mockedCreateSession.mockImplementationOnce(() => deferred.promise);
     const user = userEvent.setup();
 
-    render(<CreateGameScreen onCreated={vi.fn()} />);
+    render(<CreateGameScreen onCreated={vi.fn()} locale="en-GB" />);
 
     await user.type(screen.getByLabelText('Your name'), 'Alice');
     const button = screen.getByRole('button', { name: /create/i });

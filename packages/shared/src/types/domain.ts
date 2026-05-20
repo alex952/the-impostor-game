@@ -19,6 +19,14 @@ export type GamePhase =
   | 'finished'
   | 'cancelled';
 
+/**
+ * Locale of a session. Drives both the language of the question pool the
+ * server selects from and the language the client renders its UI in once a
+ * session is joined. The pre-session UI uses the user's stored locale
+ * (falling back to the browser locale).
+ */
+export type Locale = 'en-GB' | 'es-ES';
+
 /** A player in a session. */
 export interface Player {
   /** Server-generated UUID v4. Stable across reconnects. */
@@ -85,6 +93,8 @@ export interface Session {
   scores: Record<string, number>;
   /** Epoch ms of the most recent activity; drives expiry. */
   lastActivityAt: number;
+  /** Locale chosen by the host at session creation. */
+  language: Locale;
 }
 
 /** Final standings entry, used at game over. */
@@ -124,6 +134,8 @@ export interface ClientVisibleState {
   selfId: string;
   /** Index of the current round, 0..TOTAL_ROUNDS-1. */
   roundIndex: number;
+  /** Locale the session is running in; clients render UI in this locale. */
+  language: Locale;
   /** The recipient's own question for the current round, if applicable. */
   myQuestion?: string;
   /** The recipient's own submitted answer (mirrored back once submitted). */

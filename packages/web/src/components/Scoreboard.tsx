@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { Player } from '@impostor/shared';
+import { useT } from '../i18n';
 
 interface ScoreboardProps {
   players: Player[];
@@ -93,6 +94,7 @@ export function Scoreboard({
   selfId,
   highlightLeader = false
 }: ScoreboardProps): JSX.Element {
+  const t = useT();
   const rows = buildRows(players, scores);
   const topScore = rows.length > 0 ? rows[0]?.score : undefined;
 
@@ -118,18 +120,18 @@ export function Scoreboard({
             data-self={isSelf ? 'true' : 'false'}
             style={rowStyle}
           >
-            <span style={rankStyle} aria-label={`Rank ${String(row.rank)}`}>
+            <span style={rankStyle} aria-label={t('common.rank_label', { rank: row.rank })}>
               {row.rank}
             </span>
             <span style={nameStyle}>
               {row.player.name}
               {isSelf ? (
                 <span data-testid="scoreboard-self-indicator" style={selfIndicatorStyle}>
-                  you
+                  {t('common.scoreboard.self')}
                 </span>
               ) : null}
             </span>
-            <span style={scoreStyle} aria-label={`${String(row.score)} points`}>
+            <span style={scoreStyle} aria-label={t('common.points_label', { score: row.score })}>
               {row.score}
             </span>
           </li>

@@ -1,9 +1,10 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
-import type { CreateSessionResponse } from '@impostor/shared';
+import type { CreateSessionResponse, Locale } from '@impostor/shared';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { Heading } from '../components/Heading';
 import { TextInput } from '../components/TextInput';
+import { useT, type Translate } from '../i18n';
 import { createSession, SessionClientError } from '../lib/sessionClient';
 
 const DISPLAY_NAME_KEY = 'impostor.displayName';
@@ -11,6 +12,7 @@ const MAX_NAME_LENGTH = 16;
 
 export interface CreateGameProps {
   onCreated: (response: CreateSessionResponse, name: string) => void;
+  locale: Locale;
 }
 
 function readStoredName(): string {
@@ -30,17 +32,13 @@ function persistName(name: string): void {
   }
 }
 
-function messageForError(err: unknown): string {
+function messageForError(err: unknown, t: Translate): string {
   if (err instanceof SessionClientError) {
-    if (err.status === 429) {
-      return 'The server is busy. Please wait a moment and try again.';
-    }
-    if (err.code === 'network_error') {
-      return 'Could not reach the server. Check your connection and try again.';
-    }
+    if (err.status === 429) return t('create.error.rate_limited');
+    if (err.code === 'network_error') return t('create.error.network');
     return err.message;
   }
-  return 'Something went wrong. Please try again.';
+  return t('create.error.generic');
 }
 
 const rootStyle: React.CSSProperties = {
@@ -74,7 +72,8 @@ const errorStyle: React.CSSProperties = {
   textAlign: 'center'
 };
 
-export function CreateGameScreen({ onCreated }: CreateGameProps): JSX.Element {
+export function CreateGameScreen({ onCreated, locale }: CreateGameProps): JSX.Element {
+  const t = useT();
   const [name, setName] = useState<string>(readStoredName);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState<boolean>(false);
@@ -88,22 +87,22 @@ export function CreateGameScreen({ onCreated }: CreateGameProps): JSX.Element {
     event.preventDefault();
     const trimmed = name.trim();
     if (trimmed === '') {
-      setError('Please enter a name.');
+      setError(t('create.error.empty_name'));
       return;
     }
     if (trimmed.length > MAX_NAME_LENGTH) {
-      setError(`Name must be ${String(MAX_NAME_LENGTH)} characters or fewer.`);
+      setError(t('create.error.name_too_long', { max: MAX_NAME_LENGTH }));
       return;
     }
 
     setSubmitting(true);
     setError(null);
     try {
-      const response = await createSession(trimmed);
+      const response = await createSession(trimmed, locale);
       persistName(trimmed);
       onCreated(response, trimmed);
     } catch (caught) {
-      setError(messageForError(caught));
+      setError(messageForError(caught, t));
     } finally {
       setSubmitting(false);
     }
@@ -112,7 +111,7 @@ export function CreateGameScreen({ onCreated }: CreateGameProps): JSX.Element {
   return (
     <div data-testid="screen-create-game" style={rootStyle}>
       <Card style={cardStyle}>
-        <Heading level={1}>Create a game</Heading>
+        <Heading level={1}>{t('create.title')}</Heading>
         <form
           onSubmit={(event) => {
             void handleSubmit(event);
@@ -121,7 +120,7 @@ export function CreateGameScreen({ onCreated }: CreateGameProps): JSX.Element {
           noValidate
         >
           <TextInput
-            label="Your name"
+            label={t('create.name_label')}
             value={name}
             onChange={handleNameChange}
             maxLength={MAX_NAME_LENGTH}
@@ -135,7 +134,7 @@ export function CreateGameScreen({ onCreated }: CreateGameProps): JSX.Element {
             </div>
           ) : null}
           <Button type="submit" disabled={submitting}>
-            {submitting ? 'Creating...' : 'Create'}
+            {submitting ? t('create.submitting') : t('create.submit')}
           </Button>
         </form>
       </Card>

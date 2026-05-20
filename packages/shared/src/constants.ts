@@ -66,3 +66,9 @@ export const WS_FRAME_MAX_BYTES = 8 * 1024;
 
 /** Default per-player message rate limit, in requests per minute. */
 export const RATE_LIMIT_DEFAULT_RPM = 10 as const;
+
+/** Supported locales. The order is the order shown in the language picker. */
+export const SUPPORTED_LOCALES = ['en-GB', 'es-ES'] as const;
+
+/** Fallback locale when none is provided or the requested locale is unsupported. */
+export const DEFAULT_LOCALE = 'en-GB' as const;

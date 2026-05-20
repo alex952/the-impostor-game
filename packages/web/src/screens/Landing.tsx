@@ -1,12 +1,17 @@
+import type { Locale } from '@impostor/shared';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { Heading } from '../components/Heading';
+import { LanguagePicker } from '../components/LanguagePicker';
+import { useT } from '../i18n';
 
 const DISPLAY_NAME_KEY = 'impostor.displayName';
 
 interface LandingProps {
   onStart: () => void;
   onJoin: () => void;
+  locale: Locale;
+  onLocaleChange: (next: Locale) => void;
 }
 
 const rootStyle: React.CSSProperties = {
@@ -63,14 +68,15 @@ function readStoredDisplayName(): string | null {
   }
 }
 
-export function Landing({ onStart, onJoin }: LandingProps): JSX.Element {
+export function Landing({ onStart, onJoin, locale, onLocaleChange }: LandingProps): JSX.Element {
+  const t = useT();
   const storedDisplayName = readStoredDisplayName();
 
   return (
     <div data-testid="screen-landing" style={rootStyle}>
       <Card style={cardStyle} data-stored-display-name={storedDisplayName ?? ''}>
-        <Heading level={1}>Impostor</Heading>
-        <p style={taglineStyle}>A party game of clever answers and quiet suspicion.</p>
+        <Heading level={1}>{t('landing.title')}</Heading>
+        <p style={taglineStyle}>{t('landing.tagline')}</p>
         <div style={actionRowStyle}>
           <Button
             variant="primary"
@@ -78,7 +84,7 @@ export function Landing({ onStart, onJoin }: LandingProps): JSX.Element {
             style={actionButtonStyle}
             data-testid="landing-start"
           >
-            Start a game
+            {t('landing.start')}
           </Button>
           <Button
             variant="secondary"
@@ -86,9 +92,10 @@ export function Landing({ onStart, onJoin }: LandingProps): JSX.Element {
             style={actionButtonStyle}
             data-testid="landing-join"
           >
-            Join a game
+            {t('landing.join')}
           </Button>
         </div>
+        <LanguagePicker value={locale} onChange={onLocaleChange} />
       </Card>
     </div>
   );

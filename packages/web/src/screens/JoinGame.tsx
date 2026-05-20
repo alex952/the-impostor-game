@@ -3,13 +3,14 @@ import {
   DISPLAY_NAME_MAX_LENGTH,
   DISPLAY_NAME_MIN_LENGTH,
   SHORT_CODE_CHARSET,
-  SHORT_CODE_LENGTH,
-  type JoinSessionResponse
+  SHORT_CODE_LENGTH
 } from '@impostor/shared';
+import type { JoinSessionResponse } from '@impostor/shared';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { Heading } from '../components/Heading';
 import { TextInput } from '../components/TextInput';
+import { useT, type Translate } from '../i18n';
 import { joinSession, SessionClientError } from '../lib/sessionClient';
 
 const DISPLAY_NAME_STORAGE_KEY = 'impostor.displayName';
@@ -18,16 +19,18 @@ const codeCharsetSet = new Set(SHORT_CODE_CHARSET.split(''));
 
 const codePattern = new RegExp(`^[${SHORT_CODE_CHARSET}]{${String(SHORT_CODE_LENGTH)}}$`, 'u');
 
-const errorMessageByCode: Record<string, string> = {
-  session_not_found: 'We could not find that game',
-  session_not_joinable: 'That game has already started',
-  name_taken: 'Someone in this game is already called that',
-  session_full: 'That game is full',
-  rate_limited: 'Please wait a moment and try again'
+const errorKeyByCode: Record<string, string> = {
+  session_not_found: 'join.error.not_found',
+  session_not_joinable: 'join.error.not_joinable',
+  name_taken: 'join.error.name_taken',
+  session_full: 'join.error.full',
+  rate_limited: 'join.error.rate_limited'
 };
 
-function messageForError(error: SessionClientError): string {
-  return errorMessageByCode[error.code] ?? 'Something went wrong, please try again';
+function messageForError(error: SessionClientError, t: Translate): string {
+  const key = errorKeyByCode[error.code];
+  if (key !== undefined) return t(key);
+  return t('join.error.generic');
 }
 
 function normaliseCode(value: string): string {
@@ -107,6 +110,8 @@ const errorStyle: React.CSSProperties = {
 };
 
 export function JoinGameScreen({ onJoined, initialCode }: JoinGameProps): JSX.Element {
+  const t = useT();
+
   const prefilledCode = useMemo<string | null>(() => {
     if (typeof initialCode === 'string' && initialCode.length > 0) {
       const candidate = normaliseCode(initialCode);
@@ -148,11 +153,11 @@ export function JoinGameScreen({ onJoined, initialCode }: JoinGameProps): JSX.El
     const normalisedCode = normaliseCode(code);
 
     if (!isValidCode(normalisedCode)) {
-      setErrorMessage('Enter a 6-character game code');
+      setErrorMessage(t('join.error.code_invalid'));
       return;
     }
     if (!isValidName(trimmedName)) {
-      setErrorMessage('Enter a name between 1 and 16 characters');
+      setErrorMessage(t('join.error.name_invalid'));
       return;
     }
 
@@ -164,9 +169,9 @@ export function JoinGameScreen({ onJoined, initialCode }: JoinGameProps): JSX.El
       onJoined(response, normalisedCode, trimmedName);
     } catch (cause) {
       if (cause instanceof SessionClientError) {
-        setErrorMessage(messageForError(cause));
+        setErrorMessage(messageForError(cause, t));
       } else {
-        setErrorMessage('Something went wrong, please try again');
+        setErrorMessage(t('join.error.generic'));
       }
       setSubmitting(false);
     }
@@ -178,7 +183,7 @@ export function JoinGameScreen({ onJoined, initialCode }: JoinGameProps): JSX.El
   return (
     <div data-testid="screen-join-game" style={rootStyle}>
       <Card style={cardStyle}>
-        <Heading level={1}>Join a game</Heading>
+        <Heading level={1}>{t('join.title')}</Heading>
         <form
           style={formStyle}
           onSubmit={(event) => {
@@ -187,7 +192,7 @@ export function JoinGameScreen({ onJoined, initialCode }: JoinGameProps): JSX.El
           noValidate
         >
           <TextInput
-            label="Game code"
+            label={t('join.code_label')}
             value={code}
             onChange={(event) => {
               handleCodeChange(event.target.value);
@@ -199,17 +204,17 @@ export function JoinGameScreen({ onJoined, initialCode }: JoinGameProps): JSX.El
             spellCheck={false}
             inputMode="text"
             maxLength={SHORT_CODE_LENGTH}
-            placeholder="ABC123"
+            placeholder={t('join.code_placeholder')}
             aria-invalid={code.length > 0 && !isValidCode(normaliseCode(code))}
           />
           <TextInput
-            label="Your name"
+            label={t('join.name_label')}
             value={name}
             onChange={(event) => {
               handleNameChange(event.target.value);
             }}
             maxLength={DISPLAY_NAME_MAX_LENGTH}
-            placeholder="Name"
+            placeholder={t('join.name_placeholder')}
             aria-invalid={name.length > 0 && !isValidName(trimmedName)}
           />
           {errorMessage !== null ? (
@@ -218,7 +223,7 @@ export function JoinGameScreen({ onJoined, initialCode }: JoinGameProps): JSX.El
             </p>
           ) : null}
           <Button type="submit" disabled={!canSubmit}>
-            {submitting ? 'Joining...' : 'Join'}
+            {submitting ? t('join.submitting') : t('join.submit')}
           </Button>
         </form>
       </Card>

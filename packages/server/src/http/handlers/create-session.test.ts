@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import Fastify, { type FastifyInstance } from 'fastify';
-import { CreateSessionResponseSchema, ErrorEnvelopeSchema } from '@impostor/shared';
+import { CreateSessionResponseSchema, DEFAULT_LOCALE, ErrorEnvelopeSchema } from '@impostor/shared';
 import { SessionStore } from '../../state/session-store.js';
 import { registerCreateSessionRoute } from './create-session.js';
 
@@ -214,5 +214,49 @@ describe('POST /sessions', () => {
     expect(res.statusCode).toBe(201);
     const body = CreateSessionResponseSchema.parse(res.json());
     expect(body.joinUrl).toBe(`https://custom.example.com:8443/?code=${body.code}`);
+  });
+
+  it('defaults the session language to DEFAULT_LOCALE when language is omitted', async () => {
+    const { app, store } = ensureHarness();
+    const res = await app.inject({
+      method: 'POST',
+      url: '/sessions',
+      payload: { hostName: 'Ada' },
+      headers: { host: 'play.impostor.app' }
+    });
+
+    expect(res.statusCode).toBe(201);
+    const body = CreateSessionResponseSchema.parse(res.json());
+    const session = store.get(body.code);
+    expect(session?.language).toBe(DEFAULT_LOCALE);
+  });
+
+  it('uses the host-provided language when specified', async () => {
+    const { app, store } = ensureHarness();
+    const res = await app.inject({
+      method: 'POST',
+      url: '/sessions',
+      payload: { hostName: 'Ada', language: 'es-ES' },
+      headers: { host: 'play.impostor.app' }
+    });
+
+    expect(res.statusCode).toBe(201);
+    const body = CreateSessionResponseSchema.parse(res.json());
+    const session = store.get(body.code);
+    expect(session?.language).toBe('es-ES');
+  });
+
+  it('rejects unsupported locales with invalid_request', async () => {
+    const { app } = ensureHarness();
+    const res = await app.inject({
+      method: 'POST',
+      url: '/sessions',
+      payload: { hostName: 'Ada', language: 'fr-FR' },
+      headers: { host: 'play.impostor.app' }
+    });
+
+    expect(res.statusCode).toBe(400);
+    const body = ErrorEnvelopeSchema.parse(res.json());
+    expect(body.code).toBe('invalid_request');
   });
 });

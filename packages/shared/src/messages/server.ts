@@ -16,6 +16,7 @@ import type {
   ClientVisibleState,
   FinalStanding,
   GamePhase,
+  Locale,
   Player,
   RoundOutcome,
   RoundReveal
@@ -31,6 +32,9 @@ const gamePhaseSchema: z.ZodType<GamePhase> = z.union([
   z.literal('finished'),
   z.literal('cancelled')
 ]);
+
+/** Mirror of `Locale` from `../types/domain`. */
+const localeSchema: z.ZodType<Locale> = z.union([z.literal('en-GB'), z.literal('es-ES')]);
 
 /** Mirror of `Player` from `../types/domain`. */
 const playerSchema: z.ZodType<Player> = z.object({
@@ -74,6 +78,7 @@ const clientVisibleStateSchema: z.ZodType<ClientVisibleState> = z.object({
   players: z.array(playerSchema),
   selfId: z.string(),
   roundIndex: z.number(),
+  language: localeSchema,
   myQuestion: z.string().optional(),
   myAnswer: z.string().optional(),
   answersSubmittedCount: z.number().optional(),

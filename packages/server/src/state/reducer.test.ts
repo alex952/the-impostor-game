@@ -26,7 +26,8 @@ function makeLobby(playerCount = 3): Session {
     roundIndex: 0,
     rounds: [],
     scores: Object.fromEntries(players.map((p) => [p.id, 0])),
-    lastActivityAt: NOW
+    lastActivityAt: NOW,
+    language: 'en-GB'
   };
 }
 

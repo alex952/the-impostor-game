@@ -1,6 +1,7 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import {
   CreateSessionRequestSchema,
+  DEFAULT_LOCALE,
   type CreateSessionResponse,
   type ErrorEnvelope
 } from '@impostor/shared';
@@ -75,7 +76,9 @@ export function registerCreateSessionRoute(app: FastifyInstance, deps: CreateSes
       return sendError(reply, 400, { code: 'invalid_request', message });
     }
 
-    const { session, hostToken } = store.create(parsed.data.hostName, now());
+    const language = parsed.data.language ?? DEFAULT_LOCALE;
+    const { session, hostToken } = store.create(parsed.data.hostName, now(), language);
+    req.log.info({ code: session.code, language: session.language }, 'session created');
     const body: CreateSessionResponse = {
       code: session.code,
       joinUrl: resolveJoinUrl(req, session.code),

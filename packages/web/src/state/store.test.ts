@@ -17,6 +17,7 @@ function makeState(over: Partial<ClientVisibleState> = {}): ClientVisibleState {
     roundIndex: 0,
     scores: { p1: 0, p2: 0 },
     serverTime: 100,
+    language: 'en-GB',
     ...over
   };
 }

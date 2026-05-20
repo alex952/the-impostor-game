@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useT } from '../i18n';
 import { requestWakeLock, useOrientation } from '../lib/orientation';
 
 interface WakeLockSentinelLike {
@@ -29,6 +30,7 @@ const isTouchDevice = (): boolean => {
 };
 
 export function RotateOverlay(): JSX.Element | null {
+  const t = useT();
   const orientation = useOrientation();
   const sentinelRef = useRef<WakeLockSentinelLike | null>(null);
 
@@ -69,7 +71,7 @@ export function RotateOverlay(): JSX.Element | null {
         <path d="M8 3l-3 3 3 3" />
         <path d="M16 21l3-3-3-3" />
       </svg>
-      <p>Please rotate your device to landscape</p>
+      <p>{t('common.rotate_message')}</p>
     </div>
   );
 }

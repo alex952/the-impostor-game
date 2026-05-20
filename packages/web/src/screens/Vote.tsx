@@ -3,6 +3,7 @@ import type { Player } from '@impostor/shared';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { Heading } from '../components/Heading';
+import { useT } from '../i18n';
 import { useGameStore } from '../state/store';
 import { selectMyPlayer, selectPlayers, selectServerState } from '../state/selectors';
 
@@ -108,6 +109,7 @@ function SuspectChip({ player, selected, locked, onSelect }: SuspectChipProps): 
 }
 
 export function VoteScreen({ onCastVote, onLockVote }: VoteProps = {}): JSX.Element {
+  const t = useT();
   const players = useGameStore(selectPlayers);
   const me = useGameStore(selectMyPlayer);
   const state = useGameStore(selectServerState);
@@ -134,7 +136,7 @@ export function VoteScreen({ onCastVote, onLockVote }: VoteProps = {}): JSX.Elem
   return (
     <div data-testid="screen-vote" style={rootStyle}>
       <Card style={cardStyle}>
-        <Heading level={2}>Who&apos;s the impostor?</Heading>
+        <Heading level={2}>{t('vote.title')}</Heading>
         <div data-testid="vote-picker" style={pickerStyle}>
           {suspects.map((p) => (
             <SuspectChip
@@ -148,14 +150,14 @@ export function VoteScreen({ onCastVote, onLockVote }: VoteProps = {}): JSX.Elem
         </div>
         <div style={footerStyle}>
           <p data-testid="vote-status" style={statusStyle}>
-            {lockedCount} of {totalPlayers} players locked
+            {t('vote.locked_count', { locked: lockedCount, total: totalPlayers })}
           </p>
           <Button
             onClick={handleLock}
             disabled={locked || selectedId === null}
             data-testid="vote-lock-button"
           >
-            {locked ? 'Locked' : 'Lock in'}
+            {locked ? t('vote.locked') : t('vote.lock')}
           </Button>
         </div>
       </Card>

@@ -102,7 +102,8 @@ function makeStateMessage(): ServerMessage {
       selfId: 'p1',
       roundIndex: 0,
       scores: {},
-      serverTime: 1
+      serverTime: 1,
+      language: 'en-GB'
     }
   };
 }

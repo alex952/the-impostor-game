@@ -2,6 +2,7 @@ import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { Button } from './Button';
 import { Card } from './Card';
 import { Heading } from './Heading';
+import { useT } from '../i18n';
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -45,6 +46,21 @@ function handleReload(): void {
   }
 }
 
+function ErrorFallback(): JSX.Element {
+  const t = useT();
+  return (
+    <div data-testid="error-boundary-fallback" role="alert" style={wrapperStyle}>
+      <Card style={cardStyle}>
+        <Heading level={1}>{t('common.something_broke')}</Heading>
+        <p style={messageStyle}>{t('common.something_broke_body')}</p>
+        <div style={actionsStyle}>
+          <Button onClick={handleReload}>{t('common.reload')}</Button>
+        </div>
+      </Card>
+    </div>
+  );
+}
+
 export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   constructor(props: ErrorBoundaryProps) {
     super(props);
@@ -66,19 +82,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
   render(): ReactNode {
     if (this.state.hasError) {
-      return (
-        <div data-testid="error-boundary-fallback" role="alert" style={wrapperStyle}>
-          <Card style={cardStyle}>
-            <Heading level={1}>Something broke</Heading>
-            <p style={messageStyle}>
-              The app hit an unexpected error. Reload the page to try again.
-            </p>
-            <div style={actionsStyle}>
-              <Button onClick={handleReload}>Reload</Button>
-            </div>
-          </Card>
-        </div>
-      );
+      return <ErrorFallback />;
     }
 
     return this.props.children;

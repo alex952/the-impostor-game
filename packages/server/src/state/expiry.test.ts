@@ -55,7 +55,8 @@ function seedSession(store: SessionStore, options: SeedOptions = {}): Session {
     roundIndex: 0,
     rounds: [],
     scores: Object.fromEntries(players.map((p) => [p.id, 0])),
-    lastActivityAt
+    lastActivityAt,
+    language: 'en-GB'
   };
   // Bypass SessionStore.create so we can seed arbitrary phases and timestamps.
   const internal = store as unknown as {

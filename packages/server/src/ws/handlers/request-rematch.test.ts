@@ -46,7 +46,8 @@ function makeFinishedSession(players: Player[], hostId: string): Session {
     roundIndex: rounds.length - 1,
     rounds,
     scores: Object.fromEntries(players.map((p, i) => [p.id, (i + 1) * 3])),
-    lastActivityAt: NOW
+    lastActivityAt: NOW,
+    language: 'en-GB'
   };
 }
 

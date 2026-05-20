@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Player, QuestionPair, Round, Session } from '@impostor/shared';
+import type { Locale, Player, QuestionPair, Round, Session } from '@impostor/shared';
 import { PROTOCOL_VERSION } from '@impostor/shared';
 import { projectStateForPlayer, type QuestionResolver } from './project-state.js';
 
@@ -9,7 +9,7 @@ function makePlayer(id: string, name: string): Player {
   return { id, name, connected: true, joinedAt: NOW };
 }
 
-function lobby(): Session {
+function lobby(language: Locale = 'en-GB'): Session {
   const players = [makePlayer('p1', 'A'), makePlayer('p2', 'B'), makePlayer('p3', 'C')];
   const host = players[0];
   if (!host) throw new Error('test setup needs a host');
@@ -22,7 +22,8 @@ function lobby(): Session {
     roundIndex: 0,
     rounds: [],
     scores: Object.fromEntries(players.map((p) => [p.id, 0])),
-    lastActivityAt: NOW
+    lastActivityAt: NOW,
+    language
   };
 }
 
@@ -42,9 +43,13 @@ function baseRound(overrides: Partial<Round> = {}): Round {
   };
 }
 
-function sessionInPhase(phase: Session['phase'], round: Round = baseRound()): Session {
+function sessionInPhase(
+  phase: Session['phase'],
+  round: Round = baseRound(),
+  language: Locale = 'en-GB'
+): Session {
   return {
-    ...lobby(),
+    ...lobby(language),
     phase,
     roundIndex: 0,
     rounds: [round],
@@ -55,12 +60,20 @@ function sessionInPhase(phase: Session['phase'], round: Round = baseRound()): Se
 const PAIR: QuestionPair = {
   id: 'q-001',
   category: 'random',
-  group_question: 'What is your favourite holiday?',
-  impostor_question: 'What is your favourite weekend?'
+  translations: {
+    'en-GB': {
+      group_question: 'What is your favourite holiday?',
+      impostor_question: 'What is your favourite weekend?'
+    },
+    'es-ES': {
+      group_question: '¿Cuál es tu día festivo favorito?',
+      impostor_question: '¿Cuál es tu fin de semana favorito?'
+    }
+  }
 };
 
 const resolver: QuestionResolver = {
-  getPair: (id) => (id === PAIR.id ? PAIR : undefined)
+  getTexts: (id, locale) => (id === PAIR.id ? PAIR.translations[locale] : undefined)
 };
 
 describe('projectStateForPlayer', () => {
@@ -75,6 +88,7 @@ describe('projectStateForPlayer', () => {
     expect(view.hostPlayerId).toBe('p1');
     expect(view.players).toHaveLength(3);
     expect(view.roundIndex).toBe(0);
+    expect(view.language).toBe('en-GB');
     expect(view.scores).toEqual({ p1: 0, p2: 0, p3: 0 });
     expect(view.serverTime).toBe(NOW);
     expect(view.myQuestion).toBeUndefined();
@@ -94,14 +108,14 @@ describe('projectStateForPlayer', () => {
     const state = sessionInPhase('answering', round);
 
     const impostorView = projectStateForPlayer(state, 'p1', NOW, resolver);
-    expect(impostorView.myQuestion).toBe(PAIR.impostor_question);
+    expect(impostorView.myQuestion).toBe(PAIR.translations['en-GB'].impostor_question);
     expect(impostorView.myAnswer).toBe('apple');
     expect(impostorView.answersSubmittedCount).toBe(2);
     expect(impostorView.answers).toBeUndefined();
     expect(impostorView.reveal).toBeUndefined();
 
     const groupView = projectStateForPlayer(state, 'p2', NOW, resolver);
-    expect(groupView.myQuestion).toBe(PAIR.group_question);
+    expect(groupView.myQuestion).toBe(PAIR.translations['en-GB'].group_question);
     expect(groupView.myAnswer).toBe('banana');
     expect(groupView.answersSubmittedCount).toBe(2);
     expect(groupView.answers).toBeUndefined();
@@ -136,7 +150,7 @@ describe('projectStateForPlayer', () => {
     expect(view.readyForVoteCount).toBe(1);
     expect(view.votesLockedCount).toBeUndefined();
     expect(view.reveal).toBeUndefined();
-    expect(view.myQuestion).toBe(PAIR.group_question);
+    expect(view.myQuestion).toBe(PAIR.translations['en-GB'].group_question);
   });
 
   it("showing_answers: impostor's projection is structurally identical to a non-impostor's", () => {
@@ -159,7 +173,7 @@ describe('projectStateForPlayer', () => {
     const state = sessionInPhase('voting');
     const view = projectStateForPlayer(state, 'p2', NOW, resolver);
 
-    expect(view.myQuestion).toBe(PAIR.group_question);
+    expect(view.myQuestion).toBe(PAIR.translations['en-GB'].group_question);
     expect(view.myAnswer).toBe('banana');
     expect(view.answers).toEqual({ p1: 'apple', p2: 'banana', p3: 'cherry' });
     expect(view.votesLockedCount).toBe(1);
@@ -184,8 +198,8 @@ describe('projectStateForPlayer', () => {
     const view = projectStateForPlayer(state, 'p3', NOW, resolver);
     expect(view.reveal).toBeDefined();
     expect(view.reveal?.impostorPlayerId).toBe('p1');
-    expect(view.reveal?.groupQuestion).toBe(PAIR.group_question);
-    expect(view.reveal?.impostorQuestion).toBe(PAIR.impostor_question);
+    expect(view.reveal?.groupQuestion).toBe(PAIR.translations['en-GB'].group_question);
+    expect(view.reveal?.impostorQuestion).toBe(PAIR.translations['en-GB'].impostor_question);
     expect(view.reveal?.lockedVotes).toEqual({ p2: 'p1' });
     expect(view.reveal?.outcome.winner).toBe('group');
     expect(view.answers).toEqual({ p1: 'apple', p2: 'banana', p3: 'cherry' });
@@ -311,8 +325,29 @@ describe('projectStateForPlayer', () => {
       expect(view.players).toBeDefined();
       expect(view.selfId).toBe('p2');
       expect(view.roundIndex).toBe(0);
+      expect(view.language).toBe('en-GB');
       expect(view.scores).toBeDefined();
       expect(view.serverTime).toBe(NOW);
     }
+  });
+
+  it('resolves question text in the session language (es-ES)', () => {
+    const state = sessionInPhase('answering', baseRound(), 'es-ES');
+    const impostorView = projectStateForPlayer(state, 'p1', NOW, resolver);
+    const groupView = projectStateForPlayer(state, 'p2', NOW, resolver);
+
+    expect(impostorView.language).toBe('es-ES');
+    expect(impostorView.myQuestion).toBe(PAIR.translations['es-ES'].impostor_question);
+    expect(groupView.myQuestion).toBe(PAIR.translations['es-ES'].group_question);
+  });
+
+  it('reveals localised question text in the session language (es-ES)', () => {
+    const round = baseRound({ outcome: { winner: 'group', scoreDelta: {} } });
+    const state = sessionInPhase('revealing', round, 'es-ES');
+    const view = projectStateForPlayer(state, 'p3', NOW, resolver);
+
+    expect(view.language).toBe('es-ES');
+    expect(view.reveal?.groupQuestion).toBe(PAIR.translations['es-ES'].group_question);
+    expect(view.reveal?.impostorQuestion).toBe(PAIR.translations['es-ES'].impostor_question);
   });
 });

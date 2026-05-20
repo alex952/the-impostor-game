@@ -1,7 +1,8 @@
 import type {
   ClientVisibleState,
   FinalStanding,
-  QuestionPair,
+  Locale,
+  QuestionTranslation,
   Round,
   RoundReveal,
   Session
@@ -9,17 +10,18 @@ import type {
 import { PROTOCOL_VERSION } from '@impostor/shared';
 
 /**
- * Resolves a question pair by its id. Supplied at projection time so the pure
- * projector can attach the player's own question text and the reveal payload's
- * full question text without reaching for module state. A plain object or a
- * `Map` both satisfy the shape; the broadcaster (or tests) decide which to use.
+ * Resolves localised question text by id. Supplied at projection time so the
+ * pure projector can attach the player's own question text and the reveal
+ * payload's full question text without reaching for module state. The
+ * projector hands the session's `language` to the resolver so each player
+ * sees text in the language the host chose at session creation.
  *
  * Question text is intentionally optional. When absent, `myQuestion` is omitted
  * and the reveal payload uses empty strings for the question text. This keeps
  * the projector usable from call sites that don't yet have a loader wired in.
  */
 export interface QuestionResolver {
-  getPair(id: string): QuestionPair | undefined;
+  getTexts(id: string, locale: Locale): QuestionTranslation | undefined;
 }
 
 /**
@@ -47,6 +49,7 @@ export function projectStateForPlayer(
     players: state.players,
     selfId: playerId,
     roundIndex: state.roundIndex,
+    language: state.language,
     scores: state.scores,
     serverTime: now
   };
@@ -63,7 +66,7 @@ export function projectStateForPlayer(
   if (!round) return base;
 
   const isImpostor = round.impostorPlayerId === playerId;
-  const myQuestion = resolveMyQuestion(round, isImpostor, questions);
+  const myQuestion = resolveMyQuestion(round, isImpostor, state.language, questions);
 
   if (state.phase === 'answering') {
     const ownAnswer = round.answers[playerId];
@@ -103,7 +106,7 @@ export function projectStateForPlayer(
       ...base,
       ...(ownAnswer !== undefined ? { myAnswer: ownAnswer } : {}),
       answers: { ...round.answers },
-      reveal: buildReveal(round, questions)
+      reveal: buildReveal(round, state.language, questions)
     };
   }
 
@@ -113,7 +116,7 @@ export function projectStateForPlayer(
       ...base,
       ...(ownAnswer !== undefined ? { myAnswer: ownAnswer } : {}),
       answers: { ...round.answers },
-      reveal: buildReveal(round, questions),
+      reveal: buildReveal(round, state.language, questions),
       finalStandings: buildFinalStandings(state)
     };
   }
@@ -124,23 +127,28 @@ export function projectStateForPlayer(
 function resolveMyQuestion(
   round: Round,
   isImpostor: boolean,
+  locale: Locale,
   questions?: QuestionResolver
 ): string | undefined {
   if (!questions) return undefined;
   const id = isImpostor ? round.impostorQuestionId : round.groupQuestionId;
-  const pair = questions.getPair(id);
-  if (!pair) return undefined;
-  return isImpostor ? pair.impostor_question : pair.group_question;
+  const texts = questions.getTexts(id, locale);
+  if (!texts) return undefined;
+  return isImpostor ? texts.impostor_question : texts.group_question;
 }
 
-function buildReveal(round: Round, questions?: QuestionResolver): RoundReveal | undefined {
+function buildReveal(
+  round: Round,
+  locale: Locale,
+  questions?: QuestionResolver
+): RoundReveal | undefined {
   if (!round.outcome) return undefined;
-  const groupPair = questions?.getPair(round.groupQuestionId);
-  const impostorPair = questions?.getPair(round.impostorQuestionId);
+  const groupTexts = questions?.getTexts(round.groupQuestionId, locale);
+  const impostorTexts = questions?.getTexts(round.impostorQuestionId, locale);
   return {
     impostorPlayerId: round.impostorPlayerId,
-    groupQuestion: groupPair?.group_question ?? '',
-    impostorQuestion: impostorPair?.impostor_question ?? '',
+    groupQuestion: groupTexts?.group_question ?? '',
+    impostorQuestion: impostorTexts?.impostor_question ?? '',
     lockedVotes: { ...round.lockedVotes },
     outcome: round.outcome
   };

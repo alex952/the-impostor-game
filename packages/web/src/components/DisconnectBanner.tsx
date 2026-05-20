@@ -1,3 +1,4 @@
+import { useT, type Translate } from '../i18n';
 import { useGameStore } from '../state/store';
 import { Button } from './Button';
 
@@ -41,12 +42,13 @@ const reloadButtonStyle: React.CSSProperties = {
 
 function selectView(
   connection: 'connecting' | 'open' | 'reconnecting' | 'closed',
-  hasSession: boolean
+  hasSession: boolean,
+  t: Translate
 ): BannerView | null {
   if (connection === 'reconnecting') {
     return {
       tone: 'warning',
-      message: 'Lost connection. Reconnecting...',
+      message: t('common.disconnect.reconnecting'),
       showReload: false,
       testId: 'disconnect-banner-reconnecting'
     };
@@ -55,7 +57,7 @@ function selectView(
   if (connection === 'connecting') {
     return {
       tone: 'info',
-      message: 'Connecting...',
+      message: t('common.disconnect.connecting'),
       showReload: false,
       testId: 'disconnect-banner-connecting'
     };
@@ -63,7 +65,7 @@ function selectView(
   if (connection === 'closed') {
     return {
       tone: 'danger',
-      message: 'Disconnected. Tap to reload',
+      message: t('common.disconnect.closed'),
       showReload: true,
       testId: 'disconnect-banner-closed'
     };
@@ -78,9 +80,10 @@ function handleReload(): void {
 }
 
 export function DisconnectBanner(): JSX.Element | null {
+  const t = useT();
   const connection = useGameStore((s) => s.connection);
   const session = useGameStore((s) => s.session);
-  const view = selectView(connection, session !== null);
+  const view = selectView(connection, session !== null, t);
 
   if (!view) return null;
 
@@ -94,7 +97,7 @@ export function DisconnectBanner(): JSX.Element | null {
       <span>{view.message}</span>
       {view.showReload && (
         <Button onClick={handleReload} style={reloadButtonStyle}>
-          Reload
+          {t('common.reload')}
         </Button>
       )}
     </div>

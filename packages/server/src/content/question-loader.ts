@@ -1,6 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import type { QuestionCategory, QuestionPair, QuestionPool } from '@impostor/shared';
+import type {
+  Locale,
+  QuestionCategory,
+  QuestionPair,
+  QuestionPool,
+  QuestionTranslation
+} from '@impostor/shared';
 import { questionPoolSchema } from '@impostor/shared';
 
 /**
@@ -59,6 +65,14 @@ export class QuestionLoader {
 
   getPair(id: string): QuestionPair | undefined {
     return this.byId.get(id);
+  }
+
+  /**
+   * Resolve the localised text for a question pair. Returns `undefined` when
+   * either the pair id is unknown or the locale has no entry for that pair.
+   */
+  getTexts(id: string, locale: Locale): QuestionTranslation | undefined {
+    return this.byId.get(id)?.translations[locale];
   }
 
   pickPair(

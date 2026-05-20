@@ -6,6 +6,7 @@ import { Card } from '../components/Card';
 import { Countdown } from '../components/Countdown';
 import { Heading } from '../components/Heading';
 import { Scoreboard } from '../components/Scoreboard';
+import { useT, type Translate } from '../i18n';
 import { useGameStore } from '../state/store';
 import {
   selectCountdownEndsAt,
@@ -152,16 +153,17 @@ function useLocalCountdown(durationMs: number): number {
   return remaining;
 }
 
-function getImpostorName(players: Player[], impostorPlayerId: string): string {
-  return players.find((p) => p.id === impostorPlayerId)?.name ?? 'Unknown';
+function getImpostorName(players: Player[], impostorPlayerId: string, t: Translate): string {
+  return players.find((p) => p.id === impostorPlayerId)?.name ?? t('reveal.unknown_player');
 }
 
-function outcomeMessage(reveal: RoundReveal, impostorName: string): string {
-  if (reveal.outcome.winner === 'group') return 'Group wins the round';
-  return `${impostorName} wins the round`;
+function outcomeMessage(reveal: RoundReveal, impostorName: string, t: Translate): string {
+  if (reveal.outcome.winner === 'group') return t('reveal.group_wins');
+  return t('reveal.impostor_wins', { name: impostorName });
 }
 
 export function RevealScreen({ onSkip }: RevealProps = {}): JSX.Element {
+  const t = useT();
   const state = useGameStore(selectServerState);
   const reveal = useGameStore(selectReveal);
   const players = useGameStore(selectPlayers);
@@ -178,15 +180,15 @@ export function RevealScreen({ onSkip }: RevealProps = {}): JSX.Element {
   const isHost = selfId !== '' && selfId === hostPlayerId;
 
   const impostorName = useMemo(
-    () => (reveal ? getImpostorName(players, reveal.impostorPlayerId) : ''),
-    [players, reveal]
+    () => (reveal ? getImpostorName(players, reveal.impostorPlayerId, t) : ''),
+    [players, reveal, t]
   );
 
   if (reveal === null) {
     return (
       <div data-testid="screen-reveal" style={rootStyle}>
         <Card style={cardStyle}>
-          <Heading level={2}>Working out the result...</Heading>
+          <Heading level={2}>{t('reveal.working')}</Heading>
         </Card>
       </div>
     );
@@ -197,7 +199,7 @@ export function RevealScreen({ onSkip }: RevealProps = {}): JSX.Element {
       <div data-testid="screen-reveal" style={rootStyle}>
         <Card style={cardStyle}>
           <div data-testid="reveal-countdown" style={countdownStyle}>
-            <Heading level={2}>Reveal in</Heading>
+            <Heading level={2}>{t('reveal.countdown_title')}</Heading>
             {serverCountdownActive ? (
               <Countdown endsAt={countdownEndsAt} />
             ) : (
@@ -215,41 +217,41 @@ export function RevealScreen({ onSkip }: RevealProps = {}): JSX.Element {
     <div data-testid="screen-reveal" style={rootStyle}>
       <Card style={cardStyle}>
         <div style={headerRowStyle}>
-          <Heading level={1}>Reveal</Heading>
+          <Heading level={1}>{t('reveal.title')}</Heading>
           <p data-testid="reveal-outcome" style={outcomeStyle}>
-            {outcomeMessage(reveal, impostorName)}
+            {outcomeMessage(reveal, impostorName, t)}
           </p>
         </div>
 
         <p data-testid="reveal-impostor-name" style={impostorNameStyle}>
-          {impostorName} was the impostor
+          {t('reveal.was_impostor', { name: impostorName })}
         </p>
 
         <div style={bodyRowStyle}>
           <div style={questionsColumnStyle}>
             <div data-testid="reveal-group-question" style={questionBlockStyle}>
-              <span style={questionLabelStyle}>Group</span>
+              <span style={questionLabelStyle}>{t('reveal.group_question_label')}</span>
               <p style={questionTextStyle}>{reveal.groupQuestion}</p>
             </div>
             <div data-testid="reveal-impostor-question" style={questionBlockStyle}>
-              <span style={questionLabelStyle}>Impostor</span>
+              <span style={questionLabelStyle}>{t('reveal.impostor_question_label')}</span>
               <p style={questionTextStyle}>{reveal.impostorQuestion}</p>
             </div>
           </div>
 
           <div style={scoreboardColumnStyle}>
-            <Heading level={3}>Scores</Heading>
+            <Heading level={3}>{t('reveal.scores')}</Heading>
             <Scoreboard players={players} scores={scores} selfId={selfId} highlightLeader />
           </div>
         </div>
 
         <div style={footerRowStyle}>
           <p data-testid="reveal-next-round-hint" style={hintStyle}>
-            Next round in {Math.round(INTER_ROUND_PAUSE_MS / 1000)}s
+            {t('reveal.next_round_in', { seconds: Math.round(INTER_ROUND_PAUSE_MS / 1000) })}
           </p>
           {isHost && onSkip !== undefined ? (
             <Button variant="secondary" onClick={onSkip} data-testid="reveal-skip-button">
-              Skip
+              {t('reveal.skip')}
             </Button>
           ) : null}
         </div>

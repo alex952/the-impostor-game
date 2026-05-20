@@ -1,6 +1,7 @@
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { Heading } from '../components/Heading';
+import { useT, type Translate } from '../i18n';
 import { useGameStore } from '../state/store';
 import { selectPhase } from '../state/selectors';
 
@@ -40,27 +41,27 @@ const buttonStyle: React.CSSProperties = {
   padding: 'var(--space-3) var(--space-4)'
 };
 
-const GENERIC_MESSAGE = 'This session has ended.';
-
-function messageFor(reason: string | null): string {
+function messageFor(reason: string | null, t: Translate): string {
   switch (reason) {
     case 'expired':
-      return 'This session timed out due to inactivity.';
+      return t('sessionended.expired');
     case 'host_cancelled':
-      return 'The host ended this session.';
+      return t('sessionended.host_cancelled');
     case 'error':
-      return 'Something went wrong. Please try again.';
+      return t('sessionended.error');
     default:
-      return GENERIC_MESSAGE;
+      return t('sessionended.generic');
   }
 }
 
 export function SessionEndedScreen({ onLeave }: SessionEndedProps = {}): JSX.Element {
+  const t = useT();
   const sessionEnded = useGameStore((s) => s.sessionEnded);
   const phase = useGameStore(selectPhase);
 
   const reason = sessionEnded?.reason ?? null;
-  const message = reason !== null || phase === 'cancelled' ? messageFor(reason) : GENERIC_MESSAGE;
+  const message =
+    reason !== null || phase === 'cancelled' ? messageFor(reason, t) : t('sessionended.generic');
 
   const handleLeave = (): void => {
     onLeave?.();
@@ -69,7 +70,7 @@ export function SessionEndedScreen({ onLeave }: SessionEndedProps = {}): JSX.Ele
   return (
     <div data-testid="screen-session-ended" style={rootStyle}>
       <Card style={cardStyle}>
-        <Heading level={1}>Session ended</Heading>
+        <Heading level={1}>{t('sessionended.title')}</Heading>
         <p data-testid="session-ended-message" style={bodyStyle}>
           {message}
         </p>
@@ -79,7 +80,7 @@ export function SessionEndedScreen({ onLeave }: SessionEndedProps = {}): JSX.Ele
           style={buttonStyle}
           data-testid="session-ended-leave-button"
         >
-          Back to landing
+          {t('sessionended.back')}
         </Button>
       </Card>
     </div>

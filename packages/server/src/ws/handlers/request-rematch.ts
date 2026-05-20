@@ -37,7 +37,8 @@ export const requestRematchHandler: Handler<RequestRematchMessage> = (context) =
     roundIndex: 0,
     rounds: [],
     scores: Object.fromEntries(session.players.map((p) => [p.id, 0])),
-    lastActivityAt: timestamp
+    lastActivityAt: timestamp,
+    language: session.language
   };
 
   store.set(session.code, next);

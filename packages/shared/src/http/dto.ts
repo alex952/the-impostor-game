@@ -12,7 +12,8 @@
  */
 
 import { z } from 'zod';
-import type { GamePhase } from '../types';
+import { SUPPORTED_LOCALES } from '../constants';
+import type { GamePhase, Locale } from '../types';
 
 /** All legal `GamePhase` values, kept in sync with the domain type. */
 const gamePhaseValues = [
@@ -27,6 +28,10 @@ const gamePhaseValues = [
 
 const GamePhaseSchema = z.enum(gamePhaseValues);
 
+/** Schema for the `Locale` type, kept in lockstep via a satisfies assertion. */
+const localeValues = [...SUPPORTED_LOCALES] as const satisfies readonly Locale[];
+export const LocaleSchema = z.enum(localeValues);
+
 /**
  * Body of `POST /sessions`. Sent by a host who is creating a new game from
  * the landing screen. The display name is the same one that will be attached
@@ -37,7 +42,13 @@ export const CreateSessionRequestSchema = z
     hostName: z
       .string()
       .min(1, 'hostName must be at least 1 character')
-      .max(16, 'hostName must be at most 16 characters')
+      .max(16, 'hostName must be at most 16 characters'),
+    /**
+     * Locale the session is played in. Drives both the question pool the
+     * server picks from and the language the client renders its UI in once
+     * connected. Defaults to `'en-GB'` when omitted.
+     */
+    language: LocaleSchema.optional()
   })
   .strict();
 

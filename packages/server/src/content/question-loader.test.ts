@@ -8,20 +8,44 @@ const TINY_POOL = [
   {
     id: 'q-001',
     category: 'random',
-    group_question: 'What is your favourite breakfast?',
-    impostor_question: 'What is your favourite lunch?'
+    translations: {
+      'en-GB': {
+        group_question: 'What is your favourite breakfast?',
+        impostor_question: 'What is your favourite lunch?'
+      },
+      'es-ES': {
+        group_question: '¿Cuál es tu desayuno favorito?',
+        impostor_question: '¿Cuál es tu almuerzo favorito?'
+      }
+    }
   },
   {
     id: 'q-002',
     category: 'random',
-    group_question: 'Name a sport played on grass',
-    impostor_question: 'Name a sport played on ice'
+    translations: {
+      'en-GB': {
+        group_question: 'Name a sport played on grass',
+        impostor_question: 'Name a sport played on ice'
+      },
+      'es-ES': {
+        group_question: 'Nombra un deporte que se juegue en césped',
+        impostor_question: 'Nombra un deporte que se juegue en hielo'
+      }
+    }
   },
   {
     id: 'q-003',
     category: 'random',
-    group_question: 'A song you cannot get out of your head',
-    impostor_question: 'A film you cannot stop quoting'
+    translations: {
+      'en-GB': {
+        group_question: 'A song you cannot get out of your head',
+        impostor_question: 'A film you cannot stop quoting'
+      },
+      'es-ES': {
+        group_question: 'Una canción que no puedes quitarte de la cabeza',
+        impostor_question: 'Una película que no paras de citar'
+      }
+    }
   }
 ];
 
@@ -56,7 +80,14 @@ describe('QuestionLoader', () => {
     const filePath = writePoolFile(
       'invalid.json',
       JSON.stringify([
-        { id: 'not-an-id', category: 'random', group_question: 'a', impostor_question: 'b' }
+        {
+          id: 'not-an-id',
+          category: 'random',
+          translations: {
+            'en-GB': { group_question: 'a', impostor_question: 'b' },
+            'es-ES': { group_question: 'a', impostor_question: 'b' }
+          }
+        }
       ])
     );
     expect(() => new QuestionLoader({ filePath })).toThrow(/Invalid question pool/);
@@ -82,15 +113,37 @@ describe('QuestionLoader', () => {
     expect(() => loader.pickPair('random', excluded)).toThrow(QuestionPoolExhaustedError);
   });
 
-  it('getPair returns the matching pair or undefined', () => {
+  it('getPair returns the matching pair (with all translations) or undefined', () => {
     const filePath = writePoolFile('getpair.json', JSON.stringify(TINY_POOL));
     const loader = new QuestionLoader({ filePath });
 
     const found = loader.getPair('q-002');
-    expect(found?.group_question).toBe('Name a sport played on grass');
-    expect(found?.impostor_question).toBe('Name a sport played on ice');
+    expect(found?.translations['en-GB'].group_question).toBe('Name a sport played on grass');
+    expect(found?.translations['en-GB'].impostor_question).toBe('Name a sport played on ice');
+    expect(found?.translations['es-ES'].group_question).toBe(
+      'Nombra un deporte que se juegue en césped'
+    );
 
     expect(loader.getPair('q-999')).toBeUndefined();
+  });
+
+  it('getTexts returns the translation for the requested locale', () => {
+    const filePath = writePoolFile('gettexts.json', JSON.stringify(TINY_POOL));
+    const loader = new QuestionLoader({ filePath });
+
+    const enText = loader.getTexts('q-001', 'en-GB');
+    expect(enText?.group_question).toBe('What is your favourite breakfast?');
+    expect(enText?.impostor_question).toBe('What is your favourite lunch?');
+
+    const esText = loader.getTexts('q-001', 'es-ES');
+    expect(esText?.group_question).toBe('¿Cuál es tu desayuno favorito?');
+    expect(esText?.impostor_question).toBe('¿Cuál es tu almuerzo favorito?');
+  });
+
+  it('getTexts returns undefined for an unknown id', () => {
+    const filePath = writePoolFile('gettexts-unknown.json', JSON.stringify(TINY_POOL));
+    const loader = new QuestionLoader({ filePath });
+    expect(loader.getTexts('q-999', 'en-GB')).toBeUndefined();
   });
 
   it('uses the injected rng to deterministically pick a known pair', () => {

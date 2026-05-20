@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SHORT_CODE_CHARSET, SHORT_CODE_LENGTH } from '@impostor/shared';
+import { DEFAULT_LOCALE, SHORT_CODE_CHARSET, SHORT_CODE_LENGTH } from '@impostor/shared';
 import { ShortCodeCollisionError, SessionStore } from './session-store.js';
 
 const NOW = 1_700_000_000_000;
@@ -18,6 +18,18 @@ describe('SessionStore', () => {
     expect([...session.code].every((c) => SHORT_CODE_CHARSET.includes(c))).toBe(true);
     expect(hostToken).toMatch(/^[A-Za-z0-9_-]+$/);
     expect(hostToken.length).toBeGreaterThanOrEqual(32);
+  });
+
+  it('defaults language to DEFAULT_LOCALE when not specified', () => {
+    const store = new SessionStore();
+    const { session } = store.create('Alex', NOW);
+    expect(session.language).toBe(DEFAULT_LOCALE);
+  });
+
+  it('stores the language provided at creation time', () => {
+    const store = new SessionStore();
+    const { session } = store.create('Alex', NOW, 'es-ES');
+    expect(session.language).toBe('es-ES');
   });
 
   it('produces unique codes across many sessions', () => {

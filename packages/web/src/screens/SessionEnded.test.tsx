@@ -14,7 +14,8 @@ function pushCancelledState(): void {
     selfId: 'p1',
     roundIndex: 0,
     scores: {},
-    serverTime: 0
+    serverTime: 0,
+    language: 'en-GB'
   };
   useGameStore.getState().onServerMessage({ type: 'state', payload: base });
 }

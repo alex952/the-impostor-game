@@ -42,7 +42,8 @@ function makeSession(
     roundIndex: rounds.length > 0 ? rounds.length - 1 : 0,
     rounds,
     scores: Object.fromEntries(players.map((p) => [p.id, 0])),
-    lastActivityAt: NOW
+    lastActivityAt: NOW,
+    language: 'en-GB'
   };
 }
 

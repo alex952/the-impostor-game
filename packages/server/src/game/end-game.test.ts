@@ -47,7 +47,8 @@ function makeSession(
     roundIndex: rounds.length > 0 ? rounds.length - 1 : 0,
     rounds,
     scores,
-    lastActivityAt: NOW
+    lastActivityAt: NOW,
+    language: 'en-GB'
   };
 }
 

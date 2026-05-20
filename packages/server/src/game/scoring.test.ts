@@ -207,7 +207,8 @@ describe('applyOutcomeToSession', () => {
       roundIndex: round.index,
       rounds: [round],
       scores: { p1: 0, p2: 0, p3: 0, p4: 0 },
-      lastActivityAt: NOW
+      lastActivityAt: NOW,
+      language: 'en-GB'
     };
   }
 

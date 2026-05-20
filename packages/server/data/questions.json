@@ -2,1231 +2,2871 @@
   {
     "id": "q-001",
     "category": "random",
-    "group_question": "What is your favourite breakfast?",
-    "impostor_question": "What is your favourite dinner?"
+    "translations": {
+      "en-GB": {
+        "group_question": "What is your favourite breakfast?",
+        "impostor_question": "What is your favourite dinner?"
+      },
+      "es-ES": {
+        "group_question": "¿Cuál es tu desayuno favorito?",
+        "impostor_question": "¿Cuál es tu cena favorita?"
+      }
+    }
   },
   {
     "id": "q-002",
     "category": "random",
-    "group_question": "What is your favourite hot drink?",
-    "impostor_question": "What is your favourite cold drink?"
+    "translations": {
+      "en-GB": {
+        "group_question": "What is your favourite hot drink?",
+        "impostor_question": "What is your favourite cold drink?"
+      },
+      "es-ES": {
+        "group_question": "¿Cuál es tu bebida caliente favorita?",
+        "impostor_question": "¿Cuál es tu bebida fría favorita?"
+      }
+    }
   },
   {
     "id": "q-003",
     "category": "random",
-    "group_question": "Most boring sport to watch?",
-    "impostor_question": "Most boring sport to play?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most boring sport to watch?",
+        "impostor_question": "Most boring sport to play?"
+      },
+      "es-ES": {
+        "group_question": "¿El deporte más aburrido de ver?",
+        "impostor_question": "¿El deporte más aburrido de practicar?"
+      }
+    }
   },
   {
     "id": "q-004",
     "category": "random",
-    "group_question": "Best city you have ever visited?",
-    "impostor_question": "Best village you have ever visited?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best city you have ever visited?",
+        "impostor_question": "Best village you have ever visited?"
+      },
+      "es-ES": {
+        "group_question": "¿La mejor ciudad que has visitado?",
+        "impostor_question": "¿El mejor pueblo que has visitado?"
+      }
+    }
   },
   {
     "id": "q-005",
     "category": "random",
-    "group_question": "What is your favourite kind of weather?",
-    "impostor_question": "What is your least favourite kind of weather?"
+    "translations": {
+      "en-GB": {
+        "group_question": "What is your favourite kind of weather?",
+        "impostor_question": "What is your least favourite kind of weather?"
+      },
+      "es-ES": {
+        "group_question": "¿Qué tipo de tiempo te gusta más?",
+        "impostor_question": "¿Qué tipo de tiempo te gusta menos?"
+      }
+    }
   },
   {
     "id": "q-006",
     "category": "random",
-    "group_question": "Best snack for a long flight?",
-    "impostor_question": "Best snack for a long car journey?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best snack for a long flight?",
+        "impostor_question": "Best snack for a long car journey?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor picoteo para un vuelo largo?",
+        "impostor_question": "¿Mejor picoteo para un viaje largo en coche?"
+      }
+    }
   },
   {
     "id": "q-007",
     "category": "random",
-    "group_question": "Most overrated film of all time?",
-    "impostor_question": "Most underrated film of all time?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most overrated film of all time?",
+        "impostor_question": "Most underrated film of all time?"
+      },
+      "es-ES": {
+        "group_question": "¿La película más sobrevalorada de la historia?",
+        "impostor_question": "¿La película más infravalorada de la historia?"
+      }
+    }
   },
   {
     "id": "q-008",
     "category": "random",
-    "group_question": "Best way to spend a Saturday morning?",
-    "impostor_question": "Best way to spend a Sunday morning?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best way to spend a Saturday morning?",
+        "impostor_question": "Best way to spend a Sunday morning?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor forma de pasar un sábado por la mañana?",
+        "impostor_question": "¿Mejor forma de pasar un domingo por la mañana?"
+      }
+    }
   },
   {
     "id": "q-009",
     "category": "random",
-    "group_question": "What is your favourite season?",
-    "impostor_question": "Which season do you find most beautiful?"
+    "translations": {
+      "en-GB": {
+        "group_question": "What is your favourite season?",
+        "impostor_question": "Which season do you find most beautiful?"
+      },
+      "es-ES": {
+        "group_question": "¿Cuál es tu estación favorita?",
+        "impostor_question": "¿Qué estación te parece más bonita?"
+      }
+    }
   },
   {
     "id": "q-010",
     "category": "random",
-    "group_question": "Best topping for a pizza?",
-    "impostor_question": "Worst topping for a pizza?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best topping for a pizza?",
+        "impostor_question": "Worst topping for a pizza?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor ingrediente para una pizza?",
+        "impostor_question": "¿Peor ingrediente para una pizza?"
+      }
+    }
   },
   {
     "id": "q-011",
     "category": "random",
-    "group_question": "Favourite kind of cheese?",
-    "impostor_question": "Favourite kind of bread?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of cheese?",
+        "impostor_question": "Favourite kind of bread?"
+      },
+      "es-ES": {
+        "group_question": "¿Tipo de queso favorito?",
+        "impostor_question": "¿Tipo de pan favorito?"
+      }
+    }
   },
   {
     "id": "q-012",
     "category": "random",
-    "group_question": "Best holiday destination by the sea?",
-    "impostor_question": "Best holiday destination in the mountains?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best holiday destination by the sea?",
+        "impostor_question": "Best holiday destination in the mountains?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor destino de vacaciones en la playa?",
+        "impostor_question": "¿Mejor destino de vacaciones en la montaña?"
+      }
+    }
   },
   {
     "id": "q-013",
     "category": "random",
-    "group_question": "What is the best smell in the world?",
-    "impostor_question": "What is the worst smell in the world?"
+    "translations": {
+      "en-GB": {
+        "group_question": "What is the best smell in the world?",
+        "impostor_question": "What is the worst smell in the world?"
+      },
+      "es-ES": {
+        "group_question": "¿Cuál es el mejor olor del mundo?",
+        "impostor_question": "¿Cuál es el peor olor del mundo?"
+      }
+    }
   },
   {
     "id": "q-014",
     "category": "random",
-    "group_question": "Most useful kitchen gadget?",
-    "impostor_question": "Most useless kitchen gadget?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most useful kitchen gadget?",
+        "impostor_question": "Most useless kitchen gadget?"
+      },
+      "es-ES": {
+        "group_question": "¿Aparato de cocina más útil?",
+        "impostor_question": "¿Aparato de cocina más inútil?"
+      }
+    }
   },
   {
     "id": "q-015",
     "category": "random",
-    "group_question": "Best film to watch on a rainy day?",
-    "impostor_question": "Best film to watch on a sunny day?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best film to watch on a rainy day?",
+        "impostor_question": "Best film to watch on a sunny day?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor película para un día lluvioso?",
+        "impostor_question": "¿Mejor película para un día soleado?"
+      }
+    }
   },
   {
     "id": "q-016",
     "category": "random",
-    "group_question": "Favourite fruit to eat fresh?",
-    "impostor_question": "Favourite fruit in a dessert?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite fruit to eat fresh?",
+        "impostor_question": "Favourite fruit in a dessert?"
+      },
+      "es-ES": {
+        "group_question": "¿Fruta favorita para comer fresca?",
+        "impostor_question": "¿Fruta favorita en un postre?"
+      }
+    }
   },
   {
     "id": "q-017",
     "category": "random",
-    "group_question": "Best ice cream flavour?",
-    "impostor_question": "Best cake flavour?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best ice cream flavour?",
+        "impostor_question": "Best cake flavour?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor sabor de helado?",
+        "impostor_question": "¿Mejor sabor de tarta?"
+      }
+    }
   },
   {
     "id": "q-018",
     "category": "random",
-    "group_question": "Most relaxing hobby?",
-    "impostor_question": "Most exciting hobby?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most relaxing hobby?",
+        "impostor_question": "Most exciting hobby?"
+      },
+      "es-ES": {
+        "group_question": "¿Afición más relajante?",
+        "impostor_question": "¿Afición más emocionante?"
+      }
+    }
   },
   {
     "id": "q-019",
     "category": "random",
-    "group_question": "Best biscuit to dunk in tea?",
-    "impostor_question": "Best biscuit to eat on its own?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best biscuit to dunk in tea?",
+        "impostor_question": "Best biscuit to eat on its own?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor galleta para mojar en el té?",
+        "impostor_question": "¿Mejor galleta para comer sola?"
+      }
+    }
   },
   {
     "id": "q-020",
     "category": "random",
-    "group_question": "Favourite room in your home?",
-    "impostor_question": "Least favourite room in your home?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite room in your home?",
+        "impostor_question": "Least favourite room in your home?"
+      },
+      "es-ES": {
+        "group_question": "¿Habitación favorita de tu casa?",
+        "impostor_question": "¿Habitación menos favorita de tu casa?"
+      }
+    }
   },
   {
     "id": "q-021",
     "category": "random",
-    "group_question": "Best music to listen to while driving?",
-    "impostor_question": "Best music to listen to while cooking?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best music to listen to while driving?",
+        "impostor_question": "Best music to listen to while cooking?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor música para escuchar conduciendo?",
+        "impostor_question": "¿Mejor música para escuchar cocinando?"
+      }
+    }
   },
   {
     "id": "q-022",
     "category": "random",
-    "group_question": "Favourite breed of dog?",
-    "impostor_question": "Favourite breed of cat?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite breed of dog?",
+        "impostor_question": "Favourite breed of cat?"
+      },
+      "es-ES": {
+        "group_question": "¿Raza de perro favorita?",
+        "impostor_question": "¿Raza de gato favorita?"
+      }
+    }
   },
   {
     "id": "q-023",
     "category": "random",
-    "group_question": "Best way to wake up in the morning?",
-    "impostor_question": "Best way to fall asleep at night?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best way to wake up in the morning?",
+        "impostor_question": "Best way to fall asleep at night?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor forma de despertarse por la mañana?",
+        "impostor_question": "¿Mejor forma de dormirse por la noche?"
+      }
+    }
   },
   {
     "id": "q-024",
     "category": "random",
-    "group_question": "Most useful app on your phone?",
-    "impostor_question": "Most time-wasting app on your phone?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most useful app on your phone?",
+        "impostor_question": "Most time-wasting app on your phone?"
+      },
+      "es-ES": {
+        "group_question": "¿Aplicación más útil de tu móvil?",
+        "impostor_question": "¿Aplicación que más tiempo te hace perder?"
+      }
+    }
   },
   {
     "id": "q-025",
     "category": "random",
-    "group_question": "Best gift to give a friend?",
-    "impostor_question": "Best gift to receive from a friend?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best gift to give a friend?",
+        "impostor_question": "Best gift to receive from a friend?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor regalo para hacer a un amigo?",
+        "impostor_question": "¿Mejor regalo para recibir de un amigo?"
+      }
+    }
   },
   {
     "id": "q-026",
     "category": "random",
-    "group_question": "Favourite kind of soup?",
-    "impostor_question": "Favourite kind of salad?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of soup?",
+        "impostor_question": "Favourite kind of salad?"
+      },
+      "es-ES": {
+        "group_question": "¿Tipo de sopa favorita?",
+        "impostor_question": "¿Tipo de ensalada favorita?"
+      }
+    }
   },
   {
     "id": "q-027",
     "category": "random",
-    "group_question": "Best place to read a book?",
-    "impostor_question": "Best place to write in a journal?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best place to read a book?",
+        "impostor_question": "Best place to write in a journal?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor sitio para leer un libro?",
+        "impostor_question": "¿Mejor sitio para escribir en un diario?"
+      }
+    }
   },
   {
     "id": "q-028",
     "category": "random",
-    "group_question": "Favourite chocolate bar?",
-    "impostor_question": "Favourite packet of crisps?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite chocolate bar?",
+        "impostor_question": "Favourite packet of crisps?"
+      },
+      "es-ES": {
+        "group_question": "¿Chocolatina favorita?",
+        "impostor_question": "¿Bolsa de patatas fritas favorita?"
+      }
+    }
   },
   {
     "id": "q-029",
     "category": "random",
-    "group_question": "Most useful skill to learn at school?",
-    "impostor_question": "Most useless skill taught at school?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most useful skill to learn at school?",
+        "impostor_question": "Most useless skill taught at school?"
+      },
+      "es-ES": {
+        "group_question": "¿Habilidad más útil que se aprende en el colegio?",
+        "impostor_question": "¿Habilidad más inútil que se enseña en el colegio?"
+      }
+    }
   },
   {
     "id": "q-030",
     "category": "random",
-    "group_question": "Best beach holiday activity?",
-    "impostor_question": "Best city break activity?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best beach holiday activity?",
+        "impostor_question": "Best city break activity?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor actividad para unas vacaciones de playa?",
+        "impostor_question": "¿Mejor actividad para una escapada de ciudad?"
+      }
+    }
   },
   {
     "id": "q-031",
     "category": "random",
-    "group_question": "Favourite kind of pasta?",
-    "impostor_question": "Favourite kind of rice dish?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of pasta?",
+        "impostor_question": "Favourite kind of rice dish?"
+      },
+      "es-ES": {
+        "group_question": "¿Tipo de pasta favorita?",
+        "impostor_question": "¿Tipo de plato de arroz favorito?"
+      }
+    }
   },
   {
     "id": "q-032",
     "category": "random",
-    "group_question": "Best way to celebrate a birthday?",
-    "impostor_question": "Best way to celebrate an anniversary?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best way to celebrate a birthday?",
+        "impostor_question": "Best way to celebrate an anniversary?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor forma de celebrar un cumpleaños?",
+        "impostor_question": "¿Mejor forma de celebrar un aniversario?"
+      }
+    }
   },
   {
     "id": "q-033",
     "category": "random",
-    "group_question": "Favourite kind of weather for a walk?",
-    "impostor_question": "Favourite kind of weather for a nap?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of weather for a walk?",
+        "impostor_question": "Favourite kind of weather for a nap?"
+      },
+      "es-ES": {
+        "group_question": "¿Tiempo favorito para pasear?",
+        "impostor_question": "¿Tiempo favorito para echarse una siesta?"
+      }
+    }
   },
   {
     "id": "q-034",
     "category": "random",
-    "group_question": "Most beautiful flower?",
-    "impostor_question": "Most beautiful tree?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most beautiful flower?",
+        "impostor_question": "Most beautiful tree?"
+      },
+      "es-ES": {
+        "group_question": "¿La flor más bonita?",
+        "impostor_question": "¿El árbol más bonito?"
+      }
+    }
   },
   {
     "id": "q-035",
     "category": "random",
-    "group_question": "Best comfort food on a cold day?",
-    "impostor_question": "Best comfort food when feeling unwell?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best comfort food on a cold day?",
+        "impostor_question": "Best comfort food when feeling unwell?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor comida reconfortante para un día frío?",
+        "impostor_question": "¿Mejor comida reconfortante cuando estás malo?"
+      }
+    }
   },
   {
     "id": "q-036",
     "category": "random",
-    "group_question": "Favourite board game?",
-    "impostor_question": "Favourite card game?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite board game?",
+        "impostor_question": "Favourite card game?"
+      },
+      "es-ES": {
+        "group_question": "¿Juego de mesa favorito?",
+        "impostor_question": "¿Juego de cartas favorito?"
+      }
+    }
   },
   {
     "id": "q-037",
     "category": "random",
-    "group_question": "Best place to take a first date?",
-    "impostor_question": "Best place to take a friend visiting your town?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best place to take a first date?",
+        "impostor_question": "Best place to take a friend visiting your town?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor sitio para una primera cita?",
+        "impostor_question": "¿Mejor sitio para llevar a un amigo de visita?"
+      }
+    }
   },
   {
     "id": "q-038",
     "category": "random",
-    "group_question": "Most overrated tourist attraction?",
-    "impostor_question": "Most underrated tourist attraction?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most overrated tourist attraction?",
+        "impostor_question": "Most underrated tourist attraction?"
+      },
+      "es-ES": {
+        "group_question": "¿Atracción turística más sobrevalorada?",
+        "impostor_question": "¿Atracción turística más infravalorada?"
+      }
+    }
   },
   {
     "id": "q-039",
     "category": "random",
-    "group_question": "Best film sequel?",
-    "impostor_question": "Best film remake?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best film sequel?",
+        "impostor_question": "Best film remake?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor secuela de película?",
+        "impostor_question": "¿Mejor remake de película?"
+      }
+    }
   },
   {
     "id": "q-040",
     "category": "random",
-    "group_question": "Favourite zoo animal?",
-    "impostor_question": "Favourite farm animal?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite zoo animal?",
+        "impostor_question": "Favourite farm animal?"
+      },
+      "es-ES": {
+        "group_question": "¿Animal favorito del zoo?",
+        "impostor_question": "¿Animal favorito de granja?"
+      }
+    }
   },
   {
     "id": "q-041",
     "category": "random",
-    "group_question": "Best chore to do?",
-    "impostor_question": "Worst chore to do?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best chore to do?",
+        "impostor_question": "Worst chore to do?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor tarea de casa para hacer?",
+        "impostor_question": "¿Peor tarea de casa para hacer?"
+      }
+    }
   },
   {
     "id": "q-042",
     "category": "random",
-    "group_question": "Best topping for porridge?",
-    "impostor_question": "Best topping for toast?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best topping for porridge?",
+        "impostor_question": "Best topping for toast?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor topping para las gachas?",
+        "impostor_question": "¿Mejor topping para una tostada?"
+      }
+    }
   },
   {
     "id": "q-043",
     "category": "random",
-    "group_question": "Most fun way to travel?",
-    "impostor_question": "Most relaxing way to travel?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most fun way to travel?",
+        "impostor_question": "Most relaxing way to travel?"
+      },
+      "es-ES": {
+        "group_question": "¿Forma más divertida de viajar?",
+        "impostor_question": "¿Forma más relajante de viajar?"
+      }
+    }
   },
   {
     "id": "q-044",
     "category": "random",
-    "group_question": "Favourite kind of coffee?",
-    "impostor_question": "Favourite kind of tea?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of coffee?",
+        "impostor_question": "Favourite kind of tea?"
+      },
+      "es-ES": {
+        "group_question": "¿Tipo de café favorito?",
+        "impostor_question": "¿Tipo de té favorito?"
+      }
+    }
   },
   {
     "id": "q-045",
     "category": "random",
-    "group_question": "Best song to sing in the shower?",
-    "impostor_question": "Best song to dance to at a party?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best song to sing in the shower?",
+        "impostor_question": "Best song to dance to at a party?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor canción para cantar en la ducha?",
+        "impostor_question": "¿Mejor canción para bailar en una fiesta?"
+      }
+    }
   },
   {
     "id": "q-046",
     "category": "random",
-    "group_question": "Most annoying noise?",
-    "impostor_question": "Most soothing noise?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most annoying noise?",
+        "impostor_question": "Most soothing noise?"
+      },
+      "es-ES": {
+        "group_question": "¿El ruido más molesto?",
+        "impostor_question": "¿El ruido más relajante?"
+      }
+    }
   },
   {
     "id": "q-047",
     "category": "random",
-    "group_question": "Best museum you have visited?",
-    "impostor_question": "Best art gallery you have visited?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best museum you have visited?",
+        "impostor_question": "Best art gallery you have visited?"
+      },
+      "es-ES": {
+        "group_question": "¿El mejor museo que has visitado?",
+        "impostor_question": "¿La mejor galería de arte que has visitado?"
+      }
+    }
   },
   {
     "id": "q-048",
     "category": "random",
-    "group_question": "Favourite kind of sandwich?",
-    "impostor_question": "Favourite kind of wrap?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of sandwich?",
+        "impostor_question": "Favourite kind of wrap?"
+      },
+      "es-ES": {
+        "group_question": "¿Tipo de bocadillo favorito?",
+        "impostor_question": "¿Tipo de wrap favorito?"
+      }
+    }
   },
   {
     "id": "q-049",
     "category": "random",
-    "group_question": "Best book you read as a child?",
-    "impostor_question": "Best book you have read as an adult?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best book you read as a child?",
+        "impostor_question": "Best book you have read as an adult?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor libro que leíste de niño?",
+        "impostor_question": "¿Mejor libro que has leído de adulto?"
+      }
+    }
   },
   {
     "id": "q-050",
     "category": "random",
-    "group_question": "Best way to spend a rainy afternoon?",
-    "impostor_question": "Best way to spend a snowy afternoon?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best way to spend a rainy afternoon?",
+        "impostor_question": "Best way to spend a snowy afternoon?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor forma de pasar una tarde lluviosa?",
+        "impostor_question": "¿Mejor forma de pasar una tarde nevada?"
+      }
+    }
   },
   {
     "id": "q-051",
     "category": "random",
-    "group_question": "Favourite kind of pie?",
-    "impostor_question": "Favourite kind of tart?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of pie?",
+        "impostor_question": "Favourite kind of tart?"
+      },
+      "es-ES": {
+        "group_question": "¿Tipo de empanada favorito?",
+        "impostor_question": "¿Tipo de tartaleta favorita?"
+      }
+    }
   },
   {
     "id": "q-052",
     "category": "random",
-    "group_question": "Best topping for ice cream?",
-    "impostor_question": "Best topping for pancakes?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best topping for ice cream?",
+        "impostor_question": "Best topping for pancakes?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor topping para el helado?",
+        "impostor_question": "¿Mejor topping para las tortitas?"
+      }
+    }
   },
   {
     "id": "q-053",
     "category": "random",
-    "group_question": "Most useful thing in your bag?",
-    "impostor_question": "Most useless thing in your bag?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most useful thing in your bag?",
+        "impostor_question": "Most useless thing in your bag?"
+      },
+      "es-ES": {
+        "group_question": "¿La cosa más útil de tu bolso?",
+        "impostor_question": "¿La cosa más inútil de tu bolso?"
+      }
+    }
   },
   {
     "id": "q-054",
     "category": "random",
-    "group_question": "Favourite kind of music to study to?",
-    "impostor_question": "Favourite kind of music to exercise to?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of music to study to?",
+        "impostor_question": "Favourite kind of music to exercise to?"
+      },
+      "es-ES": {
+        "group_question": "¿Música favorita para estudiar?",
+        "impostor_question": "¿Música favorita para hacer ejercicio?"
+      }
+    }
   },
   {
     "id": "q-055",
     "category": "random",
-    "group_question": "Best holiday tradition in summer?",
-    "impostor_question": "Best holiday tradition in winter?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best holiday tradition in summer?",
+        "impostor_question": "Best holiday tradition in winter?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor tradición vacacional en verano?",
+        "impostor_question": "¿Mejor tradición vacacional en invierno?"
+      }
+    }
   },
   {
     "id": "q-056",
     "category": "random",
-    "group_question": "Most fun outdoor activity?",
-    "impostor_question": "Most fun indoor activity?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most fun outdoor activity?",
+        "impostor_question": "Most fun indoor activity?"
+      },
+      "es-ES": {
+        "group_question": "¿Actividad al aire libre más divertida?",
+        "impostor_question": "¿Actividad de interior más divertida?"
+      }
+    }
   },
   {
     "id": "q-057",
     "category": "random",
-    "group_question": "Best film for a road trip?",
-    "impostor_question": "Best podcast for a road trip?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best film for a road trip?",
+        "impostor_question": "Best podcast for a road trip?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor película para un viaje por carretera?",
+        "impostor_question": "¿Mejor podcast para un viaje por carretera?"
+      }
+    }
   },
   {
     "id": "q-058",
     "category": "random",
-    "group_question": "Favourite type of bread?",
-    "impostor_question": "Favourite type of pastry?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite type of bread?",
+        "impostor_question": "Favourite type of pastry?"
+      },
+      "es-ES": {
+        "group_question": "¿Tipo de pan favorito?",
+        "impostor_question": "¿Tipo de bollería favorita?"
+      }
+    }
   },
   {
     "id": "q-059",
     "category": "random",
-    "group_question": "Best meal to cook for friends?",
-    "impostor_question": "Best meal to cook for family?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best meal to cook for friends?",
+        "impostor_question": "Best meal to cook for family?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor plato para cocinar a tus amigos?",
+        "impostor_question": "¿Mejor plato para cocinar a tu familia?"
+      }
+    }
   },
   {
     "id": "q-060",
     "category": "random",
-    "group_question": "Most fun thing about flying?",
-    "impostor_question": "Most annoying thing about flying?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most fun thing about flying?",
+        "impostor_question": "Most annoying thing about flying?"
+      },
+      "es-ES": {
+        "group_question": "¿Lo más divertido de viajar en avión?",
+        "impostor_question": "¿Lo más molesto de viajar en avión?"
+      }
+    }
   },
   {
     "id": "q-061",
     "category": "random",
-    "group_question": "Favourite small bird?",
-    "impostor_question": "Favourite large bird?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite small bird?",
+        "impostor_question": "Favourite large bird?"
+      },
+      "es-ES": {
+        "group_question": "¿Ave pequeña favorita?",
+        "impostor_question": "¿Ave grande favorita?"
+      }
+    }
   },
   {
     "id": "q-062",
     "category": "random",
-    "group_question": "Best place to eat lunch outdoors?",
-    "impostor_question": "Best place to eat lunch indoors?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best place to eat lunch outdoors?",
+        "impostor_question": "Best place to eat lunch indoors?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor sitio para comer al aire libre?",
+        "impostor_question": "¿Mejor sitio para comer en un interior?"
+      }
+    }
   },
   {
     "id": "q-063",
     "category": "random",
-    "group_question": "Favourite cartoon from your childhood?",
-    "impostor_question": "Favourite live-action show from your childhood?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite cartoon from your childhood?",
+        "impostor_question": "Favourite live-action show from your childhood?"
+      },
+      "es-ES": {
+        "group_question": "¿Dibujos animados favoritos de tu infancia?",
+        "impostor_question": "¿Serie de imagen real favorita de tu infancia?"
+      }
+    }
   },
   {
     "id": "q-064",
     "category": "random",
-    "group_question": "Best treat after a long day?",
-    "impostor_question": "Best treat after a long week?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best treat after a long day?",
+        "impostor_question": "Best treat after a long week?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor capricho tras un día largo?",
+        "impostor_question": "¿Mejor capricho tras una semana larga?"
+      }
+    }
   },
   {
     "id": "q-065",
     "category": "random",
-    "group_question": "Most relaxing sound in nature?",
-    "impostor_question": "Most exciting sound in nature?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most relaxing sound in nature?",
+        "impostor_question": "Most exciting sound in nature?"
+      },
+      "es-ES": {
+        "group_question": "¿El sonido más relajante de la naturaleza?",
+        "impostor_question": "¿El sonido más emocionante de la naturaleza?"
+      }
+    }
   },
   {
     "id": "q-066",
     "category": "random",
-    "group_question": "Best country for street food?",
-    "impostor_question": "Best country for fine dining?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best country for street food?",
+        "impostor_question": "Best country for fine dining?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor país para comida callejera?",
+        "impostor_question": "¿Mejor país para alta cocina?"
+      }
+    }
   },
   {
     "id": "q-067",
     "category": "random",
-    "group_question": "Favourite type of biscuit?",
-    "impostor_question": "Favourite type of cake?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite type of biscuit?",
+        "impostor_question": "Favourite type of cake?"
+      },
+      "es-ES": {
+        "group_question": "¿Tipo de galleta favorita?",
+        "impostor_question": "¿Tipo de tarta favorita?"
+      }
+    }
   },
   {
     "id": "q-068",
     "category": "random",
-    "group_question": "Best film to watch with your family?",
-    "impostor_question": "Best film to watch on your own?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best film to watch with your family?",
+        "impostor_question": "Best film to watch on your own?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor película para ver con la familia?",
+        "impostor_question": "¿Mejor película para ver tú solo?"
+      }
+    }
   },
   {
     "id": "q-069",
     "category": "random",
-    "group_question": "Most useful household item?",
-    "impostor_question": "Most decorative household item?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most useful household item?",
+        "impostor_question": "Most decorative household item?"
+      },
+      "es-ES": {
+        "group_question": "¿Objeto del hogar más útil?",
+        "impostor_question": "¿Objeto del hogar más decorativo?"
+      }
+    }
   },
   {
     "id": "q-070",
     "category": "random",
-    "group_question": "Best way to drink coffee?",
-    "impostor_question": "Best way to drink tea?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best way to drink coffee?",
+        "impostor_question": "Best way to drink tea?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor manera de tomar el café?",
+        "impostor_question": "¿Mejor manera de tomar el té?"
+      }
+    }
   },
   {
     "id": "q-071",
     "category": "random",
-    "group_question": "Favourite kind of sea creature?",
-    "impostor_question": "Favourite kind of river creature?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of sea creature?",
+        "impostor_question": "Favourite kind of river creature?"
+      },
+      "es-ES": {
+        "group_question": "¿Criatura marina favorita?",
+        "impostor_question": "¿Criatura de río favorita?"
+      }
+    }
   },
   {
     "id": "q-072",
     "category": "random",
-    "group_question": "Best place to nap during the day?",
-    "impostor_question": "Best place to sleep at night?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best place to nap during the day?",
+        "impostor_question": "Best place to sleep at night?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor sitio para echarte la siesta?",
+        "impostor_question": "¿Mejor sitio para dormir por la noche?"
+      }
+    }
   },
   {
     "id": "q-073",
     "category": "random",
-    "group_question": "Favourite small kitchen tool?",
-    "impostor_question": "Favourite large kitchen appliance?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite small kitchen tool?",
+        "impostor_question": "Favourite large kitchen appliance?"
+      },
+      "es-ES": {
+        "group_question": "¿Utensilio de cocina pequeño favorito?",
+        "impostor_question": "¿Electrodoméstico grande favorito?"
+      }
+    }
   },
   {
     "id": "q-074",
     "category": "random",
-    "group_question": "Best season for fashion?",
-    "impostor_question": "Best season for food?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best season for fashion?",
+        "impostor_question": "Best season for food?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor estación para la moda?",
+        "impostor_question": "¿Mejor estación para la comida?"
+      }
+    }
   },
   {
     "id": "q-075",
     "category": "random",
-    "group_question": "Favourite kind of doughnut?",
-    "impostor_question": "Favourite kind of muffin?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of doughnut?",
+        "impostor_question": "Favourite kind of muffin?"
+      },
+      "es-ES": {
+        "group_question": "¿Tipo de donut favorito?",
+        "impostor_question": "¿Tipo de magdalena favorita?"
+      }
+    }
   },
   {
     "id": "q-076",
     "category": "random",
-    "group_question": "Best way to enjoy a park?",
-    "impostor_question": "Best way to enjoy a beach?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best way to enjoy a park?",
+        "impostor_question": "Best way to enjoy a beach?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor forma de disfrutar de un parque?",
+        "impostor_question": "¿Mejor forma de disfrutar de una playa?"
+      }
+    }
   },
   {
     "id": "q-077",
     "category": "random",
-    "group_question": "Most useful piece of clothing?",
-    "impostor_question": "Most stylish piece of clothing?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most useful piece of clothing?",
+        "impostor_question": "Most stylish piece of clothing?"
+      },
+      "es-ES": {
+        "group_question": "¿Prenda de ropa más útil?",
+        "impostor_question": "¿Prenda de ropa con más estilo?"
+      }
+    }
   },
   {
     "id": "q-078",
     "category": "random",
-    "group_question": "Best film genre?",
-    "impostor_question": "Best book genre?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best film genre?",
+        "impostor_question": "Best book genre?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor género de cine?",
+        "impostor_question": "¿Mejor género literario?"
+      }
+    }
   },
   {
     "id": "q-079",
     "category": "random",
-    "group_question": "Favourite chocolate dessert?",
-    "impostor_question": "Favourite fruit dessert?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite chocolate dessert?",
+        "impostor_question": "Favourite fruit dessert?"
+      },
+      "es-ES": {
+        "group_question": "¿Postre de chocolate favorito?",
+        "impostor_question": "¿Postre de fruta favorito?"
+      }
+    }
   },
   {
     "id": "q-080",
     "category": "random",
-    "group_question": "Best way to get to work?",
-    "impostor_question": "Best way to get to school?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best way to get to work?",
+        "impostor_question": "Best way to get to school?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor forma de ir al trabajo?",
+        "impostor_question": "¿Mejor forma de ir al colegio?"
+      }
+    }
   },
   {
     "id": "q-081",
     "category": "random",
-    "group_question": "Most boring weekday?",
-    "impostor_question": "Most exciting weekday?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most boring weekday?",
+        "impostor_question": "Most exciting weekday?"
+      },
+      "es-ES": {
+        "group_question": "¿Día más aburrido de la semana?",
+        "impostor_question": "¿Día más emocionante de la semana?"
+      }
+    }
   },
   {
     "id": "q-082",
     "category": "random",
-    "group_question": "Best souvenir to bring back from a holiday?",
-    "impostor_question": "Worst souvenir to bring back from a holiday?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best souvenir to bring back from a holiday?",
+        "impostor_question": "Worst souvenir to bring back from a holiday?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor recuerdo para traer de un viaje?",
+        "impostor_question": "¿Peor recuerdo para traer de un viaje?"
+      }
+    }
   },
   {
     "id": "q-083",
     "category": "random",
-    "group_question": "Favourite cosy drink?",
-    "impostor_question": "Favourite refreshing drink?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite cosy drink?",
+        "impostor_question": "Favourite refreshing drink?"
+      },
+      "es-ES": {
+        "group_question": "¿Bebida reconfortante favorita?",
+        "impostor_question": "¿Bebida refrescante favorita?"
+      }
+    }
   },
   {
     "id": "q-084",
     "category": "random",
-    "group_question": "Best place to people-watch?",
-    "impostor_question": "Best place to bird-watch?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best place to people-watch?",
+        "impostor_question": "Best place to bird-watch?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor sitio para observar a la gente?",
+        "impostor_question": "¿Mejor sitio para observar aves?"
+      }
+    }
   },
   {
     "id": "q-085",
     "category": "random",
-    "group_question": "Most useful language to learn?",
-    "impostor_question": "Most beautiful language to listen to?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most useful language to learn?",
+        "impostor_question": "Most beautiful language to listen to?"
+      },
+      "es-ES": {
+        "group_question": "¿Idioma más útil para aprender?",
+        "impostor_question": "¿Idioma más bonito para escuchar?"
+      }
+    }
   },
   {
     "id": "q-086",
     "category": "random",
-    "group_question": "Best way to spend a long train journey?",
-    "impostor_question": "Best way to spend a long bus journey?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best way to spend a long train journey?",
+        "impostor_question": "Best way to spend a long bus journey?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor forma de pasar un viaje largo en tren?",
+        "impostor_question": "¿Mejor forma de pasar un viaje largo en autobús?"
+      }
+    }
   },
   {
     "id": "q-087",
     "category": "random",
-    "group_question": "Favourite kind of curry?",
-    "impostor_question": "Favourite kind of stew?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of curry?",
+        "impostor_question": "Favourite kind of stew?"
+      },
+      "es-ES": {
+        "group_question": "¿Tipo de curry favorito?",
+        "impostor_question": "¿Tipo de guiso favorito?"
+      }
+    }
   },
   {
     "id": "q-088",
     "category": "random",
-    "group_question": "Best smell in a bakery?",
-    "impostor_question": "Best smell in a coffee shop?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best smell in a bakery?",
+        "impostor_question": "Best smell in a coffee shop?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor olor en una panadería?",
+        "impostor_question": "¿Mejor olor en una cafetería?"
+      }
+    }
   },
   {
     "id": "q-089",
     "category": "random",
-    "group_question": "Most useful tool for working from home?",
-    "impostor_question": "Most useful tool for working in an office?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most useful tool for working from home?",
+        "impostor_question": "Most useful tool for working in an office?"
+      },
+      "es-ES": {
+        "group_question": "¿Herramienta más útil para teletrabajar?",
+        "impostor_question": "¿Herramienta más útil para trabajar en una oficina?"
+      }
+    }
   },
   {
     "id": "q-090",
     "category": "random",
-    "group_question": "Best activity to do alone?",
-    "impostor_question": "Best activity to do with a group?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best activity to do alone?",
+        "impostor_question": "Best activity to do with a group?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor actividad para hacer solo?",
+        "impostor_question": "¿Mejor actividad para hacer en grupo?"
+      }
+    }
   },
   {
     "id": "q-091",
     "category": "random",
-    "group_question": "Favourite outdoor sport to play?",
-    "impostor_question": "Favourite indoor sport to play?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite outdoor sport to play?",
+        "impostor_question": "Favourite indoor sport to play?"
+      },
+      "es-ES": {
+        "group_question": "¿Deporte al aire libre favorito para practicar?",
+        "impostor_question": "¿Deporte de interior favorito para practicar?"
+      }
+    }
   },
   {
     "id": "q-092",
     "category": "random",
-    "group_question": "Best topping for a baked potato?",
-    "impostor_question": "Best filling for a jacket potato?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best topping for a baked potato?",
+        "impostor_question": "Best filling for a jacket potato?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor topping para una patata al horno?",
+        "impostor_question": "¿Mejor relleno para una patata asada?"
+      }
+    }
   },
   {
     "id": "q-093",
     "category": "random",
-    "group_question": "Most fun amusement park ride?",
-    "impostor_question": "Scariest amusement park ride?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most fun amusement park ride?",
+        "impostor_question": "Scariest amusement park ride?"
+      },
+      "es-ES": {
+        "group_question": "¿Atracción más divertida de un parque?",
+        "impostor_question": "¿Atracción más aterradora de un parque?"
+      }
+    }
   },
   {
     "id": "q-094",
     "category": "random",
-    "group_question": "Best advice to give a new parent?",
-    "impostor_question": "Best advice to give a new graduate?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best advice to give a new parent?",
+        "impostor_question": "Best advice to give a new graduate?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor consejo para un padre primerizo?",
+        "impostor_question": "¿Mejor consejo para un recién graduado?"
+      }
+    }
   },
   {
     "id": "q-095",
     "category": "random",
-    "group_question": "Favourite kind of cheese on toast?",
-    "impostor_question": "Favourite kind of cheese on a cracker?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of cheese on toast?",
+        "impostor_question": "Favourite kind of cheese on a cracker?"
+      },
+      "es-ES": {
+        "group_question": "¿Queso favorito sobre una tostada?",
+        "impostor_question": "¿Queso favorito sobre un cracker?"
+      }
+    }
   },
   {
     "id": "q-096",
     "category": "random",
-    "group_question": "Most useful item for camping?",
-    "impostor_question": "Most useless item for camping?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most useful item for camping?",
+        "impostor_question": "Most useless item for camping?"
+      },
+      "es-ES": {
+        "group_question": "¿Objeto más útil para acampar?",
+        "impostor_question": "¿Objeto más inútil para acampar?"
+      }
+    }
   },
   {
     "id": "q-097",
     "category": "random",
-    "group_question": "Best Christmas film?",
-    "impostor_question": "Best Halloween film?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best Christmas film?",
+        "impostor_question": "Best Halloween film?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor película de Navidad?",
+        "impostor_question": "¿Mejor película de Halloween?"
+      }
+    }
   },
   {
     "id": "q-098",
     "category": "random",
-    "group_question": "Favourite season for clothes?",
-    "impostor_question": "Favourite season for shoes?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite season for clothes?",
+        "impostor_question": "Favourite season for shoes?"
+      },
+      "es-ES": {
+        "group_question": "¿Estación favorita para la ropa?",
+        "impostor_question": "¿Estación favorita para los zapatos?"
+      }
+    }
   },
   {
     "id": "q-099",
     "category": "random",
-    "group_question": "Best museum to visit with kids?",
-    "impostor_question": "Best museum to visit on your own?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best museum to visit with kids?",
+        "impostor_question": "Best museum to visit on your own?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor museo para visitar con niños?",
+        "impostor_question": "¿Mejor museo para visitar tú solo?"
+      }
+    }
   },
   {
     "id": "q-100",
     "category": "random",
-    "group_question": "Favourite British seaside town?",
-    "impostor_question": "Favourite British countryside village?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite British seaside town?",
+        "impostor_question": "Favourite British countryside village?"
+      },
+      "es-ES": {
+        "group_question": "¿Pueblo costero británico favorito?",
+        "impostor_question": "¿Pueblo rural británico favorito?"
+      }
+    }
   },
   {
     "id": "q-101",
     "category": "random",
-    "group_question": "Best way to start a Monday?",
-    "impostor_question": "Best way to end a Friday?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best way to start a Monday?",
+        "impostor_question": "Best way to end a Friday?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor forma de empezar un lunes?",
+        "impostor_question": "¿Mejor forma de terminar un viernes?"
+      }
+    }
   },
   {
     "id": "q-102",
     "category": "random",
-    "group_question": "Most useful invention of the last 50 years?",
-    "impostor_question": "Most useless invention of the last 50 years?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most useful invention of the last 50 years?",
+        "impostor_question": "Most useless invention of the last 50 years?"
+      },
+      "es-ES": {
+        "group_question": "¿Invento más útil de los últimos 50 años?",
+        "impostor_question": "¿Invento más inútil de los últimos 50 años?"
+      }
+    }
   },
   {
     "id": "q-103",
     "category": "random",
-    "group_question": "Favourite kind of crisp flavour?",
-    "impostor_question": "Favourite kind of popcorn flavour?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of crisp flavour?",
+        "impostor_question": "Favourite kind of popcorn flavour?"
+      },
+      "es-ES": {
+        "group_question": "¿Sabor favorito de patatas fritas?",
+        "impostor_question": "¿Sabor favorito de palomitas?"
+      }
+    }
   },
   {
     "id": "q-104",
     "category": "random",
-    "group_question": "Best place to watch a sunset?",
-    "impostor_question": "Best place to watch a sunrise?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best place to watch a sunset?",
+        "impostor_question": "Best place to watch a sunrise?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor sitio para ver una puesta de sol?",
+        "impostor_question": "¿Mejor sitio para ver un amanecer?"
+      }
+    }
   },
   {
     "id": "q-105",
     "category": "random",
-    "group_question": "Most fun party game?",
-    "impostor_question": "Most boring party game?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most fun party game?",
+        "impostor_question": "Most boring party game?"
+      },
+      "es-ES": {
+        "group_question": "¿Juego de fiesta más divertido?",
+        "impostor_question": "¿Juego de fiesta más aburrido?"
+      }
+    }
   },
   {
     "id": "q-106",
     "category": "random",
-    "group_question": "Favourite kind of pudding?",
-    "impostor_question": "Favourite kind of ice lolly?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of pudding?",
+        "impostor_question": "Favourite kind of ice lolly?"
+      },
+      "es-ES": {
+        "group_question": "¿Tipo de pudin favorito?",
+        "impostor_question": "¿Tipo de polo helado favorito?"
+      }
+    }
   },
   {
     "id": "q-107",
     "category": "random",
-    "group_question": "Best way to spend a Sunday evening?",
-    "impostor_question": "Best way to spend a Friday evening?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best way to spend a Sunday evening?",
+        "impostor_question": "Best way to spend a Friday evening?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor forma de pasar un domingo por la tarde?",
+        "impostor_question": "¿Mejor forma de pasar un viernes por la tarde?"
+      }
+    }
   },
   {
     "id": "q-108",
     "category": "random",
-    "group_question": "Most fun thing about being a child?",
-    "impostor_question": "Most fun thing about being an adult?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most fun thing about being a child?",
+        "impostor_question": "Most fun thing about being an adult?"
+      },
+      "es-ES": {
+        "group_question": "¿Lo más divertido de ser niño?",
+        "impostor_question": "¿Lo más divertido de ser adulto?"
+      }
+    }
   },
   {
     "id": "q-109",
     "category": "random",
-    "group_question": "Best place to keep a houseplant?",
-    "impostor_question": "Best place to keep your keys?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best place to keep a houseplant?",
+        "impostor_question": "Best place to keep your keys?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor sitio para tener una planta de interior?",
+        "impostor_question": "¿Mejor sitio para guardar las llaves?"
+      }
+    }
   },
   {
     "id": "q-110",
     "category": "random",
-    "group_question": "Favourite type of nut?",
-    "impostor_question": "Favourite type of seed?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite type of nut?",
+        "impostor_question": "Favourite type of seed?"
+      },
+      "es-ES": {
+        "group_question": "¿Tipo de fruto seco favorito?",
+        "impostor_question": "¿Tipo de semilla favorita?"
+      }
+    }
   },
   {
     "id": "q-111",
     "category": "random",
-    "group_question": "Best film for a sleepover?",
-    "impostor_question": "Best film for a movie night?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best film for a sleepover?",
+        "impostor_question": "Best film for a movie night?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor película para un pijama party?",
+        "impostor_question": "¿Mejor película para una noche de cine?"
+      }
+    }
   },
   {
     "id": "q-112",
     "category": "random",
-    "group_question": "Most calming colour?",
-    "impostor_question": "Most energising colour?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most calming colour?",
+        "impostor_question": "Most energising colour?"
+      },
+      "es-ES": {
+        "group_question": "¿Color que más calma?",
+        "impostor_question": "¿Color que más energía da?"
+      }
+    }
   },
   {
     "id": "q-113",
     "category": "random",
-    "group_question": "Best topping for fish and chips?",
-    "impostor_question": "Best side dish with fish and chips?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best topping for fish and chips?",
+        "impostor_question": "Best side dish with fish and chips?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor topping para el fish and chips?",
+        "impostor_question": "¿Mejor guarnición para el fish and chips?"
+      }
+    }
   },
   {
     "id": "q-114",
     "category": "random",
-    "group_question": "Favourite kind of takeaway?",
-    "impostor_question": "Favourite kind of restaurant?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of takeaway?",
+        "impostor_question": "Favourite kind of restaurant?"
+      },
+      "es-ES": {
+        "group_question": "¿Tipo de comida para llevar favorito?",
+        "impostor_question": "¿Tipo de restaurante favorito?"
+      }
+    }
   },
   {
     "id": "q-115",
     "category": "random",
-    "group_question": "Best way to dry off after swimming?",
-    "impostor_question": "Best way to warm up after swimming?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best way to dry off after swimming?",
+        "impostor_question": "Best way to warm up after swimming?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor forma de secarse tras nadar?",
+        "impostor_question": "¿Mejor forma de entrar en calor tras nadar?"
+      }
+    }
   },
   {
     "id": "q-116",
     "category": "random",
-    "group_question": "Most fun water activity?",
-    "impostor_question": "Most fun snow activity?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most fun water activity?",
+        "impostor_question": "Most fun snow activity?"
+      },
+      "es-ES": {
+        "group_question": "¿Actividad acuática más divertida?",
+        "impostor_question": "¿Actividad en la nieve más divertida?"
+      }
+    }
   },
   {
     "id": "q-117",
     "category": "random",
-    "group_question": "Favourite midnight snack?",
-    "impostor_question": "Favourite morning snack?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite midnight snack?",
+        "impostor_question": "Favourite morning snack?"
+      },
+      "es-ES": {
+        "group_question": "¿Picoteo favorito de medianoche?",
+        "impostor_question": "¿Picoteo favorito de media mañana?"
+      }
+    }
   },
   {
     "id": "q-118",
     "category": "random",
-    "group_question": "Best gift for a child?",
-    "impostor_question": "Best gift for a grandparent?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best gift for a child?",
+        "impostor_question": "Best gift for a grandparent?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor regalo para un niño?",
+        "impostor_question": "¿Mejor regalo para un abuelo?"
+      }
+    }
   },
   {
     "id": "q-119",
     "category": "random",
-    "group_question": "Most beautiful natural landscape?",
-    "impostor_question": "Most beautiful man-made landmark?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most beautiful natural landscape?",
+        "impostor_question": "Most beautiful man-made landmark?"
+      },
+      "es-ES": {
+        "group_question": "¿El paisaje natural más bonito?",
+        "impostor_question": "¿El monumento más bonito hecho por el hombre?"
+      }
+    }
   },
   {
     "id": "q-120",
     "category": "random",
-    "group_question": "Best way to learn a new skill?",
-    "impostor_question": "Best way to practise a new skill?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best way to learn a new skill?",
+        "impostor_question": "Best way to practise a new skill?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor forma de aprender una habilidad nueva?",
+        "impostor_question": "¿Mejor forma de practicar una habilidad nueva?"
+      }
+    }
   },
   {
     "id": "q-121",
     "category": "random",
-    "group_question": "Favourite cocktail?",
-    "impostor_question": "Favourite mocktail?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite cocktail?",
+        "impostor_question": "Favourite mocktail?"
+      },
+      "es-ES": {
+        "group_question": "¿Cóctel favorito?",
+        "impostor_question": "¿Cóctel sin alcohol favorito?"
+      }
+    }
   },
   {
     "id": "q-122",
     "category": "random",
-    "group_question": "Most useful phrase to learn abroad?",
-    "impostor_question": "Most useless phrase to learn abroad?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most useful phrase to learn abroad?",
+        "impostor_question": "Most useless phrase to learn abroad?"
+      },
+      "es-ES": {
+        "group_question": "¿Frase más útil para aprender en el extranjero?",
+        "impostor_question": "¿Frase más inútil para aprender en el extranjero?"
+      }
+    }
   },
   {
     "id": "q-123",
     "category": "random",
-    "group_question": "Best film set in space?",
-    "impostor_question": "Best film set under the sea?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best film set in space?",
+        "impostor_question": "Best film set under the sea?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor película ambientada en el espacio?",
+        "impostor_question": "¿Mejor película ambientada bajo el mar?"
+      }
+    }
   },
   {
     "id": "q-124",
     "category": "random",
-    "group_question": "Most fun thing to do in the rain?",
-    "impostor_question": "Most fun thing to do in the snow?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most fun thing to do in the rain?",
+        "impostor_question": "Most fun thing to do in the snow?"
+      },
+      "es-ES": {
+        "group_question": "¿Lo más divertido para hacer bajo la lluvia?",
+        "impostor_question": "¿Lo más divertido para hacer en la nieve?"
+      }
+    }
   },
   {
     "id": "q-125",
     "category": "random",
-    "group_question": "Favourite kind of egg dish?",
-    "impostor_question": "Favourite kind of cheese dish?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of egg dish?",
+        "impostor_question": "Favourite kind of cheese dish?"
+      },
+      "es-ES": {
+        "group_question": "¿Plato de huevo favorito?",
+        "impostor_question": "¿Plato de queso favorito?"
+      }
+    }
   },
   {
     "id": "q-126",
     "category": "random",
-    "group_question": "Best way to organise a wardrobe?",
-    "impostor_question": "Best way to organise a bookshelf?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best way to organise a wardrobe?",
+        "impostor_question": "Best way to organise a bookshelf?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor forma de organizar un armario?",
+        "impostor_question": "¿Mejor forma de organizar una estantería?"
+      }
+    }
   },
   {
     "id": "q-127",
     "category": "random",
-    "group_question": "Most fun thing about turning 18?",
-    "impostor_question": "Most fun thing about turning 30?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most fun thing about turning 18?",
+        "impostor_question": "Most fun thing about turning 30?"
+      },
+      "es-ES": {
+        "group_question": "¿Lo más divertido de cumplir 18?",
+        "impostor_question": "¿Lo más divertido de cumplir 30?"
+      }
+    }
   },
   {
     "id": "q-128",
     "category": "random",
-    "group_question": "Best topping for waffles?",
-    "impostor_question": "Best topping for crepes?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best topping for waffles?",
+        "impostor_question": "Best topping for crepes?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor topping para los gofres?",
+        "impostor_question": "¿Mejor topping para los crepes?"
+      }
+    }
   },
   {
     "id": "q-129",
     "category": "random",
-    "group_question": "Favourite type of weather to drive in?",
-    "impostor_question": "Favourite type of weather to walk in?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite type of weather to drive in?",
+        "impostor_question": "Favourite type of weather to walk in?"
+      },
+      "es-ES": {
+        "group_question": "¿Tiempo favorito para conducir?",
+        "impostor_question": "¿Tiempo favorito para caminar?"
+      }
+    }
   },
   {
     "id": "q-130",
     "category": "random",
-    "group_question": "Most useful thing in a hotel room?",
-    "impostor_question": "Most useless thing in a hotel room?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most useful thing in a hotel room?",
+        "impostor_question": "Most useless thing in a hotel room?"
+      },
+      "es-ES": {
+        "group_question": "¿La cosa más útil de una habitación de hotel?",
+        "impostor_question": "¿La cosa más inútil de una habitación de hotel?"
+      }
+    }
   },
   {
     "id": "q-131",
     "category": "random",
-    "group_question": "Best way to spend a long weekend?",
-    "impostor_question": "Best way to spend a single day off?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best way to spend a long weekend?",
+        "impostor_question": "Best way to spend a single day off?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor forma de pasar un fin de semana largo?",
+        "impostor_question": "¿Mejor forma de pasar un único día libre?"
+      }
+    }
   },
   {
     "id": "q-132",
     "category": "random",
-    "group_question": "Favourite holiday memory from your childhood?",
-    "impostor_question": "Favourite holiday memory as an adult?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite holiday memory from your childhood?",
+        "impostor_question": "Favourite holiday memory as an adult?"
+      },
+      "es-ES": {
+        "group_question": "¿Recuerdo de vacaciones favorito de tu infancia?",
+        "impostor_question": "¿Recuerdo de vacaciones favorito de adulto?"
+      }
+    }
   },
   {
     "id": "q-133",
     "category": "random",
-    "group_question": "Best topping for porridge in winter?",
-    "impostor_question": "Best topping for yoghurt in summer?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best topping for porridge in winter?",
+        "impostor_question": "Best topping for yoghurt in summer?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor topping para las gachas en invierno?",
+        "impostor_question": "¿Mejor topping para el yogur en verano?"
+      }
+    }
   },
   {
     "id": "q-134",
     "category": "random",
-    "group_question": "Most useful gadget for the kitchen?",
-    "impostor_question": "Most useful gadget for the garden?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most useful gadget for the kitchen?",
+        "impostor_question": "Most useful gadget for the garden?"
+      },
+      "es-ES": {
+        "group_question": "¿Cacharro más útil para la cocina?",
+        "impostor_question": "¿Cacharro más útil para el jardín?"
+      }
+    }
   },
   {
     "id": "q-135",
     "category": "random",
-    "group_question": "Best film to fall asleep to?",
-    "impostor_question": "Best film to wake up to?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best film to fall asleep to?",
+        "impostor_question": "Best film to wake up to?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor película para dormirse viendo?",
+        "impostor_question": "¿Mejor película para despertarse viendo?"
+      }
+    }
   },
   {
     "id": "q-136",
     "category": "random",
-    "group_question": "Favourite kind of cake icing?",
-    "impostor_question": "Favourite kind of cake filling?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of cake icing?",
+        "impostor_question": "Favourite kind of cake filling?"
+      },
+      "es-ES": {
+        "group_question": "¿Tipo de glaseado de tarta favorito?",
+        "impostor_question": "¿Tipo de relleno de tarta favorito?"
+      }
+    }
   },
   {
     "id": "q-137",
     "category": "random",
-    "group_question": "Most fun party theme?",
-    "impostor_question": "Most boring party theme?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most fun party theme?",
+        "impostor_question": "Most boring party theme?"
+      },
+      "es-ES": {
+        "group_question": "¿Temática de fiesta más divertida?",
+        "impostor_question": "¿Temática de fiesta más aburrida?"
+      }
+    }
   },
   {
     "id": "q-138",
     "category": "random",
-    "group_question": "Best place to read in winter?",
-    "impostor_question": "Best place to read in summer?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best place to read in winter?",
+        "impostor_question": "Best place to read in summer?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor sitio para leer en invierno?",
+        "impostor_question": "¿Mejor sitio para leer en verano?"
+      }
+    }
   },
   {
     "id": "q-139",
     "category": "random",
-    "group_question": "Most fun thing about a long flight?",
-    "impostor_question": "Most fun thing about a long train ride?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most fun thing about a long flight?",
+        "impostor_question": "Most fun thing about a long train ride?"
+      },
+      "es-ES": {
+        "group_question": "¿Lo más divertido de un vuelo largo?",
+        "impostor_question": "¿Lo más divertido de un viaje largo en tren?"
+      }
+    }
   },
   {
     "id": "q-140",
     "category": "random",
-    "group_question": "Favourite kind of pizza crust?",
-    "impostor_question": "Favourite kind of pizza sauce?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of pizza crust?",
+        "impostor_question": "Favourite kind of pizza sauce?"
+      },
+      "es-ES": {
+        "group_question": "¿Tipo de masa de pizza favorito?",
+        "impostor_question": "¿Tipo de salsa de pizza favorita?"
+      }
+    }
   },
   {
     "id": "q-141",
     "category": "random",
-    "group_question": "Best way to drink hot chocolate?",
-    "impostor_question": "Best way to drink milkshake?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best way to drink hot chocolate?",
+        "impostor_question": "Best way to drink milkshake?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor forma de tomar chocolate caliente?",
+        "impostor_question": "¿Mejor forma de tomar un batido?"
+      }
+    }
   },
   {
     "id": "q-142",
     "category": "random",
-    "group_question": "Most useful thing in a glove box?",
-    "impostor_question": "Most useless thing in a glove box?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most useful thing in a glove box?",
+        "impostor_question": "Most useless thing in a glove box?"
+      },
+      "es-ES": {
+        "group_question": "¿La cosa más útil de la guantera?",
+        "impostor_question": "¿La cosa más inútil de la guantera?"
+      }
+    }
   },
   {
     "id": "q-143",
     "category": "random",
-    "group_question": "Best topping for a roast dinner?",
-    "impostor_question": "Best side dish for a roast dinner?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best topping for a roast dinner?",
+        "impostor_question": "Best side dish for a roast dinner?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor topping para un asado?",
+        "impostor_question": "¿Mejor guarnición para un asado?"
+      }
+    }
   },
   {
     "id": "q-144",
     "category": "random",
-    "group_question": "Favourite winter activity?",
-    "impostor_question": "Favourite summer activity?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite winter activity?",
+        "impostor_question": "Favourite summer activity?"
+      },
+      "es-ES": {
+        "group_question": "¿Actividad favorita de invierno?",
+        "impostor_question": "¿Actividad favorita de verano?"
+      }
+    }
   },
   {
     "id": "q-145",
     "category": "random",
-    "group_question": "Most fun way to spend a £20 note?",
-    "impostor_question": "Most fun way to spend a £100 note?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most fun way to spend a £20 note?",
+        "impostor_question": "Most fun way to spend a £100 note?"
+      },
+      "es-ES": {
+        "group_question": "¿Forma más divertida de gastarte 20 euros?",
+        "impostor_question": "¿Forma más divertida de gastarte 100 euros?"
+      }
+    }
   },
   {
     "id": "q-146",
     "category": "random",
-    "group_question": "Best dessert to share?",
-    "impostor_question": "Best dessert to enjoy alone?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best dessert to share?",
+        "impostor_question": "Best dessert to enjoy alone?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor postre para compartir?",
+        "impostor_question": "¿Mejor postre para disfrutar tú solo?"
+      }
+    }
   },
   {
     "id": "q-147",
     "category": "random",
-    "group_question": "Most beautiful sound in a city?",
-    "impostor_question": "Most annoying sound in a city?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most beautiful sound in a city?",
+        "impostor_question": "Most annoying sound in a city?"
+      },
+      "es-ES": {
+        "group_question": "¿El sonido más bonito de una ciudad?",
+        "impostor_question": "¿El sonido más molesto de una ciudad?"
+      }
+    }
   },
   {
     "id": "q-148",
     "category": "random",
-    "group_question": "Favourite quick lunch?",
-    "impostor_question": "Favourite slow lunch?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite quick lunch?",
+        "impostor_question": "Favourite slow lunch?"
+      },
+      "es-ES": {
+        "group_question": "¿Comida rápida favorita?",
+        "impostor_question": "¿Comida tranquila favorita?"
+      }
+    }
   },
   {
     "id": "q-149",
     "category": "random",
-    "group_question": "Best way to spend an evening at home?",
-    "impostor_question": "Best way to spend an evening out?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best way to spend an evening at home?",
+        "impostor_question": "Best way to spend an evening out?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor forma de pasar una noche en casa?",
+        "impostor_question": "¿Mejor forma de pasar una noche fuera?"
+      }
+    }
   },
   {
     "id": "q-150",
     "category": "random",
-    "group_question": "Most overrated takeaway?",
-    "impostor_question": "Most underrated takeaway?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most overrated takeaway?",
+        "impostor_question": "Most underrated takeaway?"
+      },
+      "es-ES": {
+        "group_question": "¿Comida para llevar más sobrevalorada?",
+        "impostor_question": "¿Comida para llevar más infravalorada?"
+      }
+    }
   },
   {
     "id": "q-151",
     "category": "random",
-    "group_question": "Favourite breed of small dog?",
-    "impostor_question": "Favourite breed of big dog?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite breed of small dog?",
+        "impostor_question": "Favourite breed of big dog?"
+      },
+      "es-ES": {
+        "group_question": "¿Raza favorita de perro pequeño?",
+        "impostor_question": "¿Raza favorita de perro grande?"
+      }
+    }
   },
   {
     "id": "q-152",
     "category": "random",
-    "group_question": "Best way to celebrate a small win?",
-    "impostor_question": "Best way to celebrate a big win?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best way to celebrate a small win?",
+        "impostor_question": "Best way to celebrate a big win?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor forma de celebrar un logro pequeño?",
+        "impostor_question": "¿Mejor forma de celebrar un logro grande?"
+      }
+    }
   },
   {
     "id": "q-153",
     "category": "random",
-    "group_question": "Most fun thing about summer holidays?",
-    "impostor_question": "Most fun thing about winter holidays?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most fun thing about summer holidays?",
+        "impostor_question": "Most fun thing about winter holidays?"
+      },
+      "es-ES": {
+        "group_question": "¿Lo más divertido de las vacaciones de verano?",
+        "impostor_question": "¿Lo más divertido de las vacaciones de invierno?"
+      }
+    }
   },
   {
     "id": "q-154",
     "category": "random",
-    "group_question": "Favourite kind of barbecue food?",
-    "impostor_question": "Favourite kind of picnic food?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of barbecue food?",
+        "impostor_question": "Favourite kind of picnic food?"
+      },
+      "es-ES": {
+        "group_question": "¿Comida favorita para una barbacoa?",
+        "impostor_question": "¿Comida favorita para un picnic?"
+      }
+    }
   },
   {
     "id": "q-155",
     "category": "random",
-    "group_question": "Best way to wind down before bed?",
-    "impostor_question": "Best way to gear up for the day?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best way to wind down before bed?",
+        "impostor_question": "Best way to gear up for the day?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor forma de relajarse antes de dormir?",
+        "impostor_question": "¿Mejor forma de activarse para el día?"
+      }
+    }
   },
   {
     "id": "q-156",
     "category": "random",
-    "group_question": "Most useful piece of advice from a parent?",
-    "impostor_question": "Most useful piece of advice from a friend?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most useful piece of advice from a parent?",
+        "impostor_question": "Most useful piece of advice from a friend?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor consejo de un padre?",
+        "impostor_question": "¿Mejor consejo de un amigo?"
+      }
+    }
   },
   {
     "id": "q-157",
     "category": "random",
-    "group_question": "Best place for a long walk?",
-    "impostor_question": "Best place for a short walk?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best place for a long walk?",
+        "impostor_question": "Best place for a short walk?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor sitio para un paseo largo?",
+        "impostor_question": "¿Mejor sitio para un paseo corto?"
+      }
+    }
   },
   {
     "id": "q-158",
     "category": "random",
-    "group_question": "Favourite breakfast on a weekday?",
-    "impostor_question": "Favourite breakfast on a weekend?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite breakfast on a weekday?",
+        "impostor_question": "Favourite breakfast on a weekend?"
+      },
+      "es-ES": {
+        "group_question": "¿Desayuno favorito entre semana?",
+        "impostor_question": "¿Desayuno favorito el fin de semana?"
+      }
+    }
   },
   {
     "id": "q-159",
     "category": "random",
-    "group_question": "Most fun pet to have?",
-    "impostor_question": "Most low-maintenance pet to have?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most fun pet to have?",
+        "impostor_question": "Most low-maintenance pet to have?"
+      },
+      "es-ES": {
+        "group_question": "¿Mascota más divertida para tener?",
+        "impostor_question": "¿Mascota que menos mantenimiento requiere?"
+      }
+    }
   },
   {
     "id": "q-160",
     "category": "random",
-    "group_question": "Best film for a date night?",
-    "impostor_question": "Best film for a girls' night?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best film for a date night?",
+        "impostor_question": "Best film for a girls' night?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor película para una cita?",
+        "impostor_question": "¿Mejor película para una noche entre amigas?"
+      }
+    }
   },
   {
     "id": "q-161",
     "category": "random",
-    "group_question": "Favourite kind of chocolate?",
-    "impostor_question": "Favourite kind of sweet?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of chocolate?",
+        "impostor_question": "Favourite kind of sweet?"
+      },
+      "es-ES": {
+        "group_question": "¿Tipo de chocolate favorito?",
+        "impostor_question": "¿Tipo de chuche favorita?"
+      }
+    }
   },
   {
     "id": "q-162",
     "category": "random",
-    "group_question": "Best place for a romantic dinner?",
-    "impostor_question": "Best place for a casual dinner?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best place for a romantic dinner?",
+        "impostor_question": "Best place for a casual dinner?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor sitio para una cena romántica?",
+        "impostor_question": "¿Mejor sitio para una cena informal?"
+      }
+    }
   },
   {
     "id": "q-163",
     "category": "random",
-    "group_question": "Most useful piece of furniture?",
-    "impostor_question": "Most decorative piece of furniture?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most useful piece of furniture?",
+        "impostor_question": "Most decorative piece of furniture?"
+      },
+      "es-ES": {
+        "group_question": "¿Mueble más útil?",
+        "impostor_question": "¿Mueble más decorativo?"
+      }
+    }
   },
   {
     "id": "q-164",
     "category": "random",
-    "group_question": "Favourite type of bread for sandwiches?",
-    "impostor_question": "Favourite type of bread for soup?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite type of bread for sandwiches?",
+        "impostor_question": "Favourite type of bread for soup?"
+      },
+      "es-ES": {
+        "group_question": "¿Pan favorito para bocadillos?",
+        "impostor_question": "¿Pan favorito para mojar en sopa?"
+      }
+    }
   },
   {
     "id": "q-165",
     "category": "random",
-    "group_question": "Most fun thing to do on a long bus ride?",
-    "impostor_question": "Most fun thing to do on a long boat ride?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most fun thing to do on a long bus ride?",
+        "impostor_question": "Most fun thing to do on a long boat ride?"
+      },
+      "es-ES": {
+        "group_question": "¿Lo más divertido en un viaje largo en autobús?",
+        "impostor_question": "¿Lo más divertido en un viaje largo en barco?"
+      }
+    }
   },
   {
     "id": "q-166",
     "category": "random",
-    "group_question": "Best way to spend a snow day?",
-    "impostor_question": "Best way to spend a heatwave?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best way to spend a snow day?",
+        "impostor_question": "Best way to spend a heatwave?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor forma de pasar un día de nieve?",
+        "impostor_question": "¿Mejor forma de pasar una ola de calor?"
+      }
+    }
   },
   {
     "id": "q-167",
     "category": "random",
-    "group_question": "Favourite kind of pancake topping?",
-    "impostor_question": "Favourite kind of waffle topping?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of pancake topping?",
+        "impostor_question": "Favourite kind of waffle topping?"
+      },
+      "es-ES": {
+        "group_question": "¿Topping favorito para tortitas?",
+        "impostor_question": "¿Topping favorito para gofres?"
+      }
+    }
   },
   {
     "id": "q-168",
     "category": "random",
-    "group_question": "Best museum exhibit you have seen?",
-    "impostor_question": "Best art piece you have seen?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best museum exhibit you have seen?",
+        "impostor_question": "Best art piece you have seen?"
+      },
+      "es-ES": {
+        "group_question": "¿La mejor exposición de museo que has visto?",
+        "impostor_question": "¿La mejor obra de arte que has visto?"
+      }
+    }
   },
   {
     "id": "q-169",
     "category": "random",
-    "group_question": "Most useful piece of camping gear?",
-    "impostor_question": "Most useful piece of hiking gear?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most useful piece of camping gear?",
+        "impostor_question": "Most useful piece of hiking gear?"
+      },
+      "es-ES": {
+        "group_question": "¿Equipo más útil para acampar?",
+        "impostor_question": "¿Equipo más útil para hacer senderismo?"
+      }
+    }
   },
   {
     "id": "q-170",
     "category": "random",
-    "group_question": "Favourite type of pie crust?",
-    "impostor_question": "Favourite type of pie filling?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite type of pie crust?",
+        "impostor_question": "Favourite type of pie filling?"
+      },
+      "es-ES": {
+        "group_question": "¿Tipo de masa de empanada favorita?",
+        "impostor_question": "¿Tipo de relleno de empanada favorito?"
+      }
+    }
   },
   {
     "id": "q-171",
     "category": "random",
-    "group_question": "Best place to have brunch?",
-    "impostor_question": "Best place to have afternoon tea?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best place to have brunch?",
+        "impostor_question": "Best place to have afternoon tea?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor sitio para tomar brunch?",
+        "impostor_question": "¿Mejor sitio para tomar la merienda?"
+      }
+    }
   },
   {
     "id": "q-172",
     "category": "random",
-    "group_question": "Most fun thing to bake?",
-    "impostor_question": "Most fun thing to cook on the hob?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most fun thing to bake?",
+        "impostor_question": "Most fun thing to cook on the hob?"
+      },
+      "es-ES": {
+        "group_question": "¿Lo más divertido para hornear?",
+        "impostor_question": "¿Lo más divertido para cocinar en los fogones?"
+      }
+    }
   },
   {
     "id": "q-173",
     "category": "random",
-    "group_question": "Favourite winter drink?",
-    "impostor_question": "Favourite summer drink?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite winter drink?",
+        "impostor_question": "Favourite summer drink?"
+      },
+      "es-ES": {
+        "group_question": "¿Bebida favorita de invierno?",
+        "impostor_question": "¿Bebida favorita de verano?"
+      }
+    }
   },
   {
     "id": "q-174",
     "category": "random",
-    "group_question": "Best holiday for a couple?",
-    "impostor_question": "Best holiday for a group of friends?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best holiday for a couple?",
+        "impostor_question": "Best holiday for a group of friends?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejores vacaciones para una pareja?",
+        "impostor_question": "¿Mejores vacaciones para un grupo de amigos?"
+      }
+    }
   },
   {
     "id": "q-175",
     "category": "random",
-    "group_question": "Most useful tool in a shed?",
-    "impostor_question": "Most useless tool in a shed?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most useful tool in a shed?",
+        "impostor_question": "Most useless tool in a shed?"
+      },
+      "es-ES": {
+        "group_question": "¿Herramienta más útil del cobertizo?",
+        "impostor_question": "¿Herramienta más inútil del cobertizo?"
+      }
+    }
   },
   {
     "id": "q-176",
     "category": "random",
-    "group_question": "Favourite kind of pickle?",
-    "impostor_question": "Favourite kind of chutney?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of pickle?",
+        "impostor_question": "Favourite kind of chutney?"
+      },
+      "es-ES": {
+        "group_question": "¿Tipo de encurtido favorito?",
+        "impostor_question": "¿Tipo de chutney favorito?"
+      }
+    }
   },
   {
     "id": "q-177",
     "category": "random",
-    "group_question": "Best way to get fit at home?",
-    "impostor_question": "Best way to get fit outdoors?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best way to get fit at home?",
+        "impostor_question": "Best way to get fit outdoors?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor forma de ponerte en forma en casa?",
+        "impostor_question": "¿Mejor forma de ponerte en forma al aire libre?"
+      }
+    }
   },
   {
     "id": "q-178",
     "category": "random",
-    "group_question": "Most beautiful insect?",
-    "impostor_question": "Most beautiful flower?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most beautiful insect?",
+        "impostor_question": "Most beautiful flower?"
+      },
+      "es-ES": {
+        "group_question": "¿El insecto más bonito?",
+        "impostor_question": "¿La flor más bonita de todas?"
+      }
+    }
   },
   {
     "id": "q-179",
     "category": "random",
-    "group_question": "Favourite kind of jam?",
-    "impostor_question": "Favourite kind of marmalade?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of jam?",
+        "impostor_question": "Favourite kind of marmalade?"
+      },
+      "es-ES": {
+        "group_question": "¿Tipo de mermelada favorita?",
+        "impostor_question": "¿Tipo de mermelada de cítricos favorita?"
+      }
+    }
   },
   {
     "id": "q-180",
     "category": "random",
-    "group_question": "Best way to wake up on holiday?",
-    "impostor_question": "Best way to wake up on a workday?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best way to wake up on holiday?",
+        "impostor_question": "Best way to wake up on a workday?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor forma de despertarte de vacaciones?",
+        "impostor_question": "¿Mejor forma de despertarte un día de trabajo?"
+      }
+    }
   },
   {
     "id": "q-181",
     "category": "random",
-    "group_question": "Most useful skill in the kitchen?",
-    "impostor_question": "Most useful skill in the garden?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most useful skill in the kitchen?",
+        "impostor_question": "Most useful skill in the garden?"
+      },
+      "es-ES": {
+        "group_question": "¿Habilidad más útil en la cocina?",
+        "impostor_question": "¿Habilidad más útil en el jardín?"
+      }
+    }
   },
   {
     "id": "q-182",
     "category": "random",
-    "group_question": "Favourite kind of soup in winter?",
-    "impostor_question": "Favourite kind of salad in summer?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of soup in winter?",
+        "impostor_question": "Favourite kind of salad in summer?"
+      },
+      "es-ES": {
+        "group_question": "¿Sopa favorita en invierno?",
+        "impostor_question": "¿Ensalada favorita en verano?"
+      }
+    }
   },
   {
     "id": "q-183",
     "category": "random",
-    "group_question": "Best book to read on a beach?",
-    "impostor_question": "Best book to read by a fire?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best book to read on a beach?",
+        "impostor_question": "Best book to read by a fire?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor libro para leer en la playa?",
+        "impostor_question": "¿Mejor libro para leer junto a una chimenea?"
+      }
+    }
   },
   {
     "id": "q-184",
     "category": "random",
-    "group_question": "Most fun thing about a wedding?",
-    "impostor_question": "Most fun thing about a birthday party?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most fun thing about a wedding?",
+        "impostor_question": "Most fun thing about a birthday party?"
+      },
+      "es-ES": {
+        "group_question": "¿Lo más divertido de una boda?",
+        "impostor_question": "¿Lo más divertido de una fiesta de cumpleaños?"
+      }
+    }
   },
   {
     "id": "q-185",
     "category": "random",
-    "group_question": "Favourite kind of sushi?",
-    "impostor_question": "Favourite kind of dumpling?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of sushi?",
+        "impostor_question": "Favourite kind of dumpling?"
+      },
+      "es-ES": {
+        "group_question": "¿Tipo de sushi favorito?",
+        "impostor_question": "¿Tipo de empanadilla asiática favorita?"
+      }
+    }
   },
   {
     "id": "q-186",
     "category": "random",
-    "group_question": "Best snack while watching a film?",
-    "impostor_question": "Best snack while watching sport?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best snack while watching a film?",
+        "impostor_question": "Best snack while watching sport?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor picoteo viendo una película?",
+        "impostor_question": "¿Mejor picoteo viendo deporte?"
+      }
+    }
   },
   {
     "id": "q-187",
     "category": "random",
-    "group_question": "Most useful skill to have on a long flight?",
-    "impostor_question": "Most useful item to have on a long flight?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most useful skill to have on a long flight?",
+        "impostor_question": "Most useful item to have on a long flight?"
+      },
+      "es-ES": {
+        "group_question": "¿Habilidad más útil para un vuelo largo?",
+        "impostor_question": "¿Objeto más útil para un vuelo largo?"
+      }
+    }
   },
   {
     "id": "q-188",
     "category": "random",
-    "group_question": "Favourite type of chair?",
-    "impostor_question": "Favourite type of sofa?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite type of chair?",
+        "impostor_question": "Favourite type of sofa?"
+      },
+      "es-ES": {
+        "group_question": "¿Tipo de silla favorita?",
+        "impostor_question": "¿Tipo de sofá favorito?"
+      }
+    }
   },
   {
     "id": "q-189",
     "category": "random",
-    "group_question": "Best ice cream to eat in summer?",
-    "impostor_question": "Best ice cream to eat in winter?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best ice cream to eat in summer?",
+        "impostor_question": "Best ice cream to eat in winter?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor helado para comer en verano?",
+        "impostor_question": "¿Mejor helado para comer en invierno?"
+      }
+    }
   },
   {
     "id": "q-190",
     "category": "random",
-    "group_question": "Most fun way to travel through a city?",
-    "impostor_question": "Most fun way to travel through the countryside?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most fun way to travel through a city?",
+        "impostor_question": "Most fun way to travel through the countryside?"
+      },
+      "es-ES": {
+        "group_question": "¿Forma más divertida de moverse por una ciudad?",
+        "impostor_question": "¿Forma más divertida de moverse por el campo?"
+      }
+    }
   },
   {
     "id": "q-191",
     "category": "random",
-    "group_question": "Favourite TV show to binge watch?",
-    "impostor_question": "Favourite TV show to watch week by week?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite TV show to binge watch?",
+        "impostor_question": "Favourite TV show to watch week by week?"
+      },
+      "es-ES": {
+        "group_question": "¿Serie favorita para ver del tirón?",
+        "impostor_question": "¿Serie favorita para ver semana a semana?"
+      }
+    }
   },
   {
     "id": "q-192",
     "category": "random",
-    "group_question": "Best topping for a hot dog?",
-    "impostor_question": "Best topping for a burger?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best topping for a hot dog?",
+        "impostor_question": "Best topping for a burger?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor topping para un perrito caliente?",
+        "impostor_question": "¿Mejor topping para una hamburguesa?"
+      }
+    }
   },
   {
     "id": "q-193",
     "category": "random",
-    "group_question": "Most fun way to exercise?",
-    "impostor_question": "Most boring way to exercise?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most fun way to exercise?",
+        "impostor_question": "Most boring way to exercise?"
+      },
+      "es-ES": {
+        "group_question": "¿Forma más divertida de hacer ejercicio?",
+        "impostor_question": "¿Forma más aburrida de hacer ejercicio?"
+      }
+    }
   },
   {
     "id": "q-194",
     "category": "random",
-    "group_question": "Favourite kind of cheese for melting?",
-    "impostor_question": "Favourite kind of cheese for slicing?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of cheese for melting?",
+        "impostor_question": "Favourite kind of cheese for slicing?"
+      },
+      "es-ES": {
+        "group_question": "¿Queso favorito para fundir?",
+        "impostor_question": "¿Queso favorito para lonchear?"
+      }
+    }
   },
   {
     "id": "q-195",
     "category": "random",
-    "group_question": "Best way to spend a bank holiday?",
-    "impostor_question": "Best way to spend a normal day off?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best way to spend a bank holiday?",
+        "impostor_question": "Best way to spend a normal day off?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor forma de pasar un día festivo?",
+        "impostor_question": "¿Mejor forma de pasar un día libre normal?"
+      }
+    }
   },
   {
     "id": "q-196",
     "category": "random",
-    "group_question": "Most useful piece of stationery?",
-    "impostor_question": "Most useless piece of stationery?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most useful piece of stationery?",
+        "impostor_question": "Most useless piece of stationery?"
+      },
+      "es-ES": {
+        "group_question": "¿Material de papelería más útil?",
+        "impostor_question": "¿Material de papelería más inútil?"
+      }
+    }
   },
   {
     "id": "q-197",
     "category": "random",
-    "group_question": "Favourite kind of pasta sauce?",
-    "impostor_question": "Favourite kind of pizza topping?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of pasta sauce?",
+        "impostor_question": "Favourite kind of pizza topping?"
+      },
+      "es-ES": {
+        "group_question": "¿Tipo de salsa de pasta favorita?",
+        "impostor_question": "¿Tipo de ingrediente de pizza favorito?"
+      }
+    }
   },
   {
     "id": "q-198",
     "category": "random",
-    "group_question": "Best way to enjoy strawberries?",
-    "impostor_question": "Best way to enjoy raspberries?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best way to enjoy strawberries?",
+        "impostor_question": "Best way to enjoy raspberries?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor forma de disfrutar las fresas?",
+        "impostor_question": "¿Mejor forma de disfrutar las frambuesas?"
+      }
+    }
   },
   {
     "id": "q-199",
     "category": "random",
-    "group_question": "Most useful piece of camping advice?",
-    "impostor_question": "Most useless piece of camping advice?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most useful piece of camping advice?",
+        "impostor_question": "Most useless piece of camping advice?"
+      },
+      "es-ES": {
+        "group_question": "¿Consejo más útil para acampar?",
+        "impostor_question": "¿Consejo más inútil para acampar?"
+      }
+    }
   },
   {
     "id": "q-200",
     "category": "random",
-    "group_question": "Favourite kind of biscuit with coffee?",
-    "impostor_question": "Favourite kind of biscuit with tea?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite kind of biscuit with coffee?",
+        "impostor_question": "Favourite kind of biscuit with tea?"
+      },
+      "es-ES": {
+        "group_question": "¿Galleta favorita para acompañar el café?",
+        "impostor_question": "¿Galleta favorita para acompañar el té?"
+      }
+    }
   },
   {
     "id": "q-201",
     "category": "random",
-    "group_question": "Best place to take photos?",
-    "impostor_question": "Best place to record a video?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best place to take photos?",
+        "impostor_question": "Best place to record a video?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor sitio para hacer fotos?",
+        "impostor_question": "¿Mejor sitio para grabar un vídeo?"
+      }
+    }
   },
   {
     "id": "q-202",
     "category": "random",
-    "group_question": "Most fun way to spend an hour?",
-    "impostor_question": "Most fun way to spend a whole day?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most fun way to spend an hour?",
+        "impostor_question": "Most fun way to spend a whole day?"
+      },
+      "es-ES": {
+        "group_question": "¿Forma más divertida de pasar una hora?",
+        "impostor_question": "¿Forma más divertida de pasar un día entero?"
+      }
+    }
   },
   {
     "id": "q-203",
     "category": "random",
-    "group_question": "Favourite type of pancake?",
-    "impostor_question": "Favourite type of crepe?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Favourite type of pancake?",
+        "impostor_question": "Favourite type of crepe?"
+      },
+      "es-ES": {
+        "group_question": "¿Tipo de tortita favorita?",
+        "impostor_question": "¿Tipo de crepe favorito?"
+      }
+    }
   },
   {
     "id": "q-204",
     "category": "random",
-    "group_question": "Best topping for nachos?",
-    "impostor_question": "Best topping for tacos?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Best topping for nachos?",
+        "impostor_question": "Best topping for tacos?"
+      },
+      "es-ES": {
+        "group_question": "¿Mejor topping para los nachos?",
+        "impostor_question": "¿Mejor topping para los tacos?"
+      }
+    }
   },
   {
     "id": "q-205",
     "category": "random",
-    "group_question": "Most fun thing to do in autumn?",
-    "impostor_question": "Most fun thing to do in spring?"
+    "translations": {
+      "en-GB": {
+        "group_question": "Most fun thing to do in autumn?",
+        "impostor_question": "Most fun thing to do in spring?"
+      },
+      "es-ES": {
+        "group_question": "¿Lo más divertido para hacer en otoño?",
+        "impostor_question": "¿Lo más divertido para hacer en primavera?"
+      }
+    }
   }
 ]

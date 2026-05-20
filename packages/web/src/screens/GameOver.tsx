@@ -5,6 +5,7 @@ import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { Heading } from '../components/Heading';
 import { Scoreboard } from '../components/Scoreboard';
+import { useT, type Translate } from '../i18n';
 import { useGameStore } from '../state/store';
 import {
   selectFinalStandings,
@@ -193,14 +194,18 @@ function arrangePodiumForDisplay(podium: Standing[]): Standing[] {
   return [...left.reverse(), ...out, ...right];
 }
 
-function joinWinnerNames(winners: Standing[]): string {
+function joinWinnerNames(winners: Standing[], t: Translate): string {
   const names = winners.map((w) => w.player.name);
   if (names.length === 0) return '';
-  if (names.length === 1) return `${names[0]} wins`;
-  if (names.length === 2) return `${names[0]} and ${names[1]} tie`;
-  const head = names.slice(0, -1).join(', ');
-  const tail = names[names.length - 1];
-  return `${head} and ${tail} tie`;
+  if (names.length === 1) return t('gameover.winner_single', { name: names[0] ?? '' });
+  const and = t('gameover.tie_and');
+  const separator = t('gameover.tie_separator');
+  if (names.length === 2) {
+    return t('gameover.winner_tie', { names: `${names[0] ?? ''} ${and} ${names[1] ?? ''}` });
+  }
+  const head = names.slice(0, -1).join(separator);
+  const tail = names[names.length - 1] ?? '';
+  return t('gameover.winner_tie', { names: `${head} ${and} ${tail}` });
 }
 
 function podiumRankStyle(rank: number): CSSProperties {
@@ -213,14 +218,15 @@ function podiumNameStyle(rank: number): CSSProperties {
   return podiumNameStyleForRank[key];
 }
 
-function rankLabel(rank: number): string {
-  if (rank === 1) return 'Winner';
-  if (rank === 2) return 'Second';
-  if (rank === 3) return 'Third';
-  return `Rank ${String(rank)}`;
+function rankLabel(rank: number, t: Translate): string {
+  if (rank === 1) return t('gameover.podium.winner');
+  if (rank === 2) return t('gameover.podium.second');
+  if (rank === 3) return t('gameover.podium.third');
+  return t('gameover.podium.rank', { rank });
 }
 
 export function GameOverScreen({ onRematch, onLeave }: GameOverProps = {}): JSX.Element {
+  const t = useT();
   const players = useGameStore(selectPlayers);
   const scores = useGameStore(selectScores);
   const finalStandings = useGameStore(selectFinalStandings);
@@ -240,13 +246,13 @@ export function GameOverScreen({ onRematch, onLeave }: GameOverProps = {}): JSX.
   const selfId = me?.id ?? '';
   const isHost = selfId !== '' && selfId === hostPlayerId;
 
-  const winnersLine = joinWinnerNames(winners);
+  const winnersLine = joinWinnerNames(winners, t);
 
   return (
     <div data-testid="screen-game-over" style={rootStyle}>
       <Card style={cardStyle}>
         <div style={headerStyle}>
-          <Heading level={1}>Game over</Heading>
+          <Heading level={1}>{t('gameover.title')}</Heading>
           {winnersLine !== '' ? (
             <p data-testid="game-over-winners" style={winnersStyle}>
               {winnersLine}
@@ -264,10 +270,12 @@ export function GameOverScreen({ onRematch, onLeave }: GameOverProps = {}): JSX.
                 data-rank={entry.rank}
                 style={podiumRankStyle(entry.rank)}
               >
-                <span style={podiumRankLabelStyle}>{rankLabel(entry.rank)}</span>
+                <span style={podiumRankLabelStyle}>{rankLabel(entry.rank, t)}</span>
                 <p style={podiumNameStyle(entry.rank)}>{entry.player.name}</p>
                 <p style={podiumScoreStyle}>
-                  {entry.score} {entry.score === 1 ? 'point' : 'points'}
+                  {entry.score === 1
+                    ? t('gameover.points_one', { score: entry.score })
+                    : t('gameover.points_other', { score: entry.score })}
                 </p>
               </div>
             ))}
@@ -275,7 +283,7 @@ export function GameOverScreen({ onRematch, onLeave }: GameOverProps = {}): JSX.
         ) : null}
 
         <div style={scoreboardSectionStyle}>
-          <Heading level={3}>Final standings</Heading>
+          <Heading level={3}>{t('gameover.final_standings')}</Heading>
           <Scoreboard
             players={players}
             scores={scores}
@@ -290,11 +298,11 @@ export function GameOverScreen({ onRematch, onLeave }: GameOverProps = {}): JSX.
             onClick={() => onLeave?.()}
             data-testid="game-over-leave-button"
           >
-            Leave
+            {t('gameover.leave')}
           </Button>
           {isHost ? (
             <Button onClick={() => onRematch?.()} data-testid="game-over-rematch-button">
-              Rematch
+              {t('gameover.rematch')}
             </Button>
           ) : null}
         </div>

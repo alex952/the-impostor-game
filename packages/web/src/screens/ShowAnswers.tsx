@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { Heading } from '../components/Heading';
+import { useT } from '../i18n';
 import { useGameStore } from '../state/store';
 import {
   selectMyAnswer,
@@ -71,6 +72,7 @@ const readyIndicatorStyle: React.CSSProperties = {
 };
 
 export function ShowAnswersScreen({ onReady }: ShowAnswersProps = {}): JSX.Element {
+  const t = useT();
   const state = useGameStore(selectServerState);
   const myQuestion = useGameStore(selectMyQuestion);
   const myAnswer = useGameStore(selectMyAnswer);
@@ -90,7 +92,7 @@ export function ShowAnswersScreen({ onReady }: ShowAnswersProps = {}): JSX.Eleme
   return (
     <div data-testid="screen-show-answers" style={rootStyle}>
       <Card style={cardStyle}>
-        <Heading level={2}>Show your answer</Heading>
+        <Heading level={2}>{t('show.title')}</Heading>
         <p data-testid="show-answers-question" style={questionCaptionStyle}>
           {myQuestion ?? ''}
         </p>
@@ -101,14 +103,14 @@ export function ShowAnswersScreen({ onReady }: ShowAnswersProps = {}): JSX.Eleme
         </div>
         <div style={footerStyle}>
           <p data-testid="show-answers-ready-indicator" style={readyIndicatorStyle}>
-            {readyCount} of {totalPlayers} players ready
+            {t('show.ready_count', { ready: readyCount, total: totalPlayers })}
           </p>
           <Button
             onClick={handleReady}
             disabled={hasSignalled}
             data-testid="show-answers-ready-button"
           >
-            {hasSignalled ? 'Waiting for others' : 'Ready to vote'}
+            {hasSignalled ? t('show.waiting_others') : t('show.ready')}
           </Button>
         </div>
       </Card>

@@ -47,7 +47,8 @@ function makeSession(
     roundIndex: 0,
     rounds: [makeRound(players, readyForVote)],
     scores: Object.fromEntries(players.map((p) => [p.id, 0])),
-    lastActivityAt: NOW
+    lastActivityAt: NOW,
+    language: 'en-GB'
   };
 }
 

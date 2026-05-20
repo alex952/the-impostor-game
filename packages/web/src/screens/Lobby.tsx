@@ -5,6 +5,7 @@ import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { Heading } from '../components/Heading';
 import { PlayerChip } from '../components/PlayerChip';
+import { useT } from '../i18n';
 import { generateQrSvg } from '../lib/qrcode';
 import { useGameStore } from '../state/store';
 import { selectServerState } from '../state/selectors';
@@ -191,6 +192,7 @@ function Roster({
 }
 
 export function LobbyScreen({ joinUrl, onStartGame }: LobbyProps = {}): JSX.Element {
+  const t = useT();
   const state = useGameStore(selectServerState);
   const [qrExpanded, setQrExpanded] = useState(false);
 
@@ -214,10 +216,10 @@ export function LobbyScreen({ joinUrl, onStartGame }: LobbyProps = {}): JSX.Elem
     <div data-testid="screen-lobby" style={rootStyle}>
       <Card style={cardStyle}>
         <div style={headerRowStyle}>
-          <Heading level={1}>Lobby</Heading>
+          <Heading level={1}>{t('lobby.title')}</Heading>
           <div>
             <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--colour-text-muted)' }}>
-              Code
+              {t('lobby.code_label')}
             </div>
             <div data-testid="lobby-code" style={codeStyle}>
               {code}
@@ -230,7 +232,7 @@ export function LobbyScreen({ joinUrl, onStartGame }: LobbyProps = {}): JSX.Elem
             <div style={qrColumnStyle}>
               <button
                 type="button"
-                aria-label="Enlarge QR code"
+                aria-label={t('lobby.qr_enlarge')}
                 onClick={() => setQrExpanded(true)}
                 style={qrButtonStyle}
                 data-testid="lobby-qr-button"
@@ -241,18 +243,18 @@ export function LobbyScreen({ joinUrl, onStartGame }: LobbyProps = {}): JSX.Elem
           ) : null}
 
           <div style={rosterColumnStyle}>
-            <Heading level={3}>Players ({players.length})</Heading>
+            <Heading level={3}>{t('lobby.players_label', { count: players.length })}</Heading>
             <Roster players={players} hostPlayerId={hostPlayerId} />
           </div>
         </div>
 
         {isHost ? (
           <Button onClick={handleStart} disabled={!canStart} data-testid="lobby-start-button">
-            Start game
+            {t('lobby.start')}
           </Button>
         ) : showWaitingHint ? (
           <p data-testid="lobby-waiting-hint" style={hintStyle}>
-            Waiting for host...
+            {t('lobby.waiting')}
           </p>
         ) : null}
       </Card>
@@ -262,7 +264,7 @@ export function LobbyScreen({ joinUrl, onStartGame }: LobbyProps = {}): JSX.Elem
           data-testid="lobby-qr-overlay"
           style={overlayStyle}
           role="dialog"
-          aria-label="QR code"
+          aria-label={t('lobby.qr_dialog_label')}
           onClick={() => setQrExpanded(false)}
         >
           <div style={overlayInnerStyle} onClick={(e) => e.stopPropagation()}>
@@ -271,7 +273,7 @@ export function LobbyScreen({ joinUrl, onStartGame }: LobbyProps = {}): JSX.Elem
               {code}
             </div>
             <Button variant="secondary" onClick={() => setQrExpanded(false)}>
-              Close
+              {t('lobby.qr_close')}
             </Button>
           </div>
         </div>

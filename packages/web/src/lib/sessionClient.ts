@@ -1,11 +1,14 @@
 import {
   CreateSessionResponseSchema,
   ErrorEnvelopeSchema,
-  JoinSessionResponseSchema,
-  type CreateSessionRequest,
-  type CreateSessionResponse,
-  type JoinSessionRequest,
-  type JoinSessionResponse
+  JoinSessionResponseSchema
+} from '@impostor/shared';
+import type {
+  CreateSessionRequest,
+  CreateSessionResponse,
+  JoinSessionRequest,
+  JoinSessionResponse,
+  Locale
 } from '@impostor/shared';
 
 export class SessionClientError extends Error {
@@ -72,8 +75,11 @@ async function postJson<TBody>(path: string, body: TBody): Promise<Response> {
   }
 }
 
-export async function createSession(hostName: string): Promise<CreateSessionResponse> {
-  const body: CreateSessionRequest = { hostName };
+export async function createSession(
+  hostName: string,
+  language?: Locale
+): Promise<CreateSessionResponse> {
+  const body: CreateSessionRequest = language === undefined ? { hostName } : { hostName, language };
   const response = await postJson('/sessions', body);
   if (!response.ok) {
     const envelope = await readErrorEnvelope(response);

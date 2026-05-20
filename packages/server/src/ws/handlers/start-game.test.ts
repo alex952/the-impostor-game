@@ -25,7 +25,8 @@ function makeLobby(players: Player[], hostId: string, phase: Session['phase'] = 
     roundIndex: 0,
     rounds: [],
     scores: Object.fromEntries(players.map((p) => [p.id, 0])),
-    lastActivityAt: NOW
+    lastActivityAt: NOW,
+    language: 'en-GB'
   };
 }
 

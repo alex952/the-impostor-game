@@ -13,6 +13,11 @@ import { selectServerState } from '../state/selectors';
 const WAITING_HINT_DELAY_MS = 30_000;
 
 interface LobbyProps {
+  /**
+   * Explicit join URL. When omitted, the Lobby derives one from
+   * `window.location.origin` and the session code so every player (not just
+   * the host) can show the QR to anyone nearby.
+   */
   joinUrl?: string;
   onStartGame?: () => void;
 }
@@ -112,7 +117,15 @@ const overlayInnerStyle: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'center',
-  gap: 'var(--space-3)'
+  gap: 'var(--space-3)',
+  maxWidth: '100%',
+  maxHeight: '100%'
+};
+
+const overlayQrWrapperStyle: React.CSSProperties = {
+  width: 'min(70vh, 70vw)',
+  aspectRatio: '1 / 1',
+  display: 'flex'
 };
 
 const hintStyle: React.CSSProperties = {
@@ -169,19 +182,21 @@ const categoryAdultBadgeStyle: React.CSSProperties = {
   fontWeight: 700
 };
 
-function QrSvg({ svg, size }: { svg: string | null; size: number }): JSX.Element {
+function QrSvg({ svg, size }: { svg: string | null; size: number | 'fluid' }): JSX.Element {
+  const dimensions: React.CSSProperties =
+    size === 'fluid' ? { width: '100%', height: '100%' } : { width: size, height: size };
   if (svg === null) {
     return (
       <div
         data-testid="qr-placeholder"
-        style={{ width: size, height: size, background: 'var(--colour-surface)' }}
+        style={{ ...dimensions, background: 'var(--colour-surface)' }}
       />
     );
   }
   return (
     <div
       data-testid="qr-svg"
-      style={{ width: size, height: size, display: 'flex' }}
+      style={{ ...dimensions, display: 'flex' }}
       dangerouslySetInnerHTML={{ __html: svg }}
     />
   );
@@ -291,8 +306,14 @@ export function LobbyScreen({ joinUrl, onStartGame }: LobbyProps = {}): JSX.Elem
   const selfId = state?.selfId ?? '';
   const isHost = selfId !== '' && selfId === hostPlayerId;
 
-  const smallQr = useQrSvg(isHost ? joinUrl : undefined, 256);
-  const largeQr = useQrSvg(isHost && qrExpanded ? joinUrl : undefined, 512);
+  const effectiveJoinUrl = useMemo<string | undefined>(() => {
+    if (joinUrl !== undefined && joinUrl !== '') return joinUrl;
+    if (typeof window === 'undefined' || code === '') return undefined;
+    return `${window.location.origin}/?code=${code}`;
+  }, [joinUrl, code]);
+
+  const smallQr = useQrSvg(effectiveJoinUrl, 256);
+  const largeQr = useQrSvg(qrExpanded ? effectiveJoinUrl : undefined, 512);
 
   const canStart = players.length >= MIN_PLAYERS;
   const showWaitingHint = useWaitingHint();
@@ -319,7 +340,7 @@ export function LobbyScreen({ joinUrl, onStartGame }: LobbyProps = {}): JSX.Elem
         <CategoriesRow categories={enabledCategories} t={t} />
 
         <div style={bodyRowStyle}>
-          {isHost && joinUrl !== undefined && joinUrl !== '' ? (
+          {effectiveJoinUrl !== undefined ? (
             <div style={qrColumnStyle}>
               <button
                 type="button"
@@ -350,7 +371,7 @@ export function LobbyScreen({ joinUrl, onStartGame }: LobbyProps = {}): JSX.Elem
         ) : null}
       </Card>
 
-      {qrExpanded && isHost ? (
+      {qrExpanded && effectiveJoinUrl !== undefined ? (
         <div
           data-testid="lobby-qr-overlay"
           style={overlayStyle}
@@ -359,7 +380,9 @@ export function LobbyScreen({ joinUrl, onStartGame }: LobbyProps = {}): JSX.Elem
           onClick={() => setQrExpanded(false)}
         >
           <div style={overlayInnerStyle} onClick={(e) => e.stopPropagation()}>
-            <QrSvg svg={largeQr} size={512} />
+            <div style={overlayQrWrapperStyle}>
+              <QrSvg svg={largeQr} size="fluid" />
+            </div>
             <div data-testid="lobby-code-large" style={codeLargeStyle}>
               {code}
             </div>

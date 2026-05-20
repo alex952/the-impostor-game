@@ -9,11 +9,11 @@ export default defineConfig({
     proxy: {
       '/sessions': {
         target: 'http://localhost:3000',
-        changeOrigin: true
+        changeOrigin: false
       },
       '/health': {
         target: 'http://localhost:3000',
-        changeOrigin: true
+        changeOrigin: false
       },
       '/ws': {
         target: 'ws://localhost:3000',

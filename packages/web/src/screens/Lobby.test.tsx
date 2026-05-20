@@ -77,10 +77,15 @@ describe('LobbyScreen - host view', () => {
     );
   });
 
-  it('does not render a QR when joinUrl is missing', () => {
+  it('falls back to a window-derived join URL when none is passed', async () => {
     pushState({ hostPlayerId: 'host', selfId: 'host', players: [makePlayer('host', 'Alice')] });
     render(<LobbyScreen />);
-    expect(screen.queryByTestId('lobby-qr-button')).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByTestId('qr-svg')).toBeInTheDocument();
+    });
+    expect(screen.getByTestId('qr-svg').innerHTML).toContain(
+      `data-mock-url="${window.location.origin}/?code=ABC123"`
+    );
   });
 
   it('disables Start when fewer than MIN_PLAYERS are in the lobby', () => {
@@ -143,14 +148,19 @@ describe('LobbyScreen - player view', () => {
     expect(screen.queryByTestId('lobby-start-button')).not.toBeInTheDocument();
   });
 
-  it('does not render a QR for non-host players even with joinUrl', () => {
+  it('renders a QR for non-host players derived from window.location', async () => {
     pushState({
       hostPlayerId: 'host',
       selfId: 'p2',
       players: [makePlayer('host', 'Alice'), makePlayer('p2', 'Bob')]
     });
-    render(<LobbyScreen joinUrl="https://example.com/play?code=ABC123" />);
-    expect(screen.queryByTestId('lobby-qr-button')).not.toBeInTheDocument();
+    render(<LobbyScreen />);
+    await waitFor(() => {
+      expect(screen.getByTestId('qr-svg')).toBeInTheDocument();
+    });
+    expect(screen.getByTestId('qr-svg').innerHTML).toContain(
+      `data-mock-url="${window.location.origin}/?code=ABC123"`
+    );
   });
 
   it('shows the "Waiting for host" hint after 30 seconds', () => {

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Locale } from '@impostor/shared';
 import './styles/global.css';
 import { useGameStore } from './state/store';
@@ -33,10 +33,8 @@ export function App(): JSX.Element {
   const [preScreen, setPreScreen] = useState<PreScreen>(initialCode ? 'join' : 'landing');
   const [userLocale, setUserLocale] = useState<Locale>(() => pickInitialLocale());
 
-  const currentLocale: Locale = useMemo(() => {
-    if (session !== null && serverState !== null) return serverState.language;
-    return userLocale;
-  }, [session, serverState, userLocale]);
+  const currentLocale: Locale =
+    session !== null && serverState !== null ? serverState.language : userLocale;
 
   const handleLocaleChange = (next: Locale): void => {
     setUserLocale(next);

@@ -1,6 +1,7 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
 import type { CreateSessionResponse } from '@impostor/shared';
 import { Button } from '../components/Button';
+import { Card } from '../components/Card';
 import { Heading } from '../components/Heading';
 import { TextInput } from '../components/TextInput';
 import { createSession, SessionClientError } from '../lib/sessionClient';
@@ -42,16 +43,35 @@ function messageForError(err: unknown): string {
   return 'Something went wrong. Please try again.';
 }
 
+const rootStyle: React.CSSProperties = {
+  minHeight: '100vh',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  padding: 'var(--space-4)',
+  background: 'var(--colour-background)',
+  color: 'var(--colour-text)'
+};
+
+const cardStyle: React.CSSProperties = {
+  width: '100%',
+  maxWidth: '28rem',
+  gap: 'var(--space-4)',
+  padding: 'var(--space-4)',
+  alignItems: 'stretch',
+  textAlign: 'center'
+};
+
 const formStyle: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
-  gap: 'var(--space-3)',
-  maxWidth: '24rem'
+  gap: 'var(--space-3)'
 };
 
 const errorStyle: React.CSSProperties = {
   color: 'var(--colour-danger)',
-  fontSize: 'var(--font-size-sm)'
+  fontSize: 'var(--font-size-sm)',
+  textAlign: 'center'
 };
 
 export function CreateGameScreen({ onCreated }: CreateGameProps): JSX.Element {
@@ -90,33 +110,35 @@ export function CreateGameScreen({ onCreated }: CreateGameProps): JSX.Element {
   };
 
   return (
-    <section data-testid="screen-create-game">
-      <Heading level={1}>Create a game</Heading>
-      <form
-        onSubmit={(event) => {
-          void handleSubmit(event);
-        }}
-        style={formStyle}
-        noValidate
-      >
-        <TextInput
-          label="Your name"
-          value={name}
-          onChange={handleNameChange}
-          maxLength={MAX_NAME_LENGTH}
-          autoFocus
-          autoComplete="off"
-          disabled={submitting}
-        />
-        {error !== null ? (
-          <div role="alert" style={errorStyle}>
-            {error}
-          </div>
-        ) : null}
-        <Button type="submit" disabled={submitting}>
-          {submitting ? 'Creating...' : 'Create'}
-        </Button>
-      </form>
-    </section>
+    <div data-testid="screen-create-game" style={rootStyle}>
+      <Card style={cardStyle}>
+        <Heading level={1}>Create a game</Heading>
+        <form
+          onSubmit={(event) => {
+            void handleSubmit(event);
+          }}
+          style={formStyle}
+          noValidate
+        >
+          <TextInput
+            label="Your name"
+            value={name}
+            onChange={handleNameChange}
+            maxLength={MAX_NAME_LENGTH}
+            autoFocus
+            autoComplete="off"
+            disabled={submitting}
+          />
+          {error !== null ? (
+            <div role="alert" style={errorStyle}>
+              {error}
+            </div>
+          ) : null}
+          <Button type="submit" disabled={submitting}>
+            {submitting ? 'Creating...' : 'Create'}
+          </Button>
+        </form>
+      </Card>
+    </div>
   );
 }

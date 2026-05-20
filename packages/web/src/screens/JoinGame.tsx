@@ -7,6 +7,7 @@ import {
   type JoinSessionResponse
 } from '@impostor/shared';
 import { Button } from '../components/Button';
+import { Card } from '../components/Card';
 import { Heading } from '../components/Heading';
 import { TextInput } from '../components/TextInput';
 import { joinSession, SessionClientError } from '../lib/sessionClient';
@@ -74,17 +75,35 @@ interface JoinGameProps {
   initialCode?: string;
 }
 
+const rootStyle: React.CSSProperties = {
+  minHeight: '100vh',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  padding: 'var(--space-4)',
+  background: 'var(--colour-background)',
+  color: 'var(--colour-text)'
+};
+
+const cardStyle: React.CSSProperties = {
+  width: '100%',
+  maxWidth: '28rem',
+  gap: 'var(--space-4)',
+  padding: 'var(--space-4)',
+  alignItems: 'stretch',
+  textAlign: 'center'
+};
+
 const formStyle: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
-  gap: 'var(--space-3)',
-  padding: 'var(--space-3)',
-  maxWidth: '32rem'
+  gap: 'var(--space-3)'
 };
 
 const errorStyle: React.CSSProperties = {
   color: 'var(--colour-danger)',
-  fontSize: 'var(--font-size-sm)'
+  fontSize: 'var(--font-size-sm)',
+  textAlign: 'center'
 };
 
 export function JoinGameScreen({ onJoined, initialCode }: JoinGameProps): JSX.Element {
@@ -157,49 +176,52 @@ export function JoinGameScreen({ onJoined, initialCode }: JoinGameProps): JSX.El
   const canSubmit = !submitting && isValidCode(normaliseCode(code)) && isValidName(trimmedName);
 
   return (
-    <form
-      data-testid="screen-join-game"
-      style={formStyle}
-      onSubmit={(event) => {
-        void handleSubmit(event);
-      }}
-      noValidate
-    >
-      <Heading level={1}>Join a game</Heading>
-      <TextInput
-        label="Game code"
-        value={code}
-        onChange={(event) => {
-          handleCodeChange(event.target.value);
-        }}
-        disabled={codeIsPrefilled}
-        readOnly={codeIsPrefilled}
-        autoCapitalize="characters"
-        autoCorrect="off"
-        spellCheck={false}
-        inputMode="text"
-        maxLength={SHORT_CODE_LENGTH}
-        placeholder="ABC123"
-        aria-invalid={code.length > 0 && !isValidCode(normaliseCode(code))}
-      />
-      <TextInput
-        label="Your name"
-        value={name}
-        onChange={(event) => {
-          handleNameChange(event.target.value);
-        }}
-        maxLength={DISPLAY_NAME_MAX_LENGTH}
-        placeholder="Name"
-        aria-invalid={name.length > 0 && !isValidName(trimmedName)}
-      />
-      {errorMessage !== null ? (
-        <p role="alert" style={errorStyle}>
-          {errorMessage}
-        </p>
-      ) : null}
-      <Button type="submit" disabled={!canSubmit}>
-        {submitting ? 'Joining...' : 'Join'}
-      </Button>
-    </form>
+    <div data-testid="screen-join-game" style={rootStyle}>
+      <Card style={cardStyle}>
+        <Heading level={1}>Join a game</Heading>
+        <form
+          style={formStyle}
+          onSubmit={(event) => {
+            void handleSubmit(event);
+          }}
+          noValidate
+        >
+          <TextInput
+            label="Game code"
+            value={code}
+            onChange={(event) => {
+              handleCodeChange(event.target.value);
+            }}
+            disabled={codeIsPrefilled}
+            readOnly={codeIsPrefilled}
+            autoCapitalize="characters"
+            autoCorrect="off"
+            spellCheck={false}
+            inputMode="text"
+            maxLength={SHORT_CODE_LENGTH}
+            placeholder="ABC123"
+            aria-invalid={code.length > 0 && !isValidCode(normaliseCode(code))}
+          />
+          <TextInput
+            label="Your name"
+            value={name}
+            onChange={(event) => {
+              handleNameChange(event.target.value);
+            }}
+            maxLength={DISPLAY_NAME_MAX_LENGTH}
+            placeholder="Name"
+            aria-invalid={name.length > 0 && !isValidName(trimmedName)}
+          />
+          {errorMessage !== null ? (
+            <p role="alert" style={errorStyle}>
+              {errorMessage}
+            </p>
+          ) : null}
+          <Button type="submit" disabled={!canSubmit}>
+            {submitting ? 'Joining...' : 'Join'}
+          </Button>
+        </form>
+      </Card>
+    </div>
   );
 }

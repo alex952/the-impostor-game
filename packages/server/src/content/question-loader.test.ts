@@ -99,9 +99,10 @@ describe('QuestionLoader', () => {
 
     const excluded = new Set(['q-001', 'q-003']);
     for (let i = 0; i < 20; i += 1) {
-      const pick = loader.pickPair('random', excluded);
+      const pick = loader.pickPair(['random'], excluded);
       expect(pick.groupQuestionId).toBe('q-002');
       expect(pick.impostorQuestionId).toBe('q-002');
+      expect(pick.category).toBe('random');
     }
   });
 
@@ -110,7 +111,94 @@ describe('QuestionLoader', () => {
     const loader = new QuestionLoader({ filePath });
 
     const excluded = new Set(TINY_POOL.map((p) => p.id));
-    expect(() => loader.pickPair('random', excluded)).toThrow(QuestionPoolExhaustedError);
+    expect(() => loader.pickPair(['random'], excluded)).toThrow(QuestionPoolExhaustedError);
+  });
+
+  it('pickPair throws QuestionPoolExhaustedError when no categories are supplied', () => {
+    const filePath = writePoolFile('no-categories.json', JSON.stringify(TINY_POOL));
+    const loader = new QuestionLoader({ filePath });
+
+    expect(() => loader.pickPair([])).toThrow(QuestionPoolExhaustedError);
+  });
+
+  it('pickPair restricts the candidate set to the requested categories', () => {
+    const mixed = [
+      ...TINY_POOL,
+      {
+        id: 'q-101',
+        category: 'food',
+        translations: {
+          'en-GB': {
+            group_question: 'A breakfast you eat in a hurry',
+            impostor_question: 'A breakfast you eat slowly'
+          },
+          'es-ES': {
+            group_question: 'Un desayuno que comes con prisa',
+            impostor_question: 'Un desayuno que comes despacio'
+          }
+        }
+      },
+      {
+        id: 'q-201',
+        category: 'travel',
+        translations: {
+          'en-GB': {
+            group_question: 'A city you would visit in summer',
+            impostor_question: 'A city you would visit in winter'
+          },
+          'es-ES': {
+            group_question: 'Una ciudad que visitarías en verano',
+            impostor_question: 'Una ciudad que visitarías en invierno'
+          }
+        }
+      }
+    ];
+    const filePath = writePoolFile('category-filter.json', JSON.stringify(mixed));
+    const loader = new QuestionLoader({ filePath });
+
+    for (let i = 0; i < 20; i += 1) {
+      const pick = loader.pickPair(['food']);
+      expect(pick.groupQuestionId).toBe('q-101');
+      expect(pick.category).toBe('food');
+    }
+
+    expect(() => loader.pickPair(['adult'])).toThrow(QuestionPoolExhaustedError);
+  });
+
+  it('pickPair mixes pairs from multiple enabled categories', () => {
+    const mixed = [
+      {
+        id: 'q-501',
+        category: 'food',
+        translations: {
+          'en-GB': { group_question: 'a food group q', impostor_question: 'a food impostor q' },
+          'es-ES': { group_question: 'pregunta comida g', impostor_question: 'pregunta comida i' }
+        }
+      },
+      {
+        id: 'q-601',
+        category: 'travel',
+        translations: {
+          'en-GB': {
+            group_question: 'a travel group q',
+            impostor_question: 'a travel impostor q'
+          },
+          'es-ES': {
+            group_question: 'pregunta viaje g',
+            impostor_question: 'pregunta viaje i'
+          }
+        }
+      }
+    ];
+    const filePath = writePoolFile('two-cats.json', JSON.stringify(mixed));
+    const loader = new QuestionLoader({ filePath });
+
+    const seen = new Set<string>();
+    for (let i = 0; i < 50; i += 1) {
+      const pick = loader.pickPair(['food', 'travel']);
+      seen.add(pick.groupQuestionId);
+    }
+    expect(seen).toEqual(new Set(['q-501', 'q-601']));
   });
 
   it('getPair returns the matching pair (with all translations) or undefined', () => {
@@ -150,13 +238,13 @@ describe('QuestionLoader', () => {
     const filePath = writePoolFile('rng.json', JSON.stringify(TINY_POOL));
     const loader = new QuestionLoader({ filePath });
 
-    const pickFirst = loader.pickPair('random', undefined, () => 0);
+    const pickFirst = loader.pickPair(['random'], undefined, () => 0);
     expect(pickFirst.groupQuestionId).toBe('q-001');
 
-    const pickMiddle = loader.pickPair('random', undefined, () => 0.5);
+    const pickMiddle = loader.pickPair(['random'], undefined, () => 0.5);
     expect(pickMiddle.groupQuestionId).toBe('q-002');
 
-    const pickLast = loader.pickPair('random', undefined, () => 0.9999);
+    const pickLast = loader.pickPair(['random'], undefined, () => 0.9999);
     expect(pickLast.groupQuestionId).toBe('q-003');
   });
 
@@ -165,10 +253,10 @@ describe('QuestionLoader', () => {
     const loader = new QuestionLoader({ filePath });
 
     const excluded = new Set(['q-001']);
-    const pickFirstOfRemaining = loader.pickPair('random', excluded, () => 0);
+    const pickFirstOfRemaining = loader.pickPair(['random'], excluded, () => 0);
     expect(pickFirstOfRemaining.groupQuestionId).toBe('q-002');
 
-    const pickLastOfRemaining = loader.pickPair('random', excluded, () => 0.9999);
+    const pickLastOfRemaining = loader.pickPair(['random'], excluded, () => 0.9999);
     expect(pickLastOfRemaining.groupQuestionId).toBe('q-003');
   });
 });

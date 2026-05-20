@@ -12,8 +12,8 @@
  */
 
 import { z } from 'zod';
-import { SUPPORTED_LOCALES } from '../constants';
-import type { GamePhase, Locale } from '../types';
+import { ALL_CATEGORIES, SUPPORTED_LOCALES } from '../constants';
+import type { GamePhase, Locale, QuestionCategory } from '../types';
 
 /** All legal `GamePhase` values, kept in sync with the domain type. */
 const gamePhaseValues = [
@@ -32,6 +32,10 @@ const GamePhaseSchema = z.enum(gamePhaseValues);
 const localeValues = [...SUPPORTED_LOCALES] as const satisfies readonly Locale[];
 export const LocaleSchema = z.enum(localeValues);
 
+/** Schema for `QuestionCategory`, kept in lockstep via a satisfies assertion. */
+const categoryValues = [...ALL_CATEGORIES] as const satisfies readonly QuestionCategory[];
+export const QuestionCategorySchema = z.enum(categoryValues);
+
 /**
  * Body of `POST /sessions`. Sent by a host who is creating a new game from
  * the landing screen. The display name is the same one that will be attached
@@ -48,7 +52,14 @@ export const CreateSessionRequestSchema = z
      * server picks from and the language the client renders its UI in once
      * connected. Defaults to `'en-GB'` when omitted.
      */
-    language: LocaleSchema.optional()
+    language: LocaleSchema.optional(),
+    /**
+     * Question categories the host wants enabled for this session. The
+     * round-runner picks pairs from the union of these categories. Defaults
+     * to all family-friendly categories when omitted. At least one category
+     * must be present.
+     */
+    categories: z.array(QuestionCategorySchema).min(1).optional()
   })
   .strict();
 

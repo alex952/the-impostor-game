@@ -43,14 +43,14 @@ export function beginRound(session: Session, deps: BeginRoundDeps): Session {
 
   const impostorPlayerId = pickImpostor(session, rng);
   const excludeIds = collectUsedQuestionIds(session);
-  const pair = deps.questionLoader.pickPair('random', excludeIds);
+  const pair = deps.questionLoader.pickPair(session.enabledCategories, excludeIds, rng);
 
   const next = applyAction(
     session,
     {
       type: 'BEGIN_ROUND',
       index: session.rounds.length,
-      category: 'random',
+      category: pair.category,
       groupQuestionId: pair.groupQuestionId,
       impostorQuestionId: pair.impostorQuestionId,
       impostorPlayerId

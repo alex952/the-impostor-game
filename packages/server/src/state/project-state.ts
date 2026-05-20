@@ -50,6 +50,7 @@ export function projectStateForPlayer(
     selfId: playerId,
     roundIndex: state.roundIndex,
     language: state.language,
+    enabledCategories: state.enabledCategories,
     scores: state.scores,
     serverTime: now
   };

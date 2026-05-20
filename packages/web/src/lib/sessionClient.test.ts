@@ -51,6 +51,44 @@ describe('sessionClient.createSession', () => {
     expect(init.body).toBe(JSON.stringify({ hostName: 'Alice' }));
   });
 
+  it('includes language and categories in the body when provided', async () => {
+    const responseBody = {
+      code: 'ABC123',
+      joinUrl: 'https://example.com/play?code=ABC123',
+      hostPlayerId: '11111111-1111-1111-1111-111111111111',
+      hostToken: 'host-token-value'
+    };
+    const fetchMock: FetchMock = makeFetchMock(() =>
+      Promise.resolve(jsonResponse(200, responseBody))
+    );
+    installFetch(fetchMock);
+
+    await createSession('Alice', 'es-ES', ['food', 'adult']);
+
+    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(init.body).toBe(
+      JSON.stringify({ hostName: 'Alice', language: 'es-ES', categories: ['food', 'adult'] })
+    );
+  });
+
+  it('omits categories when the array is empty', async () => {
+    const responseBody = {
+      code: 'ABC123',
+      joinUrl: 'https://example.com/play?code=ABC123',
+      hostPlayerId: '11111111-1111-1111-1111-111111111111',
+      hostToken: 'host-token-value'
+    };
+    const fetchMock: FetchMock = makeFetchMock(() =>
+      Promise.resolve(jsonResponse(200, responseBody))
+    );
+    installFetch(fetchMock);
+
+    await createSession('Alice', 'en-GB', []);
+
+    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(init.body).toBe(JSON.stringify({ hostName: 'Alice', language: 'en-GB' }));
+  });
+
   it('throws SessionClientError with the envelope code on 4xx', async () => {
     const envelope = { code: 'rate_limited', message: 'Too many sessions' };
     installFetch(makeFetchMock(() => Promise.resolve(jsonResponse(429, envelope))));

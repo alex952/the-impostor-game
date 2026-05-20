@@ -4,6 +4,7 @@ export type {
   GamePhase,
   Locale,
   Player,
+  QuestionCategory,
   Round,
   RoundOutcome,
   RoundReveal,

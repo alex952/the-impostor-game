@@ -32,6 +32,7 @@ function pushState(overrides: Partial<ClientVisibleState>): void {
     scores: {},
     serverTime: 1,
     language: 'en-GB',
+    enabledCategories: ['random'],
     ...overrides
   };
   useGameStore.getState().onServerMessage({ type: 'state', payload: base });

@@ -1,6 +1,11 @@
 import { randomUUID, randomBytes } from 'node:crypto';
-import type { Locale, Player, Session } from '@impostor/shared';
-import { DEFAULT_LOCALE, SHORT_CODE_CHARSET, SHORT_CODE_LENGTH } from '@impostor/shared';
+import type { Locale, Player, QuestionCategory, Session } from '@impostor/shared';
+import {
+  DEFAULT_ENABLED_CATEGORIES,
+  DEFAULT_LOCALE,
+  SHORT_CODE_CHARSET,
+  SHORT_CODE_LENGTH
+} from '@impostor/shared';
 
 /**
  * Thrown when short-code generation exhausts its retry budget. Five collisions
@@ -61,8 +66,19 @@ export class SessionStore {
    * Create a session with a freshly allocated short code and host player.
    * Returns the host's opaque token so the caller can issue it to the client.
    * `language` defaults to {@link DEFAULT_LOCALE} when the caller omits it.
+   * `enabledCategories` defaults to {@link DEFAULT_ENABLED_CATEGORIES} when
+   * omitted and must contain at least one category.
    */
-  create(hostName: string, now: number, language: Locale = DEFAULT_LOCALE): CreatedSession {
+  create(
+    hostName: string,
+    now: number,
+    language: Locale = DEFAULT_LOCALE,
+    enabledCategories: readonly QuestionCategory[] = DEFAULT_ENABLED_CATEGORIES
+  ): CreatedSession {
+    if (enabledCategories.length === 0) {
+      throw new Error('enabledCategories must contain at least one category');
+    }
+
     const code = this.allocateCode();
     const hostId = this.generatePlayerId();
     const hostToken = this.generateToken();
@@ -84,7 +100,8 @@ export class SessionStore {
       rounds: [],
       scores: { [hostId]: 0 },
       lastActivityAt: now,
-      language
+      language,
+      enabledCategories: [...enabledCategories]
     };
 
     const record: SessionRecord = {

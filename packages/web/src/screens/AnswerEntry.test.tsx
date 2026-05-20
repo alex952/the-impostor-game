@@ -28,6 +28,7 @@ function pushState(overrides: Partial<ClientVisibleState>): void {
     scores: {},
     serverTime: 1,
     language: 'en-GB',
+    enabledCategories: ['random'],
     myQuestion: 'What is your favourite biscuit?',
     answersSubmittedCount: 0,
     ...overrides

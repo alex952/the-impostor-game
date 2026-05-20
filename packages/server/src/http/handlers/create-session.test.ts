@@ -1,6 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import Fastify, { type FastifyInstance } from 'fastify';
-import { CreateSessionResponseSchema, DEFAULT_LOCALE, ErrorEnvelopeSchema } from '@impostor/shared';
+import {
+  CreateSessionResponseSchema,
+  DEFAULT_ENABLED_CATEGORIES,
+  DEFAULT_LOCALE,
+  ErrorEnvelopeSchema
+} from '@impostor/shared';
 import { SessionStore } from '../../state/session-store.js';
 import { registerCreateSessionRoute } from './create-session.js';
 
@@ -252,6 +257,64 @@ describe('POST /sessions', () => {
       method: 'POST',
       url: '/sessions',
       payload: { hostName: 'Ada', language: 'fr-FR' },
+      headers: { host: 'play.impostor.app' }
+    });
+
+    expect(res.statusCode).toBe(400);
+    const body = ErrorEnvelopeSchema.parse(res.json());
+    expect(body.code).toBe('invalid_request');
+  });
+
+  it('defaults enabledCategories to DEFAULT_ENABLED_CATEGORIES when categories is omitted', async () => {
+    const { app, store } = ensureHarness();
+    const res = await app.inject({
+      method: 'POST',
+      url: '/sessions',
+      payload: { hostName: 'Ada' },
+      headers: { host: 'play.impostor.app' }
+    });
+
+    expect(res.statusCode).toBe(201);
+    const body = CreateSessionResponseSchema.parse(res.json());
+    const session = store.get(body.code);
+    expect(session?.enabledCategories).toEqual([...DEFAULT_ENABLED_CATEGORIES]);
+  });
+
+  it('uses host-provided categories when specified', async () => {
+    const { app, store } = ensureHarness();
+    const res = await app.inject({
+      method: 'POST',
+      url: '/sessions',
+      payload: { hostName: 'Ada', categories: ['food', 'adult'] },
+      headers: { host: 'play.impostor.app' }
+    });
+
+    expect(res.statusCode).toBe(201);
+    const body = CreateSessionResponseSchema.parse(res.json());
+    const session = store.get(body.code);
+    expect(session?.enabledCategories).toEqual(['food', 'adult']);
+  });
+
+  it('rejects an empty categories array with invalid_request', async () => {
+    const { app } = ensureHarness();
+    const res = await app.inject({
+      method: 'POST',
+      url: '/sessions',
+      payload: { hostName: 'Ada', categories: [] },
+      headers: { host: 'play.impostor.app' }
+    });
+
+    expect(res.statusCode).toBe(400);
+    const body = ErrorEnvelopeSchema.parse(res.json());
+    expect(body.code).toBe('invalid_request');
+  });
+
+  it('rejects an unknown category with invalid_request', async () => {
+    const { app } = ensureHarness();
+    const res = await app.inject({
+      method: 'POST',
+      url: '/sessions',
+      payload: { hostName: 'Ada', categories: ['not-a-real-category'] },
       headers: { host: 'play.impostor.app' }
     });
 

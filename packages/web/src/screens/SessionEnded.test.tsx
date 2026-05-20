@@ -15,7 +15,8 @@ function pushCancelledState(): void {
     roundIndex: 0,
     scores: {},
     serverTime: 0,
-    language: 'en-GB'
+    language: 'en-GB',
+    enabledCategories: ['random']
   };
   useGameStore.getState().onServerMessage({ type: 'state', payload: base });
 }

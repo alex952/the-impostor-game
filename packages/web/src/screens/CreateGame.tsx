@@ -1,7 +1,9 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
-import type { CreateSessionResponse, Locale } from '@impostor/shared';
+import { DEFAULT_ENABLED_CATEGORIES } from '@impostor/shared';
+import type { CreateSessionResponse, Locale, QuestionCategory } from '@impostor/shared';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
+import { CategoryPicker } from '../components/CategoryPicker';
 import { Heading } from '../components/Heading';
 import { TextInput } from '../components/TextInput';
 import { useT, type Translate } from '../i18n';
@@ -75,6 +77,9 @@ const errorStyle: React.CSSProperties = {
 export function CreateGameScreen({ onCreated, locale }: CreateGameProps): JSX.Element {
   const t = useT();
   const [name, setName] = useState<string>(readStoredName);
+  const [categories, setCategories] = useState<QuestionCategory[]>(() => [
+    ...DEFAULT_ENABLED_CATEGORIES
+  ]);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState<boolean>(false);
 
@@ -94,11 +99,15 @@ export function CreateGameScreen({ onCreated, locale }: CreateGameProps): JSX.El
       setError(t('create.error.name_too_long', { max: MAX_NAME_LENGTH }));
       return;
     }
+    if (categories.length === 0) {
+      setError(t('categories.error.empty'));
+      return;
+    }
 
     setSubmitting(true);
     setError(null);
     try {
-      const response = await createSession(trimmed, locale);
+      const response = await createSession(trimmed, locale, categories);
       persistName(trimmed);
       onCreated(response, trimmed);
     } catch (caught) {
@@ -128,6 +137,7 @@ export function CreateGameScreen({ onCreated, locale }: CreateGameProps): JSX.El
             autoComplete="off"
             disabled={submitting}
           />
+          <CategoryPicker value={categories} onChange={setCategories} />
           {error !== null ? (
             <div role="alert" style={errorStyle}>
               {error}

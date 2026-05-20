@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { MIN_PLAYERS } from '@impostor/shared';
-import type { Player } from '@impostor/shared';
+import { ADULT_CATEGORIES, MIN_PLAYERS } from '@impostor/shared';
+import type { Player, QuestionCategory } from '@impostor/shared';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { Heading } from '../components/Heading';
 import { PlayerChip } from '../components/PlayerChip';
-import { useT } from '../i18n';
+import { useT, type Translate } from '../i18n';
 import { generateQrSvg } from '../lib/qrcode';
 import { useGameStore } from '../state/store';
 import { selectServerState } from '../state/selectors';
@@ -121,6 +121,54 @@ const hintStyle: React.CSSProperties = {
   margin: 0
 };
 
+const categoriesRowStyle: React.CSSProperties = {
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 'var(--space-1)'
+};
+
+const categoriesLabelStyle: React.CSSProperties = {
+  fontSize: 'var(--font-size-xs)',
+  color: 'var(--colour-text-muted)',
+  textTransform: 'uppercase',
+  letterSpacing: '0.05em'
+};
+
+const categoriesPillsStyle: React.CSSProperties = {
+  display: 'flex',
+  flexDirection: 'row',
+  flexWrap: 'wrap',
+  gap: 'var(--space-2)'
+};
+
+const categoryPillStyle: React.CSSProperties = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: 'var(--space-1)',
+  padding: 'var(--space-1) var(--space-2)',
+  borderRadius: 'var(--radius-lg)',
+  background: 'var(--colour-surface)',
+  borderWidth: 1,
+  borderStyle: 'solid',
+  borderColor: 'var(--colour-text-muted)',
+  color: 'var(--colour-text)',
+  fontSize: 'var(--font-size-xs)'
+};
+
+const categoryAdultPillStyle: React.CSSProperties = {
+  ...categoryPillStyle,
+  borderColor: 'var(--colour-danger)'
+};
+
+const categoryAdultBadgeStyle: React.CSSProperties = {
+  padding: '0 var(--space-1)',
+  borderRadius: 'var(--radius-sm)',
+  background: 'var(--colour-danger)',
+  color: 'var(--colour-text)',
+  fontSize: 'var(--font-size-xs)',
+  fontWeight: 700
+};
+
 function QrSvg({ svg, size }: { svg: string | null; size: number }): JSX.Element {
   if (svg === null) {
     return (
@@ -191,6 +239,43 @@ function Roster({
   );
 }
 
+const ADULT_CATEGORY_SET: ReadonlySet<QuestionCategory> = new Set(ADULT_CATEGORIES);
+
+function CategoriesRow({
+  categories,
+  t
+}: {
+  categories: QuestionCategory[];
+  t: Translate;
+}): JSX.Element | null {
+  if (categories.length === 0) return null;
+  return (
+    <div data-testid="lobby-categories" style={categoriesRowStyle}>
+      <span style={categoriesLabelStyle}>{t('lobby.categories_label')}</span>
+      <div style={categoriesPillsStyle}>
+        {categories.map((id) => {
+          const adult = ADULT_CATEGORY_SET.has(id);
+          return (
+            <span
+              key={id}
+              data-testid={`lobby-category-${id}`}
+              data-adult={adult ? 'true' : 'false'}
+              style={adult ? categoryAdultPillStyle : categoryPillStyle}
+            >
+              <span>{t(`category.name.${id}`)}</span>
+              {adult ? (
+                <span aria-hidden="true" style={categoryAdultBadgeStyle}>
+                  {t('categories.badge.adult')}
+                </span>
+              ) : null}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export function LobbyScreen({ joinUrl, onStartGame }: LobbyProps = {}): JSX.Element {
   const t = useT();
   const state = useGameStore(selectServerState);
@@ -198,6 +283,10 @@ export function LobbyScreen({ joinUrl, onStartGame }: LobbyProps = {}): JSX.Elem
 
   const code = state?.code ?? '';
   const players = useMemo(() => state?.players ?? [], [state]);
+  const enabledCategories = useMemo<QuestionCategory[]>(
+    () => state?.enabledCategories ?? [],
+    [state]
+  );
   const hostPlayerId = state?.hostPlayerId ?? '';
   const selfId = state?.selfId ?? '';
   const isHost = selfId !== '' && selfId === hostPlayerId;
@@ -226,6 +315,8 @@ export function LobbyScreen({ joinUrl, onStartGame }: LobbyProps = {}): JSX.Elem
             </div>
           </div>
         </div>
+
+        <CategoriesRow categories={enabledCategories} t={t} />
 
         <div style={bodyRowStyle}>
           {isHost && joinUrl !== undefined && joinUrl !== '' ? (

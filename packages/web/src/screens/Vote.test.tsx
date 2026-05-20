@@ -32,6 +32,7 @@ function pushState(overrides: Partial<ClientVisibleState>): void {
     scores: { p1: 0, p2: 0, p3: 0, p4: 0 },
     serverTime: 1,
     language: 'en-GB',
+    enabledCategories: ['random'],
     votesLockedCount: 0,
     ...overrides
   };

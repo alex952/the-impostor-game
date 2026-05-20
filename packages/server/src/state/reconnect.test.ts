@@ -33,7 +33,8 @@ function seedSession(store: SessionStore, options: SeedOptions = {}): Session {
     rounds: [],
     scores: Object.fromEntries(players.map((p) => [p.id, 0])),
     lastActivityAt: NOW,
-    language: 'en-GB'
+    language: 'en-GB',
+    enabledCategories: ['random']
   };
   const internal = store as unknown as {
     records: Map<string, { session: Session; playerTokens: Map<string, string> }>;

@@ -46,7 +46,8 @@ function makeSession(
     rounds,
     scores: Object.fromEntries(players.map((p) => [p.id, 0])),
     lastActivityAt: NOW,
-    language: 'en-GB'
+    language: 'en-GB',
+    enabledCategories: ['random']
   };
 }
 

@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_LOCALE, SHORT_CODE_CHARSET, SHORT_CODE_LENGTH } from '@impostor/shared';
+import {
+  DEFAULT_ENABLED_CATEGORIES,
+  DEFAULT_LOCALE,
+  SHORT_CODE_CHARSET,
+  SHORT_CODE_LENGTH
+} from '@impostor/shared';
 import { ShortCodeCollisionError, SessionStore } from './session-store.js';
 
 const NOW = 1_700_000_000_000;
@@ -30,6 +35,33 @@ describe('SessionStore', () => {
     const store = new SessionStore();
     const { session } = store.create('Alex', NOW, 'es-ES');
     expect(session.language).toBe('es-ES');
+  });
+
+  it('defaults enabledCategories to DEFAULT_ENABLED_CATEGORIES when not specified', () => {
+    const store = new SessionStore();
+    const { session } = store.create('Alex', NOW);
+    expect(session.enabledCategories).toEqual([...DEFAULT_ENABLED_CATEGORIES]);
+  });
+
+  it('stores the enabledCategories provided at creation time', () => {
+    const store = new SessionStore();
+    const { session } = store.create('Alex', NOW, DEFAULT_LOCALE, ['food', 'adult']);
+    expect(session.enabledCategories).toEqual(['food', 'adult']);
+  });
+
+  it('clones enabledCategories so caller mutations do not leak into the session', () => {
+    const store = new SessionStore();
+    const input: ('food' | 'travel')[] = ['food'];
+    const { session } = store.create('Alex', NOW, DEFAULT_LOCALE, input);
+    input.push('travel');
+    expect(session.enabledCategories).toEqual(['food']);
+  });
+
+  it('rejects an empty enabledCategories array', () => {
+    const store = new SessionStore();
+    expect(() => store.create('Alex', NOW, DEFAULT_LOCALE, [])).toThrow(
+      /enabledCategories must contain at least one category/
+    );
   });
 
   it('produces unique codes across many sessions', () => {

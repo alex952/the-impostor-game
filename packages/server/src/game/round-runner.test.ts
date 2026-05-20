@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { Player, Session } from '@impostor/shared';
+import type { Player, QuestionCategory, Session } from '@impostor/shared';
 import { SessionStore } from '../state/session-store.js';
 import { beginRound } from './round-runner.js';
 import type { RoundBroadcaster } from './round-runner.js';
@@ -12,7 +12,7 @@ function makePlayer(id: string, name: string): Player {
   return { id, name, connected: true, joinedAt: NOW };
 }
 
-function makeLobby(playerCount = 4): Session {
+function makeLobby(playerCount = 4, enabledCategories: QuestionCategory[] = ['random']): Session {
   const players = Array.from({ length: playerCount }, (_, i) =>
     makePlayer(`p${i + 1}`, `Player ${i + 1}`)
   );
@@ -28,21 +28,36 @@ function makeLobby(playerCount = 4): Session {
     rounds: [],
     scores: Object.fromEntries(players.map((p) => [p.id, 0])),
     lastActivityAt: NOW,
-    language: 'en-GB'
+    language: 'en-GB',
+    enabledCategories
   };
+}
+
+interface StubPair {
+  id: string;
+  category: QuestionCategory;
 }
 
 /**
  * Build a stub loader that hands out pre-seeded pairs in order, skipping any
- * id present in `excludeIds`. Each id is shared between group and impostor,
- * mirroring the real loader's behaviour where a pair has a single id.
+ * id present in `excludeIds` or whose category is not in the requested set.
+ * Each id is shared between group and impostor, mirroring the real loader's
+ * behaviour where a pair has a single id.
  */
-function stubLoader(pairIds: string[]): QuestionLoader {
-  const pickPair = vi.fn((_category: 'random', excludeIds?: ReadonlySet<string>) => {
-    const next = pairIds.find((id) => !(excludeIds?.has(id) ?? false));
-    if (!next) throw new Error('stub loader exhausted');
-    return { groupQuestionId: next, impostorQuestionId: next };
-  });
+function stubLoader(pairs: ReadonlyArray<StubPair | string>): QuestionLoader {
+  const normalised: StubPair[] = pairs.map((p) =>
+    typeof p === 'string' ? { id: p, category: 'random' } : p
+  );
+  const pickPair = vi.fn(
+    (categories: readonly QuestionCategory[], excludeIds?: ReadonlySet<string>) => {
+      const allowed = new Set<QuestionCategory>(categories);
+      const next = normalised.find(
+        (p) => allowed.has(p.category) && !(excludeIds?.has(p.id) ?? false)
+      );
+      if (!next) throw new Error('stub loader exhausted');
+      return { groupQuestionId: next.id, impostorQuestionId: next.id, category: next.category };
+    }
+  );
   return { pickPair } as unknown as QuestionLoader;
 }
 
@@ -82,6 +97,48 @@ describe('beginRound', () => {
 
     expect(setSpy).toHaveBeenCalledTimes(1);
     expect(setSpy).toHaveBeenCalledWith(session.code, next);
+  });
+
+  it('passes the session enabledCategories through to the loader', () => {
+    const session = makeLobby(3, ['food', 'travel']);
+    const { store, broadcaster } = harness();
+    const pickSpy = vi.fn(
+      (
+        categories: readonly QuestionCategory[],
+        _excludeIds?: ReadonlySet<string>
+      ): { groupQuestionId: string; impostorQuestionId: string; category: QuestionCategory } => {
+        const first = categories[0] ?? 'random';
+        return { groupQuestionId: 'pair-1', impostorQuestionId: 'pair-1', category: first };
+      }
+    );
+    const loader = { pickPair: pickSpy } as unknown as QuestionLoader;
+
+    beginRound(session, {
+      store,
+      broadcaster,
+      questionLoader: loader,
+      rng: () => 0,
+      now: () => LATER
+    });
+
+    expect(pickSpy).toHaveBeenCalledTimes(1);
+    expect(pickSpy.mock.calls[0]?.[0]).toEqual(['food', 'travel']);
+  });
+
+  it('records the picked pair category on the round, not a hardcoded value', () => {
+    const session = makeLobby(3, ['food', 'travel']);
+    const { store, broadcaster } = harness();
+    const loader = stubLoader([{ id: 'pair-travel-1', category: 'travel' }]);
+
+    const next = beginRound(session, {
+      store,
+      broadcaster,
+      questionLoader: loader,
+      rng: () => 0,
+      now: () => LATER
+    });
+
+    expect(next.rounds[0]?.category).toBe('travel');
   });
 
   it('broadcasts the new session exactly once', () => {

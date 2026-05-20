@@ -8,7 +8,8 @@ import type {
   CreateSessionResponse,
   JoinSessionRequest,
   JoinSessionResponse,
-  Locale
+  Locale,
+  QuestionCategory
 } from '@impostor/shared';
 
 export class SessionClientError extends Error {
@@ -77,9 +78,14 @@ async function postJson<TBody>(path: string, body: TBody): Promise<Response> {
 
 export async function createSession(
   hostName: string,
-  language?: Locale
+  language?: Locale,
+  categories?: readonly QuestionCategory[]
 ): Promise<CreateSessionResponse> {
-  const body: CreateSessionRequest = language === undefined ? { hostName } : { hostName, language };
+  const body: CreateSessionRequest = { hostName };
+  if (language !== undefined) body.language = language;
+  if (categories !== undefined && categories.length > 0) {
+    body.categories = [...categories];
+  }
   const response = await postJson('/sessions', body);
   if (!response.ok) {
     const envelope = await readErrorEnvelope(response);

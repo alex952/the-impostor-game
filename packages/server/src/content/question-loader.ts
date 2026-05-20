@@ -32,6 +32,7 @@ const DEFAULT_QUESTIONS_PATH = fileURLToPath(new URL('../../data/questions.json'
 export class QuestionLoader {
   private readonly pool: ReadonlyArray<QuestionPair>;
   private readonly byId: ReadonlyMap<string, QuestionPair>;
+  private readonly byCategory: ReadonlyMap<QuestionCategory, ReadonlyArray<QuestionPair>>;
 
   constructor(options: QuestionLoaderOptions = {}) {
     const filePath = options.filePath ?? DEFAULT_QUESTIONS_PATH;
@@ -57,6 +58,17 @@ export class QuestionLoader {
     const pool: QuestionPool = result.data;
     this.pool = pool;
     this.byId = new Map(pool.map((pair) => [pair.id, pair]));
+
+    const byCategory = new Map<QuestionCategory, QuestionPair[]>();
+    for (const pair of pool) {
+      const bucket = byCategory.get(pair.category);
+      if (bucket) {
+        bucket.push(pair);
+      } else {
+        byCategory.set(pair.category, [pair]);
+      }
+    }
+    this.byCategory = byCategory;
   }
 
   count(): number {
@@ -75,14 +87,32 @@ export class QuestionLoader {
     return this.byId.get(id)?.translations[locale];
   }
 
+  /**
+   * Pick a random pair drawn from the union of `categories`, excluding any id
+   * in `excludeIds`. Throws {@link QuestionPoolExhaustedError} when the
+   * filtered candidate set is empty.
+   */
   pickPair(
-    category: QuestionCategory,
+    categories: readonly QuestionCategory[],
     excludeIds?: ReadonlySet<string>,
     rng: () => number = Math.random
-  ): { groupQuestionId: string; impostorQuestionId: string } {
-    const candidates = this.pool.filter(
-      (pair) => pair.category === category && !(excludeIds?.has(pair.id) ?? false)
-    );
+  ): { groupQuestionId: string; impostorQuestionId: string; category: QuestionCategory } {
+    if (categories.length === 0) {
+      throw new QuestionPoolExhaustedError(this.pool.length);
+    }
+
+    const seen = new Set<string>();
+    const candidates: QuestionPair[] = [];
+    for (const category of categories) {
+      const bucket = this.byCategory.get(category);
+      if (!bucket) continue;
+      for (const pair of bucket) {
+        if (seen.has(pair.id)) continue;
+        if (excludeIds?.has(pair.id)) continue;
+        seen.add(pair.id);
+        candidates.push(pair);
+      }
+    }
 
     if (candidates.length === 0) {
       throw new QuestionPoolExhaustedError(this.pool.length);
@@ -95,6 +125,10 @@ export class QuestionLoader {
       throw new QuestionPoolExhaustedError(this.pool.length);
     }
 
-    return { groupQuestionId: pick.id, impostorQuestionId: pick.id };
+    return {
+      groupQuestionId: pick.id,
+      impostorQuestionId: pick.id,
+      category: pick.category
+    };
   }
 }

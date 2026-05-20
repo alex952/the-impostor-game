@@ -27,6 +27,23 @@ export type GamePhase =
  */
 export type Locale = 'en-GB' | 'es-ES';
 
+/**
+ * Question category. The host picks one or more enabled categories at session
+ * creation; the round-runner picks pairs from the union of enabled categories.
+ *
+ * - `random` is the legacy general-purpose pool (carries 205 pairs from v1).
+ * - `food`, `travel`, `entertainment`, `would_you_rather` are family-friendly.
+ * - `adult` and `dark` are 18+ and require explicit host opt-in.
+ */
+export type QuestionCategory =
+  | 'random'
+  | 'food'
+  | 'travel'
+  | 'entertainment'
+  | 'would_you_rather'
+  | 'adult'
+  | 'dark';
+
 /** A player in a session. */
 export interface Player {
   /** Server-generated UUID v4. Stable across reconnects. */
@@ -95,6 +112,8 @@ export interface Session {
   lastActivityAt: number;
   /** Locale chosen by the host at session creation. */
   language: Locale;
+  /** Categories the host enabled at session creation. Always non-empty. */
+  enabledCategories: QuestionCategory[];
 }
 
 /** Final standings entry, used at game over. */
@@ -136,6 +155,8 @@ export interface ClientVisibleState {
   roundIndex: number;
   /** Locale the session is running in; clients render UI in this locale. */
   language: Locale;
+  /** Categories the host enabled. Exposed so the client can show them in the lobby. */
+  enabledCategories: QuestionCategory[];
   /** The recipient's own question for the current round, if applicable. */
   myQuestion?: string;
   /** The recipient's own submitted answer (mirrored back once submitted). */

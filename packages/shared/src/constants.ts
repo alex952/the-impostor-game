@@ -72,3 +72,21 @@ export const SUPPORTED_LOCALES = ['en-GB', 'es-ES'] as const;
 
 /** Fallback locale when none is provided or the requested locale is unsupported. */
 export const DEFAULT_LOCALE = 'en-GB' as const;
+
+/** Categories safe to enable by default. No age gate. */
+export const FAMILY_FRIENDLY_CATEGORIES = [
+  'random',
+  'food',
+  'travel',
+  'entertainment',
+  'would_you_rather'
+] as const;
+
+/** Categories that require explicit host opt-in (18+ content). */
+export const ADULT_CATEGORIES = ['adult', 'dark'] as const;
+
+/** Every category understood by the schema. */
+export const ALL_CATEGORIES = [...FAMILY_FRIENDLY_CATEGORIES, ...ADULT_CATEGORIES] as const;
+
+/** Default category set when the host does not specify one at create time. */
+export const DEFAULT_ENABLED_CATEGORIES = [...FAMILY_FRIENDLY_CATEGORIES] as const;

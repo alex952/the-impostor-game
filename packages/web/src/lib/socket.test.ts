@@ -103,7 +103,8 @@ function makeStateMessage(): ServerMessage {
       roundIndex: 0,
       scores: {},
       serverTime: 1,
-      language: 'en-GB'
+      language: 'en-GB',
+      enabledCategories: ['random']
     }
   };
 }

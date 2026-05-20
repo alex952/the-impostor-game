@@ -1,6 +1,7 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import {
   CreateSessionRequestSchema,
+  DEFAULT_ENABLED_CATEGORIES,
   DEFAULT_LOCALE,
   type CreateSessionResponse,
   type ErrorEnvelope
@@ -77,8 +78,21 @@ export function registerCreateSessionRoute(app: FastifyInstance, deps: CreateSes
     }
 
     const language = parsed.data.language ?? DEFAULT_LOCALE;
-    const { session, hostToken } = store.create(parsed.data.hostName, now(), language);
-    req.log.info({ code: session.code, language: session.language }, 'session created');
+    const enabledCategories = parsed.data.categories ?? [...DEFAULT_ENABLED_CATEGORIES];
+    const { session, hostToken } = store.create(
+      parsed.data.hostName,
+      now(),
+      language,
+      enabledCategories
+    );
+    req.log.info(
+      {
+        code: session.code,
+        language: session.language,
+        enabledCategories: session.enabledCategories
+      },
+      'session created'
+    );
     const body: CreateSessionResponse = {
       code: session.code,
       joinUrl: resolveJoinUrl(req, session.code),

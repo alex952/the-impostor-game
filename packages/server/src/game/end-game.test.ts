@@ -48,7 +48,8 @@ function makeSession(
     rounds,
     scores,
     lastActivityAt: NOW,
-    language: 'en-GB'
+    language: 'en-GB',
+    enabledCategories: ['random']
   };
 }
 

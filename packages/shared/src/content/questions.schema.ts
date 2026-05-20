@@ -1,7 +1,9 @@
 import { z } from 'zod';
-import { SUPPORTED_LOCALES } from '../constants';
+import { ALL_CATEGORIES, SUPPORTED_LOCALES } from '../constants';
+import type { QuestionCategory } from '../types';
 
-export const questionCategorySchema = z.literal('random');
+const categoryValues = [...ALL_CATEGORIES] as const satisfies readonly QuestionCategory[];
+export const questionCategorySchema = z.enum(categoryValues);
 
 /** Per-locale text for a question pair: the group question and the impostor's. */
 export const questionTranslationSchema = z.object({
@@ -84,7 +86,6 @@ export const questionPoolSchema = z.array(questionPairSchema).superRefine((pairs
   });
 });
 
-export type QuestionCategory = z.infer<typeof questionCategorySchema>;
 export type QuestionTranslation = z.infer<typeof questionTranslationSchema>;
 export type QuestionPair = z.infer<typeof questionPairSchema>;
 export type QuestionPool = z.infer<typeof questionPoolSchema>;

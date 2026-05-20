@@ -23,7 +23,8 @@ function lobby(language: Locale = 'en-GB'): Session {
     rounds: [],
     scores: Object.fromEntries(players.map((p) => [p.id, 0])),
     lastActivityAt: NOW,
-    language
+    language,
+    enabledCategories: ['random']
   };
 }
 
@@ -326,8 +327,30 @@ describe('projectStateForPlayer', () => {
       expect(view.selfId).toBe('p2');
       expect(view.roundIndex).toBe(0);
       expect(view.language).toBe('en-GB');
+      expect(view.enabledCategories).toEqual(['random']);
       expect(view.scores).toBeDefined();
       expect(view.serverTime).toBe(NOW);
+    }
+  });
+
+  it('mirrors the session enabledCategories onto the projection across every phase', () => {
+    const phases: Session['phase'][] = [
+      'lobby',
+      'answering',
+      'showing_answers',
+      'voting',
+      'revealing',
+      'finished',
+      'cancelled'
+    ];
+    for (const phase of phases) {
+      const round = baseRound({
+        outcome: { winner: 'group', scoreDelta: {} }
+      });
+      const base = sessionInPhase(phase, round);
+      const state: Session = { ...base, enabledCategories: ['food', 'travel'] };
+      const view = projectStateForPlayer(state, 'p2', NOW, resolver);
+      expect(view.enabledCategories).toEqual(['food', 'travel']);
     }
   });
 

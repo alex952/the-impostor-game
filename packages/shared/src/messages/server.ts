@@ -18,9 +18,11 @@ import type {
   GamePhase,
   Locale,
   Player,
+  QuestionCategory,
   RoundOutcome,
   RoundReveal
 } from '../types';
+import { ALL_CATEGORIES } from '../constants';
 
 /** Mirror of `GamePhase` from `../types/domain`. */
 const gamePhaseSchema: z.ZodType<GamePhase> = z.union([
@@ -35,6 +37,12 @@ const gamePhaseSchema: z.ZodType<GamePhase> = z.union([
 
 /** Mirror of `Locale` from `../types/domain`. */
 const localeSchema: z.ZodType<Locale> = z.union([z.literal('en-GB'), z.literal('es-ES')]);
+
+/** Mirror of `QuestionCategory` from `../types/domain`. */
+const categoryValuesForMessages = [
+  ...ALL_CATEGORIES
+] as const satisfies readonly QuestionCategory[];
+const categorySchema: z.ZodType<QuestionCategory> = z.enum(categoryValuesForMessages);
 
 /** Mirror of `Player` from `../types/domain`. */
 const playerSchema: z.ZodType<Player> = z.object({
@@ -79,6 +87,7 @@ const clientVisibleStateSchema: z.ZodType<ClientVisibleState> = z.object({
   selfId: z.string(),
   roundIndex: z.number(),
   language: localeSchema,
+  enabledCategories: z.array(categorySchema),
   myQuestion: z.string().optional(),
   myAnswer: z.string().optional(),
   answersSubmittedCount: z.number().optional(),

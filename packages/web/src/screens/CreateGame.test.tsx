@@ -1,6 +1,11 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import {
+  ADULT_CATEGORIES,
+  DEFAULT_ENABLED_CATEGORIES,
+  FAMILY_FRIENDLY_CATEGORIES
+} from '@impostor/shared';
 import type { CreateSessionResponse } from '@impostor/shared';
 import type * as SessionClientModule from '../lib/sessionClient';
 
@@ -47,8 +52,39 @@ describe('CreateGameScreen', () => {
     await waitFor(() => {
       expect(onCreated).toHaveBeenCalledWith(validResponse, 'Alice');
     });
-    expect(mockedCreateSession).toHaveBeenCalledWith('Alice', 'en-GB');
+    expect(mockedCreateSession).toHaveBeenCalledWith('Alice', 'en-GB', [
+      ...DEFAULT_ENABLED_CATEGORIES
+    ]);
     expect(localStorage.getItem('impostor.displayName')).toBe('Alice');
+  });
+
+  it('defaults the category selection to the family-friendly set', () => {
+    render(<CreateGameScreen onCreated={vi.fn()} locale="en-GB" />);
+    for (const id of FAMILY_FRIENDLY_CATEGORIES) {
+      expect(screen.getByTestId(`category-option-${id}`)).toHaveAttribute('aria-checked', 'true');
+    }
+    for (const id of ADULT_CATEGORIES) {
+      expect(screen.getByTestId(`category-option-${id}`)).toHaveAttribute('aria-checked', 'false');
+    }
+  });
+
+  it('passes adult categories to createSession when the host toggles them on', async () => {
+    mockedCreateSession.mockResolvedValueOnce(validResponse);
+    const user = userEvent.setup();
+
+    render(<CreateGameScreen onCreated={vi.fn()} locale="en-GB" />);
+
+    await user.type(screen.getByLabelText('Your name'), 'Alice');
+    await user.click(screen.getByTestId('category-option-adult'));
+    await user.click(screen.getByRole('button', { name: /create/i }));
+
+    await waitFor(() => {
+      expect(mockedCreateSession).toHaveBeenCalledTimes(1);
+    });
+    expect(mockedCreateSession).toHaveBeenCalledWith('Alice', 'en-GB', [
+      ...DEFAULT_ENABLED_CATEGORIES,
+      'adult'
+    ]);
   });
 
   it('pre-fills the name from localStorage', () => {

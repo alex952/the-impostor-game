@@ -15,7 +15,8 @@ function pushPhase(phase: GamePhase): void {
     roundIndex: 0,
     scores: {},
     serverTime: 1,
-    language: 'en-GB'
+    language: 'en-GB',
+    enabledCategories: ['random']
   };
   useGameStore.getState().onServerMessage({ type: 'state', payload });
 }
